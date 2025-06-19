@@ -2,7 +2,7 @@
 
 import { projects } from "@/app/data/projects-data";
 import Image from "next/image";
-import { Github, ArrowLeft, ExternalLink } from "lucide-react";
+import { Github, ArrowLeft, ExternalLink, AlertTriangle } from "lucide-react";
 import { motion } from "framer-motion";
 import { use } from "react";
 import Link from "next/link";
@@ -58,22 +58,33 @@ export default function ProjectPage({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8">
             {/* Visit Website */}
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-green-600 text-white font-semibold shadow-lg border border-green-600 hover:bg-green-700 hover:scale-[1.02] transition-all duration-200 ease-in-out"
-            >
-              Visit Website
-              <ExternalLink className="w-5 h-5" />
-            </a>
+            {project.url ? (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-green-600 text-white font-semibold shadow-lg border border-green-600 hover:bg-green-700 hover:scale-[1.02] transition-all duration-200 ease-in-out"
+              >
+                Visit Website
+                <ExternalLink className="w-5 h-5" />
+              </a>
+            ) : (
+              <button
+                disabled
+                className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gray-300 text-gray-500 font-semibold shadow-inner border border-gray-400 cursor-not-allowed"
+                title="Website currently unavailable"
+              >
+                <AlertTriangle className="w-5 h-5" />
+                Visit Website
+              </button>
+            )}
 
             {/* View Repository */}
             <a
               href={project.githubrepo}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold shadow-lg border border-[var(--primary)] hover:bg-[var(--secondary)] hover:text-[var(--secondary-foreground)] hover:scale-[1.02] transition-all duration-200 ease-in-out"
+              className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold shadow-lg border border-[var(--primary)] hover:bg-[var(--secondary)] hover:text-[var(--secondary-foreground)] hover:scale-[1.02] transition-all duration-200 ease-in-out"
             >
               View Repository
               <Github className="w-5 h-5" />
@@ -81,7 +92,7 @@ export default function ProjectPage({
 
             {/* Back to Projects */}
             <Link href="/projects" className="col-span-1 sm:col-span-1">
-              <button className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold shadow-lg border-2 border-[var(--secondary)] hover:bg-[var(--background)] hover:scale-[1.02] transition-all duration-200 ease-in-out">
+              <button className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold shadow-lg border-2 border-[var(--secondary)] hover:bg-[var(--background)] hover:scale-[1.02] transition-all duration-200 ease-in-out hover:cursor-pointer">
                 <ArrowLeft className="w-5 h-5" />
                 Back to Projects
               </button>

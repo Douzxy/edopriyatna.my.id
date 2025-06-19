@@ -16,7 +16,7 @@ export const projects = [
       "A CodeIgniter-based application that allows event organizers to automatically generate and print participant certificates efficiently and systematically.",
     image: "/images/WebinarITTS.png",
     githubrepo: "https://github.com/Douzxy/qr",
-    url: "https://generate-qr-code-psi.vercel.app/",
+    url: "",
     stack: ["PHP", "CodeIgniter", "Bootstrap"],
   },
   {
@@ -46,7 +46,7 @@ export const projects = [
       "A laundry management application built with Laravel. Features include transaction tracking, laundry status updates, admin login, and receipt/report printing.",
     image: "/images/laundryapp.png",
     githubrepo: "https://github.com/Douzxy/LaundryApp",
-    url: "https://laundry-app.vercel.app",
+    url: "",
     stack: ["PHP", "Bootstrap", "MySQL"],
   },
   {
@@ -56,7 +56,7 @@ export const projects = [
       "A modern, clean landing page for promoting laundry services. Built using Laravel and Tailwind CSS for fast performance and easy content management.",
     image: "/images/landingpagelaundry.png",
     githubrepo: "https://github.com/Douzxy/Laundry",
-    url: "https://laundry.vercel.app",
+    url: "",
     stack: ["Laravel", "Tailwind CSS", "Blade"],
   },
 ];
