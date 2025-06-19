@@ -78,30 +78,9 @@ export default function AboutPage() {
         </p>
       </motion.div>
 
-      {/* Education & Experience */}
+      {/* Education & Experience & Achiement */}
       <div className="space-y-16 sm:space-y-20 max-w-5xl mx-auto relative z-10 px-2">
-        {/* Education */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeIn}
-          custom={1}
-          className="space-y-8"
-        >
-          <h2 className="text-3xl font-semibold flex items-center gap-3 text-[#4EC9B0]">
-            <GraduationCap />
-            Education
-          </h2>
-
-          <CardItem
-            imageSrc="/images/SmkAlAmanah.jpg"
-            alt="SMK Al Amanah"
-            title="SMK Al Amanah – RPL (Rekayasa Perangkat Lunak)"
-            subtitle="2022 - 2025"
-            description="At SMK Al Amanah, I focused on Software Engineering, building a strong foundation in programming, software development, and real project implementation. The hands-on curriculum gave me experience with web development, database management, and teamwork, helping me grow into an industry-ready developer."
-          />
-        </motion.div>
+        
 
         {/* Experience */}
         <motion.div
@@ -131,6 +110,61 @@ export default function AboutPage() {
             title="IT Support – Institut Teknologi Tangerang Selatan"
             subtitle="Feb 2024 - May 2024"
             description="During my internship, I assisted with website development, maintained computer lab equipment, and supported day-to-day IT operations within the campus environment."
+          />
+        </motion.div>
+
+        {/* Achiement */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeIn}
+          custom={2}
+          className="space-y-8"
+        >
+          <h2 className="text-3xl font-semibold flex items-center gap-3 text-[#FFD700]">
+            <Briefcase />
+            Achiement
+          </h2>
+
+          <CardItem
+  imageSrc="/images/lksbanten.jpg"
+  alt="3rd Place – LKS Banten IT Software Solution for Business"
+  title="3rd Place – LKS Banten"
+  subtitle="2025"
+  description="Won 3rd place in the provincial LKS competition (IT Software Solution for Business), showcasing competence in building software solutions aligned with business needs and industry standards."
+/>w
+          <CardItem
+  imageSrc="/images/lkstangsel.jpg"
+  alt="1st Place – LKS Tangerang Selatan IT Software Solution for Business"
+  title="1st Place – LKS Tangerang Selatan"
+  subtitle="2025"
+  description="Achieved 1st place in the city-level LKS (IT Software Solution for Business), demonstrating strong skills in business-oriented software development and problem-solving under pressure."
+/>
+
+
+        </motion.div>
+
+        {/* Education */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeIn}
+          custom={1}
+          className="space-y-8"
+        >
+          <h2 className="text-3xl font-semibold flex items-center gap-3 text-[#4EC9B0]">
+            <GraduationCap />
+            Education
+          </h2>
+
+          <CardItem
+            imageSrc="/images/SmkAlAmanah.jpg"
+            alt="SMK Al Amanah"
+            title="SMK Al Amanah – RPL (Rekayasa Perangkat Lunak)"
+            subtitle="2022 - 2025"
+            description="At SMK Al Amanah, I focused on Software Engineering, building a strong foundation in programming, software development, and real project implementation. The hands-on curriculum gave me experience with web development, database management, and teamwork, helping me grow into an industry-ready developer."
           />
         </motion.div>
       </div>

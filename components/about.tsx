@@ -1,7 +1,7 @@
 "use client";
 
 import { memo } from "react";
-import { Briefcase, GraduationCap } from "lucide-react";
+import { Briefcase, Medal } from "lucide-react";
 import ParticleBackground from "./dustbackground";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -115,11 +115,24 @@ export default function About() {
     },
   ];
 
-  const education = [
+  // const education = [
+  //   {
+  //     institution: "SMK Al Amanah – Rekayasa Perangkat Lunak (RPL)",
+  //     period: "2022 - 2025",
+  //     description: "Learned programming, databases, and web development.",
+  //   },
+  // ];
+
+  const achievements = [
     {
-      institution: "SMK Al Amanah – Rekayasa Perangkat Lunak (RPL)",
-      period: "2022 - 2025",
-      description: "Learned programming, databases, and web development.",
+      title: "Juara 3 LKS IT Software Solution for Business",
+      event: "Provinsi Banten",
+      year: "2025",
+    },
+    {
+      title: "Juara 1 LKS IT Software Solution for Business",
+      event: "Kota Tangerang Selatan",
+      year: "2025",
     },
   ];
 
@@ -163,10 +176,17 @@ export default function About() {
               data={experience}
               icon={<Briefcase className="text-[#569CD6]" />}
             />
-            <CodeBlock
+
+            {/* <CodeBlock
               title="Education"
               data={education}
               icon={<GraduationCap className="text-[#4EC9B0]" />}
+            /> */}
+
+            <CodeBlock
+              title="achievements"
+              data={achievements}
+              icon={<Medal className="text-[#FFD700]" />}
             />
 
             {/* Animated button with icon slide */}
