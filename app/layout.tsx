@@ -3,16 +3,18 @@ import "./globals.css";
 import LayoutWrapper from "@/components/layoutwrapper";
 
 export const metadata: Metadata = {
-  title: "Portfolio – Young Web Developer Portfolio",
+  title: "Douzxy – Modern Web Portfolio by a Young Developer",
   description:
-    "Explore Portfolio – a modern portfolio website showcasing creative web development projects using Next.js, Laravel, and more.",
+    "Douzxy is the personal portfolio of Edo Priyatna, a web developer focused on modern technologies like Next.js, Tailwind CSS, and Laravel.",
   keywords: [
-    "Portfolio",
-    "Web Developer Portfolio",
+    "Douzxy",
+    "Edo Priyatna",
+    "Web Developer",
+    "Frontend Developer",
+    "Fullstack Developer",
     "Next.js Portfolio",
+    "Tailwind Developer",
     "Laravel Developer",
-    "Frontend Projects",
-    "Fullstack Web Developer",
   ],
   authors: [
     {
@@ -26,15 +28,15 @@ export const metadata: Metadata = {
     nocache: false,
   },
   openGraph: {
-    title: "Portfolio – Young Developer Portfolio",
+    title: "Douzxy – Modern Web Portfolio by a Young Developer",
     description:
-      "Check out the best works and projects by Edo Priyatna here. Made with Next.js, Tailwind CSS, and Laravel.",
+      "Explore the personal portfolio of Douzxy (Edo Priyatna) showcasing creative web development projects and modern UI work.",
     url: "https://edopriyatna.vercel.app/",
-    siteName: "Portfolio",
+    siteName: "Douzxy",
     type: "website",
   },
   alternates: {
-    canonical: "",
+    canonical: "https://edopriyatna.vercel.app/",
   },
   metadataBase: new URL("https://edopriyatna.vercel.app/"),
   icons: {
@@ -60,7 +62,7 @@ export default function RootLayout({
               "@type": "Person",
               name: "Edo Priyatna",
               alternateName: "Douzxy",
-              jobTitle: "Fullstack Web Developer",
+              jobTitle: "Web Developer",
               url: "https://edopriyatna.vercel.app/",
               sameAs: [
                 "https://github.com/Douzxy",
@@ -69,7 +71,7 @@ export default function RootLayout({
               ],
               worksFor: {
                 "@type": "Organization",
-                name: "Portfolio",
+                name: "Douzxy",
               },
             }),
           }}
