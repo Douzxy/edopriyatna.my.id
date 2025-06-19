@@ -4,7 +4,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/app/data/projects-data";
-import { truncateText } from "@/app/lib/utils";
 
 export default function ProjectsPage() {
   return (
