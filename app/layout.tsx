@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   authors: [
     {
       name: "Edo Priyatna",
-      url: "",
+      url: "https://edopriyatna.vercel.app/",
     },
   ],
   robots: {
@@ -29,14 +29,14 @@ export const metadata: Metadata = {
     title: "Portfolio – Young Developer Portfolio",
     description:
       "Check out the best works and projects by Edo Priyatna here. Made with Next.js, Tailwind CSS, and Laravel.",
-    url: "",
+    url: "https://edopriyatna.vercel.app/",
     siteName: "Portfolio",
     type: "website",
   },
   alternates: {
     canonical: "",
   },
-  metadataBase: new URL("https://example.com"),
+  metadataBase: new URL("https://edopriyatna.vercel.app/"),
   icons: {
     icon: "/favicon.ico",
   },
@@ -61,7 +61,7 @@ export default function RootLayout({
               name: "Edo Priyatna",
               alternateName: "Douzxy",
               jobTitle: "Fullstack Web Developer",
-              url: "",
+              url: "https://edopriyatna.vercel.app/",
               sameAs: [
                 "https://github.com/Douzxy",
                 "https://wa.me/6285718670690",

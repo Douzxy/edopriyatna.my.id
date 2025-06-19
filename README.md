@@ -1,32 +1,41 @@
-# ✨ Ravel Portfolio
+# ✨ Douzxy Portfolio
 
-![Ravel Portfolio Screenshot](./public/images/projectravel-portofolio.png)
+![Douzxy Portfolio Screenshot](./public/images/edopriyatna.vercel.app.png)
 
-This is a personal portfolio project built with [Next.js](https://nextjs.org), designed to showcase work, experience, and personal information in a modern, responsive, and interactive layout.
+**Douzxy Portfolio** is a personal developer portfolio built with [Next.js](https://nextjs.org), [TypeScript](https://www.typescriptlang.org/), and [Tailwind CSS](https://tailwindcss.com).  
+It showcases your projects, skills, experiences, and personal profile in a modern, responsive, and interactive layout.
 
 ---
 
 ## 🚀 Getting Started
 
-Run the development server:
+To run this project locally, follow these steps:
+
+### 1. Install dependencies
+
+```bash
+npm install
+# or
+yarn install
+# or
+pnpm install
+# or
+bun install
+```
+
+### 2. Start the development server
 
 ```bash
 npm run dev
-
 # or
-
 yarn dev
-
 # or
-
 pnpm dev
-
 # or
-
 bun dev
 ```
 
-Then open [http://localhost:3000](http://localhost:3000) in your browser.
+Then open [http://localhost:3000](http://localhost:3000) in your browser to view it.
 
 ---
 
@@ -43,12 +52,14 @@ Then open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## 📁 Project Structure
 
-\`\`\`bash
-app/ # App router and page structure
-components/ # Reusable UI components
-public/images/ # Static assets like images (including screenshots)
-styles/ # Global CSS styles
-\`\`\`
+```bash
+app/              # App router and layout system
+components/       # Reusable UI components
+data/             # Static data (skills, projects, etc.)
+public/images/    # Static assets (images, icons, screenshots)
+styles/           # Global styles and Tailwind config
+lib/              # Utility functions and helpers
+```
 
 ---
 
@@ -56,14 +67,32 @@ styles/ # Global CSS styles
 
 - [Next.js Documentation](https://nextjs.org/docs)
 - [Interactive Next.js Tutorial](https://nextjs.org/learn)
-- [Next.js GitHub Repository](https://github.com/vercel/next.js)
+- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
+- [ShadCN UI Documentation](https://ui.shadcn.com/docs)
+- [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html)
 
 ---
 
 ## 📦 Deploy to Vercel
 
-Easiest way to deploy this project is via [Vercel](https://vercel.com), creators of Next.js:
+The easiest way to deploy this portfolio is via [Vercel](https://vercel.com), the creators of Next.js.
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new?utm_source=create-next-app&utm_medium=default-template&utm_campaign=create-next-app)
 
-EOF
+Once deployed, you can access your live website at your Vercel subdomain or custom domain.
+
+---
+
+## 👤 Author
+
+**Douzxy (Edo Priyatna)**  
+Crafted with ❤️ using modern web technologies.
+
+- 🔗 GitHub: [https://github.com/edopriyatna](https://github.com/edopriyatna)
+- 🔗 Portfolio: [https://edopriyatna.vercel.app](https://edopriyatna.vercel.app)
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
