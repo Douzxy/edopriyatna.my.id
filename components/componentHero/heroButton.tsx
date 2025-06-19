@@ -5,7 +5,7 @@ export default function HeroButton() {
   return (
     <div className="flex flex-col sm:flex-row gap-4 mt-6">
       <Link
-        href="/assets/Edo-Priyatna-CV.pdf"
+        href="/assets/EdoPriyatna-CV.pdf"
         download
         target="_blank"
         rel="noopener noreferrer"
