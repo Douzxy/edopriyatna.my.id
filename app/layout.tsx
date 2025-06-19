@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import LayoutWrapper from "@/components/layoutwrapper";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata: Metadata = {
   title: "Douzxy – Modern Web Portfolio by a Young Developer",
@@ -78,7 +80,11 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased bg-[var(--background)] text-[var(--secondary)] font-sans">
-        <LayoutWrapper>{children}</LayoutWrapper>
+        <LayoutWrapper>
+          {children}
+          <Analytics />
+          <SpeedInsights />
+        </LayoutWrapper>
       </body>
     </html>
   );
