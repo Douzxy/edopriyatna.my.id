@@ -2,7 +2,7 @@
 
 import { projects } from "@/app/data/projects-data";
 import Image from "next/image";
-import { Github, ArrowLeft } from "lucide-react";
+import { Github, ArrowLeft, ExternalLink } from "lucide-react";
 import { motion } from "framer-motion";
 import { use } from "react";
 import Link from "next/link";
@@ -56,20 +56,48 @@ export default function ProjectPage({
             {project.description}
           </p>
 
-          <div className="flex flex-wrap justify-center lg:justify-start gap-4 mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8">
+            {/* Visit Website */}
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-green-600 text-white font-semibold shadow-lg border border-green-600 hover:bg-green-700 hover:scale-[1.02] transition-all duration-200 ease-in-out"
+            >
+              Visit Website
+              <ExternalLink className="w-5 h-5" />
+            </a>
+
+            {/* View Repository */}
             <a
               href={project.githubrepo}
-              rel="noopener noreferrer"
               target="_blank"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:brightness-110 transition duration-200 shadow-md border border-[var(--primary)] cursor-pointer hover:bg-[var(--secondary)] hover:text-[var(--secondary-foreground)]"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold shadow-lg border border-[var(--primary)] hover:bg-[var(--secondary)] hover:text-[var(--secondary-foreground)] hover:scale-[1.02] transition-all duration-200 ease-in-out"
             >
-              View Repository <Github className="w-5 h-5" />
+              View Repository
+              <Github className="w-5 h-5" />
             </a>
-            <Link href={`/projects`}>
-              <button className="inline-flex items-center gap-2 px-6 py-3 ml-4 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold hover:brightness-110 transition duration-200 shadow-md border-[2.5px] border-[var(--secondary)] hover:bg-amber-50/0">
-                Back to Projects <ArrowLeft className="w-5 h-5"></ArrowLeft>
+
+            {/* Back to Projects */}
+            <Link href="/projects" className="col-span-1 sm:col-span-1">
+              <button className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold shadow-lg border-2 border-[var(--secondary)] hover:bg-[var(--background)] hover:scale-[1.02] transition-all duration-200 ease-in-out">
+                <ArrowLeft className="w-5 h-5" />
+                Back to Projects
               </button>
             </Link>
+
+            {/* Stack / Technologies */}
+            <div className="flex flex-wrap justify-center sm:justify-start items-center gap-2">
+              {project.stack?.map((tech: string, index: number) => (
+                <span
+                  key={index}
+                  className="px-3 py-1 text-sm rounded-full border font-medium text-gray-600 bg-gray-100 dark:bg-[#1e1e1e] dark:text-gray-300 border-gray-300 dark:border-gray-600 transition-all"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </motion.div>

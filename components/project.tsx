@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { projects } from "@/app/data/projects-data";
-import { truncateText } from "@/app/lib/utils";
 import Skill from "./skill";
 import GithubStats from "./componentProject/githubstats";
 import BlurBackground from "./componentProject/blurBackground";
@@ -79,9 +78,18 @@ export default function Project() {
                 <h2 className="text-xl font-semibold text-white">
                   {project.title}
                 </h2>
-                <p className="text-sm text-gray-300">
-                  {truncateText(project.description, 110)}
-                </p>
+
+                {/* Tampilkan stack */}
+                <div className="flex flex-wrap gap-2 mt-2">
+                  {project.stack?.map((tech: string, index: number) => (
+                    <span
+                      key={index}
+                      className="px-2.5 py-0.5 rounded-full text-xs font-medium text-white bg-white/10 border border-white/20 backdrop-blur-sm"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
             </Link>
           ))}

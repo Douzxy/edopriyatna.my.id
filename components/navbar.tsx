@@ -67,19 +67,26 @@ export default function Navbar() {
           className="hidden md:flex space-x-8 font-medium"
           style={{ fontFamily: "var(--font-sans)" }}
         >
-          {navLinks.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              className={`px-3 py-1 text-[14px] rounded-2xl flex items-center transition duration-200 ${
-                pathname === href
-                  ? "text-white"
-                  : "text-[var(--foreground)]/70 hover:opacity-80"
-              }`}
-            >
-              {label}
-            </Link>
-          ))}
+          {navLinks.map(({ href, label }) => {
+            const isActive =
+              href === "/projects"
+                ? pathname.startsWith("/projects")
+                : pathname === href;
+
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={`px-3 py-1 text-[14px] rounded-2xl flex items-center transition duration-200 ${
+                  isActive
+                    ? "text-white"
+                    : "text-[var(--foreground)]/70 hover:opacity-80"
+                }`}
+              >
+                {label}
+              </Link>
+            );
+          })}
         </div>
 
         {/* Mobile toggle */}

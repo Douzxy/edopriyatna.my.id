@@ -10,9 +10,12 @@ export default function ProjectsPage() {
   return (
     <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] py-16 px-4 sm:px-8 lg:px-16">
       <div className="max-w-7xl mx-auto">
-        <h1 className="text-4xl font-bold text-center mb-6 text-[var(--secondary-foreground)]">All Projects</h1>
+        <h1 className="text-4xl font-bold text-center mb-6 text-[var(--secondary-foreground)]">
+          All Projects
+        </h1>
         <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-10">
-          Jelajahi seluruh proyek yang telah saya bangun, mulai dari web app sederhana sampai integrasi API yang kompleks.
+          Jelajahi seluruh proyek yang telah saya bangun, mulai dari web app
+          sederhana sampai integrasi API yang kompleks.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
@@ -30,8 +33,21 @@ export default function ProjectsPage() {
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                <h2 className="text-xl font-semibold text-white">{project.title}</h2>
-                <p className="text-sm text-gray-300">{truncateText(project.description, 120)}</p>
+                <h2 className="text-xl font-semibold text-white">
+                  {project.title}
+                </h2>
+
+                {/* Tampilkan stack */}
+                <div className="flex flex-wrap gap-2 mt-2">
+                  {project.stack?.map((tech: string, index: number) => (
+                    <span
+                      key={index}
+                      className="px-2.5 py-0.5 rounded-full text-xs font-medium text-white bg-white/10 border border-white/20 backdrop-blur-sm"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
             </Link>
           ))}
