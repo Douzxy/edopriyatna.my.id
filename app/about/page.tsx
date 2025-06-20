@@ -133,7 +133,7 @@ export default function AboutPage() {
   title="3rd Place – LKS Banten"
   subtitle="2025"
   description="Won 3rd place in the provincial LKS competition (IT Software Solution for Business), showcasing competence in building software solutions aligned with business needs and industry standards."
-/>w
+/>
           <CardItem
   imageSrc="/images/lkstangsel.jpg"
   alt="1st Place – LKS Tangerang Selatan IT Software Solution for Business"
