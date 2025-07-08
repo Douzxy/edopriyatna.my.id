@@ -99,8 +99,8 @@ export default function AboutPage() {
           <CardItem
             imageSrc="/images/StafACT.jpg"
             alt="Student One Islamic School"
-            title="Staff ACT – Student One Islamic School"
-            subtitle="2024 - Present"
+            title="Staff ICT – Student One Islamic School"
+            subtitle="2025 - Present"
             description="At Student One Islamic School, I provide technical and administrative support, including developing a Laravel-based fisheries website, managing digital platforms, and assisting in academic and extracurricular activities."
           />
 

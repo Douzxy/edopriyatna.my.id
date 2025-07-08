@@ -107,7 +107,7 @@ const CodeBlock = memo(function CodeBlock({
 export default function About() {
   const experience = [
     {
-      role: "Staff ACT",
+      role: "Staff ICT",
       company: "Student One Islamic School",
       period: "2025 - Present",
       description:
