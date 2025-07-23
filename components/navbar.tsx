@@ -77,6 +77,7 @@ export default function Navbar() {
               <Link
                 key={href}
                 href={href}
+                aria-label={`Navigate to ${label} page`}
                 className={`px-3 py-1 text-[14px] rounded-2xl flex items-center transition duration-200 ${
                   isActive
                     ? "text-white"

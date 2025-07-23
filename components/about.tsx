@@ -192,6 +192,7 @@ export default function About() {
             {/* Animated button with icon slide */}
             <Link
               href="/about"
+              aria-label="Read more about my achievements"
               className="
                 group relative inline-flex items-center justify-center gap-2
                 px-6 py-3 rounded-xl

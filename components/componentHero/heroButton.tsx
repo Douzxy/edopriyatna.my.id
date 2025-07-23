@@ -4,7 +4,7 @@ import { FileDown, Terminal } from "lucide-react";
 export default function HeroButton() {
   return (
     <div className="flex flex-col sm:flex-row gap-4 mt-6">
-      <Link
+      <a
         href="/assets/EdoPriyatna-CV.pdf"
         download
         target="_blank"
@@ -12,7 +12,7 @@ export default function HeroButton() {
         className="group flex items-center relative px-6 py-2 rounded-xl text-white font-medium bg-primary hover:bg-[var(--muted)] transition shadow-lg cursor-pointer"
       >
         <FileDown size={20} className="mr-2" /> Download CV
-      </Link>
+      </a>
 
       <Link
         href={"/projects"}
