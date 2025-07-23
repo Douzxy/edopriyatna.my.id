@@ -65,7 +65,7 @@ export default function Skill() {
               : "bg-[var(--primary)] text-[var(--primary-foreground)] hover:bg-[var(--primary-foreground)] hover:text-[var(--background)]"
           }`}
         >
-          {showAll ? "Minimize" : "Read More"}
+          {showAll ? "Minimize" : "Show More"}
         </button>
       </div>
     </section>
