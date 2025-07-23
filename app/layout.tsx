@@ -3,9 +3,6 @@ import "./globals.css";
 import LayoutWrapper from "@/components/layoutwrapper";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Inter } from "next/font/google";
-
-const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   title: "Douzxy – Modern Web Portfolio by a Young Developer",
@@ -21,8 +18,17 @@ export const metadata: Metadata = {
     "Tailwind Developer",
     "Laravel Developer",
   ],
-  authors: [{ name: "Edo Priyatna", url: "https://edopriyatna.vercel.app/" }],
-  robots: { index: true, follow: true },
+  authors: [
+    {
+      name: "Edo Priyatna",
+      url: "https://edopriyatna.vercel.app/",
+    },
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+  },
   openGraph: {
     title: "Douzxy – Modern Web Portfolio by a Young Developer",
     description:
@@ -31,9 +37,13 @@ export const metadata: Metadata = {
     siteName: "Douzxy",
     type: "website",
   },
-  alternates: { canonical: "https://edopriyatna.vercel.app/" },
+  alternates: {
+    canonical: "https://edopriyatna.vercel.app/",
+  },
   metadataBase: new URL("https://edopriyatna.vercel.app/"),
-  icons: { icon: "/favicon.ico" },
+  icons: {
+    icon: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({
@@ -42,35 +52,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.className}>
+    <html lang="en">
       <head>
         <meta name="google" content="notranslate" />
-
         <link rel="icon" href="/favicon.ico" />
-
-        <link
-          rel="preconnect"
-          href="https://edopriyatna.vercel.app"
-          crossOrigin=""
-        />
-        <link rel="preconnect" href="https://vercel.live" crossOrigin="" />
-
-        <link rel="preload" as="image" href="/hero.jpg" />
-
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              document.addEventListener('DOMContentLoaded', () => {
-                const links = Array.from(document.querySelectorAll('link[rel="stylesheet"]'));
-                links.forEach(link => {
-                  link.media = 'print';
-                  link.onload = () => (link.media = 'all');
-                });
-              });
-            `,
-          }}
-        />
-
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -86,7 +71,10 @@ export default function RootLayout({
                 "https://wa.me/6285718670690",
                 "https://instagram.com/edopriyatnaa",
               ],
-              worksFor: { "@type": "Organization", name: "Douzxy" },
+              worksFor: {
+                "@type": "Organization",
+                name: "Douzxy",
+              },
             }),
           }}
         />
