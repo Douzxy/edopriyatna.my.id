@@ -10,6 +10,8 @@ export default function HeroImage() {
         sizes="(max-width: 640px) 150px, 288px"
         className="object-cover rounded-full"
         priority
+        quality={60}
+        fetchPriority={"high"}
       />
     </div>
   );
