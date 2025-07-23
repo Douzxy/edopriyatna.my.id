@@ -192,7 +192,7 @@ export default function About() {
             {/* Animated button with icon slide */}
             <Link
               href="/about"
-              aria-label="Read more about my achievements"
+              aria-label="Show more about my achievements"
               className="
                 group relative inline-flex items-center justify-center gap-2
                 px-6 py-3 rounded-xl
@@ -223,7 +223,7 @@ export default function About() {
                     d="M9 5l7 7-7 7"
                   />
                 </motion.svg>
-                Read More About My Achievements
+               Show More
               </span>
               <span
                 className="
