@@ -223,7 +223,7 @@ export default function About() {
                     d="M9 5l7 7-7 7"
                   />
                 </motion.svg>
-                Read More
+                Read More About My Achievements
               </span>
               <span
                 className="

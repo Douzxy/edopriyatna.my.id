@@ -14,9 +14,9 @@ export default function Footer() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8">
         {/* Branding */}
         <div className="text-center md:text-left space-y-2">
-          <h4 className="text-xl font-semibold text-[var(--foreground)]">
+          <h1 className="text-xl font-semibold text-[var(--foreground)]">
             Douzxy
-          </h4>
+          </h1>
           <p className="text-sm text-[var(--muted-foreground)]">
             Fullstack Developer & Creative Technologist. Passionate about tech,
             design, and collaboration.
