@@ -25,9 +25,9 @@ export default function Footer() {
 
         {/* Quick Links */}
         <div className="text-center md:text-left space-y-3">
-          <h5 className="text-lg font-semibold text-[var(--foreground)]">
+          <h1 className="text-lg font-semibold text-[var(--foreground)]">
             Quick Links
-          </h5>
+          </h1>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-sm text-[var(--muted-foreground)]">
             <li>
               <a
@@ -66,9 +66,9 @@ export default function Footer() {
 
         {/* Socials */}
         <div className="text-center md:text-left space-y-3">
-          <h5 className="text-lg font-semibold text-[var(--foreground)]">
+          <h1 className="text-lg font-semibold text-[var(--foreground)]">
             Find Me On
-          </h5>
+          </h1>
           <div className="grid grid-cols-3 sm:grid-cols-5 gap-4 justify-items-center md:justify-items-start">
             <SocialLink
               href="https://wa.me/6285718670690"
