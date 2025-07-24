@@ -156,7 +156,7 @@ export default function About() {
               About Me
             </motion.h2>
             <motion.p
-              className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-6"
+              className="text-base sm:text-lg text-foreground max-w-2xl mx-auto mb-6"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3, duration: 1 }}
