@@ -21,5 +21,5 @@ export default function HeroButton() {
         <Terminal size={20} className="mr-2" /> My Projects
       </Link>
     </div>
-  );
+  ); 
 }

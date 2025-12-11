@@ -5,18 +5,22 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata: Metadata = {
-  title: "Douzxy – Modern Web Portfolio by a Young Developer",
+  title: "Douzxy – Modern Web Developer, UI/UX Designer & Fullstack Engineer",
   description:
-    "Douzxy is the personal portfolio of Edo Priyatna, a web developer focused on modern technologies like Next.js, Tailwind CSS, and Laravel.",
+    "Portfolio of Edo Priyatna (Douzxy). Professional Web Developer & UI/UX Designer specialized in Laravel, React, Next.js, and API Integration. Building high-performance digital products for clients in Jakarta, Indonesia, and Worldwide.",
   keywords: [
     "Douzxy",
     "Edo Priyatna",
-    "Web Developer",
-    "Frontend Developer",
-    "Fullstack Developer",
-    "Next.js Portfolio",
-    "Tailwind Developer",
+    "Web Developer Indonesia",
+    "Fullstack Engineer",
+    "UI/UX Designer Jakarta",
     "Laravel Developer",
+    "React Developer",
+    "Next.js Expert",
+    "Jasa Pembuatan Website",
+    "Frontend Developer",
+    "IT Freelancer Indonesia",
+    "Sistem Manajemen Sekolah",
   ],
   authors: [
     {
@@ -24,18 +28,42 @@ export const metadata: Metadata = {
       url: "https://edopriyatna.vercel.app/",
     },
   ],
+  creator: "Edo Priyatna",
+  publisher: "Douzxy",
   robots: {
     index: true,
     follow: true,
     nocache: false,
+    googleBot: {
+      index: true,
+      follow: true,
+      noimageindex: false,
+    },
   },
   openGraph: {
-    title: "Douzxy – Modern Web Portfolio by a Young Developer",
+    title: "Douzxy – Modern Web Developer & Fullstack Engineer",
     description:
-      "Explore the personal portfolio of Douzxy (Edo Priyatna) showcasing creative web development projects and modern UI work.",
+      "Explore the portfolio of Edo Priyatna (Douzxy). Expert in building scalable web applications with Laravel, React, and Next.js.",
     url: "https://edopriyatna.vercel.app/",
     siteName: "Douzxy",
+    locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/og-image.jpg", // Ensure you have an og-image.jpg in your public folder
+        width: 1200,
+        height: 630,
+        alt: "Douzxy Portfolio Preview",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Douzxy – Fullstack Engineer & UI/UX Designer",
+    description:
+      "Turn your ideas into reality with Edo Priyatna. Web Development, API Integration, and Custom Systems.",
+    creator: "@Douzxy", // Update if you have a specific Twitter handle
+    images: ["/og-image.jpg"],
   },
   alternates: {
     canonical: "https://edopriyatna.vercel.app/",
@@ -61,20 +89,56 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Edo Priyatna",
-              alternateName: "Douzxy",
-              jobTitle: "Web Developer",
-              url: "https://edopriyatna.vercel.app/",
-              sameAs: [
-                "https://github.com/Douzxy",
-                "https://wa.me/6285718670690",
-                "https://instagram.com/edopriyatnaa",
+              "@graph": [
+                {
+                  "@type": "Person",
+                  name: "Edo Priyatna",
+                  alternateName: "Douzxy",
+                  jobTitle: "Fullstack Engineer & UI/UX Designer",
+                  url: "https://edopriyatna.vercel.app/",
+                  image: "https://edopriyatna.vercel.app/profile.jpg", // Ensure you have a profile image
+                  sameAs: [
+                    "https://github.com/Douzxy",
+                    "https://wa.me/6285718670690",
+                    "https://instagram.com/edopriyatnaa",
+                    "https://linkedin.com/in/edopriyatna", // Add LinkedIn if available
+                  ],
+                  worksFor: {
+                    "@type": "Organization",
+                    name: "Douzxy Creative",
+                  },
+                  knowsAbout: [
+                    "Web Development",
+                    "UI/UX Design",
+                    "Laravel",
+                    "React",
+                    "Next.js",
+                    "System Architecture",
+                  ],
+                },
+                {
+                  "@type": "WebSite",
+                  name: "Douzxy Portfolio",
+                  url: "https://edopriyatna.vercel.app/",
+                  description:
+                    "Professional Portfolio of Edo Priyatna (Douzxy) - Web Developer & UI/UX Designer",
+                  publisher: {
+                    "@type": "Person",
+                    name: "Edo Priyatna",
+                  },
+                },
+                {
+                  "@type": "Service",
+                  name: "Web Development Services",
+                  provider: {
+                    "@type": "Person",
+                    name: "Edo Priyatna",
+                  },
+                  description:
+                    "Custom web development using Laravel, React, and Next.js.",
+                  areaServed: "Global",
+                },
               ],
-              worksFor: {
-                "@type": "Organization",
-                name: "Douzxy",
-              },
             }),
           }}
         />
