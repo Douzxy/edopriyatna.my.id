@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Navbar from "@/components/navbar";
 import ScrollToTop from "@/components/ui/scrollToTop";
+import AiChat from "@/components/ai-chat";
 import Image from "next/image";
 import { LanguageProvider, useLanguage } from "@/components/language-provider";
 import { dictionaries } from "@/app/data/dictionaries";
@@ -78,6 +79,7 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
       <Navbar />
       {children}
       <ScrollToTop />
+      <AiChat />
     </>
   );
 }

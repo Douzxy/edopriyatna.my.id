@@ -48,10 +48,10 @@ export default function ScrollToTop() {
           animate={{ opacity: 1, y: 0 }} // Fixed: opacity dari 2 ke 1
           exit={{ opacity: 0, y: 50 }}
           transition={{ duration: 0.3 }}
-          className="fixed bottom-6 right-6 z-50 bg-primary text-white p-3 rounded-full shadow-lg hover:bg-primary/80 transition-colors hover:cursor-pointer"
+          className="fixed bottom-24 right-6 z-50 w-14 h-14 rounded-full bg-primary text-white flex items-center justify-center shadow-lg hover:bg-primary/80 transition-colors hover:cursor-pointer"
           aria-label="Scroll to top"
         >
-          <ArrowUp size={20} />
+          <ArrowUp className="w-6 h-6" />
         </motion.button>
       )}
     </AnimatePresence>
