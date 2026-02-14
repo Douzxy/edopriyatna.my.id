@@ -646,59 +646,61 @@ export default function AiChat() {
               )}
 
               {/* Messages */}
-              {messages.map((message) => (
-                <motion.div
-                  key={message.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className={`flex gap-2 items-start ${
-                    message.role === "user" ? "flex-row-reverse" : ""
-                  }`}
-                >
-                  {/* Avatar */}
-                  <div
-                    className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5"
-                    style={{
-                      background:
-                        message.role === "user"
-                          ? "var(--accent)"
-                          : "rgba(128,128,128,0.2)",
-                    }}
-                  >
-                    {message.role === "user" ? (
-                      <User className="w-4 h-4 text-[var(--foreground)]" />
-                    ) : (
-                      <Bot className="w-4 h-4 text-[var(--primary)]" />
-                    )}
-                  </div>
-
-                  {/* Bubble */}
-                  <div
-                    className={`max-w-[85%] px-3 py-2.5 rounded-2xl text-sm leading-relaxed ${
-                      message.role === "user"
-                        ? "bg-[var(--primary)] text-white rounded-tr-sm"
-                        : "border border-white/10 text-[var(--foreground)] rounded-tl-sm"
+              {messages
+                .filter((m) => m.role === "user" || m.content !== "")
+                .map((message) => (
+                  <motion.div
+                    key={message.id}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className={`flex gap-2 items-start ${
+                      message.role === "user" ? "flex-row-reverse" : ""
                     }`}
-                    style={
-                      message.role === "assistant"
-                        ? { background: "rgba(255,255,255,0.03)" }
-                        : undefined
-                    }
                   >
-                    {message.role === "assistant" ? (
-                      <div
-                        className="prose prose-invert prose-sm max-w-none [&>p]:mb-2 [&>ul]:mb-2 [&>ol]:mb-2 [&>p:last-child]:mb-0"
-                        dangerouslySetInnerHTML={{
-                          __html: formatMarkdown(message.content),
-                        }}
-                      />
-                    ) : (
-                      <p className="whitespace-pre-wrap">{message.content}</p>
-                    )}
-                  </div>
-                </motion.div>
-              ))}
+                    {/* Avatar */}
+                    <div
+                      className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5"
+                      style={{
+                        background:
+                          message.role === "user"
+                            ? "var(--accent)"
+                            : "rgba(128,128,128,0.2)",
+                      }}
+                    >
+                      {message.role === "user" ? (
+                        <User className="w-4 h-4 text-[var(--foreground)]" />
+                      ) : (
+                        <Bot className="w-4 h-4 text-[var(--primary)]" />
+                      )}
+                    </div>
+
+                    {/* Bubble */}
+                    <div
+                      className={`max-w-[85%] px-3 py-2.5 rounded-2xl text-sm leading-relaxed ${
+                        message.role === "user"
+                          ? "bg-[var(--primary)] text-white rounded-tr-sm"
+                          : "border border-white/10 text-[var(--foreground)] rounded-tl-sm"
+                      }`}
+                      style={
+                        message.role === "assistant"
+                          ? { background: "rgba(255,255,255,0.03)" }
+                          : undefined
+                      }
+                    >
+                      {message.role === "assistant" ? (
+                        <div
+                          className="prose prose-invert prose-sm max-w-none [&>p]:mb-2 [&>ul]:mb-2 [&>ol]:mb-2 [&>p:last-child]:mb-0"
+                          dangerouslySetInnerHTML={{
+                            __html: formatMarkdown(message.content),
+                          }}
+                        />
+                      ) : (
+                        <p className="whitespace-pre-wrap">{message.content}</p>
+                      )}
+                    </div>
+                  </motion.div>
+                ))}
 
               {/* Typing Indicator */}
               {isLoading &&
@@ -807,7 +809,7 @@ export default function AiChat() {
                 </button>
               </div>
               <p className="text-[9px] text-[var(--muted-foreground)] text-center mt-1.5 opacity-60">
-                {t.poweredBy} 
+                {t.poweredBy}
               </p>
             </form>
           </motion.div>
