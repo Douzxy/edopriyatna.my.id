@@ -9,7 +9,7 @@ const ParticleBackground = dynamic(
   () => import("@/components/particlesAbout"),
   {
     ssr: false,
-  }
+  },
 );
 
 const fadeIn = {
@@ -80,8 +80,6 @@ export default function AboutPage() {
 
       {/* Education & Experience & Achiement */}
       <div className="space-y-16 sm:space-y-20 max-w-5xl mx-auto relative z-10 px-2">
-        
-
         {/* Experience */}
         <motion.div
           initial="hidden"
@@ -128,21 +126,19 @@ export default function AboutPage() {
           </h2>
 
           <CardItem
-  imageSrc="/images/lksbanten.jpg"
-  alt="3rd Place – LKS Banten IT Software Solution for Business"
-  title="3rd Place – LKS Banten"
-  subtitle="2025"
-  description="Won 3rd place in the provincial LKS competition (IT Software Solution for Business), showcasing competence in building software solutions aligned with business needs and industry standards."
-/>
+            imageSrc="/images/lksbanten.jpg"
+            alt="3rd Place – LKS Banten IT Software Solution for Business"
+            title="3rd Place – LKS Banten"
+            subtitle="2025"
+            description="Won 3rd place in the provincial LKS competition (IT Software Solution for Business), showcasing competence in building software solutions aligned with business needs and industry standards."
+          />
           <CardItem
-  imageSrc="/images/lkstangsel.jpg"
-  alt="1st Place – LKS Tangerang Selatan IT Software Solution for Business"
-  title="1st Place – LKS Tangerang Selatan"
-  subtitle="2025"
-  description="Achieved 1st place in the city-level LKS (IT Software Solution for Business), demonstrating strong skills in business-oriented software development and problem-solving under pressure."
-/>
-
-
+            imageSrc="/images/lkstangsel.jpg"
+            alt="1st Place – LKS Tangerang Selatan IT Software Solution for Business"
+            title="1st Place – LKS Tangerang Selatan"
+            subtitle="2025"
+            description="Achieved 1st place in the city-level LKS (IT Software Solution for Business), demonstrating strong skills in business-oriented software development and problem-solving under pressure."
+          />
         </motion.div>
 
         {/* Education */}

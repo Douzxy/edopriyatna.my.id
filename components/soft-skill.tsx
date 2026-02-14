@@ -27,7 +27,7 @@ export default function SoftSkill() {
   };
 
   return (
-    <section className="w-full max-w-6xl px-4 mx-auto mt-24">
+    <section className="w-full max-w-6xl px-4 mx-auto mb-24">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
