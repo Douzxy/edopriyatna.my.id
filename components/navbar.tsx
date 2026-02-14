@@ -2,19 +2,23 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
-
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/projects", label: "Projects" },
-  { href: "/contact", label: "Contact" },
-];
+import { useLanguage } from "@/components/language-provider";
+import { dictionaries } from "@/app/data/dictionaries";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [showNavbar, setShowNavbar] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const pathname = usePathname();
+  const { language, toggleLanguage } = useLanguage();
+  const t = dictionaries[language];
+
+  const navLinks = [
+    { href: "/", label: t.nav.home },
+    { href: "/about", label: t.nav.about },
+    { href: "/projects", label: t.nav.projects },
+    { href: "/contact", label: t.nav.contact },
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -64,7 +68,7 @@ export default function Navbar() {
 
         {/* Desktop Menu */}
         <div
-          className="hidden md:flex space-x-8 font-medium"
+          className="hidden md:flex items-center space-x-8 font-medium"
           style={{ fontFamily: "var(--font-sans)" }}
         >
           {navLinks.map(({ href, label }) => {
@@ -88,30 +92,85 @@ export default function Navbar() {
               </Link>
             );
           })}
+
+          {/* Language Toggle */}
+          <button
+            onClick={toggleLanguage}
+            className="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold border border-white/20 bg-white/5 hover:bg-white/15 text-[var(--foreground)] transition-all duration-300 cursor-pointer backdrop-blur-sm"
+            aria-label="Toggle language"
+          >
+            <span
+              className={`px-1.5 py-0.5 rounded-full transition-all duration-300 ${
+                language === "id"
+                  ? "bg-[var(--primary)] text-white"
+                  : "text-[var(--foreground)]/60"
+              }`}
+            >
+              ID
+            </span>
+            <span className="text-[var(--foreground)]/40">|</span>
+            <span
+              className={`px-1.5 py-0.5 rounded-full transition-all duration-300 ${
+                language === "en"
+                  ? "bg-[var(--primary)] text-white"
+                  : "text-[var(--foreground)]/60"
+              }`}
+            >
+              ENG
+            </span>
+          </button>
         </div>
 
         {/* Mobile toggle */}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden focus:outline-none"
-          aria-label="Toggle menu"
-        >
-          <svg
-            className="w-6 h-6 text-[var(--foreground)]"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            viewBox="0 0 24 24"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+        <div className="flex items-center gap-3 md:hidden">
+          {/* Language Toggle Mobile */}
+          <button
+            onClick={toggleLanguage}
+            className="flex items-center gap-1 px-2 py-1 rounded-full text-xs font-bold border border-white/20 bg-white/5 text-[var(--foreground)] transition-all duration-300 cursor-pointer"
+            aria-label="Toggle language"
           >
-            {isOpen ? (
-              <path d="M6 18L18 6M6 6l12 12" />
-            ) : (
-              <path d="M3 12h18M3 6h18M3 18h18" />
-            )}
-          </svg>
-        </button>
+            <span
+              className={`px-1 py-0.5 rounded-full transition-all duration-300 ${
+                language === "id"
+                  ? "bg-[var(--primary)] text-white"
+                  : "text-[var(--foreground)]/60"
+              }`}
+            >
+              ID
+            </span>
+            <span
+              className={`px-1 py-0.5 rounded-full transition-all duration-300 ${
+                language === "en"
+                  ? "bg-[var(--primary)] text-white"
+                  : "text-[var(--foreground)]/60"
+              }`}
+            >
+              EN
+            </span>
+          </button>
+
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="focus:outline-none"
+            aria-label="Toggle menu"
+          >
+            <svg
+              className="w-6 h-6 text-[var(--foreground)]"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              viewBox="0 0 24 24"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              {isOpen ? (
+                <path d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path d="M3 12h18M3 6h18M3 18h18" />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}

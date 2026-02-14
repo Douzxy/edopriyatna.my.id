@@ -5,6 +5,8 @@ import { Briefcase, Medal } from "lucide-react";
 import ParticleBackground from "./dustbackground";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useLanguage } from "@/components/language-provider";
+import { dictionaries } from "@/app/data/dictionaries";
 
 const vscodeColors = {
   keyword: "text-[#569CD6]",
@@ -15,9 +17,7 @@ const vscodeColors = {
   plain: "text-[#D4D4D4]",
 };
 
-type codeData = Record<string, string | undefined>;
-
-// Typing animation component for each line of code
+type codeData = Readonly<Record<string, string | undefined>>;
 
 const CodeBlock = memo(function CodeBlock({
   title,
@@ -25,10 +25,9 @@ const CodeBlock = memo(function CodeBlock({
   icon,
 }: {
   title: string;
-  data: codeData[];
+  data: readonly codeData[];
   icon?: React.ReactNode;
 }) {
-  // Variants for fade-in each object block with slight delay
   const containerVariants = {
     hidden: { opacity: 0, y: 20 },
     visible: (i = 1) => ({
@@ -71,7 +70,7 @@ const CodeBlock = memo(function CodeBlock({
             <br />
             {data.map((item, i) => {
               const entries = Object.entries(item).filter(
-                ([key]) => key !== undefined
+                ([key]) => key !== undefined,
               );
               return (
                 <motion.span
@@ -105,36 +104,11 @@ const CodeBlock = memo(function CodeBlock({
 });
 
 export default function About() {
-  const experience = [
-    {
-      role: "Staff ICT",
-      company: "Student One Islamic School",
-      period: "2025 - Present",
-      description:
-        "Supporting academic programs and managing digital platforms.",
-    },
-  ];
+  const { language } = useLanguage();
+  const t = dictionaries[language];
 
-  // const education = [
-  //   {
-  //     institution: "SMK Al Amanah – Rekayasa Perangkat Lunak (RPL)",
-  //     period: "2022 - 2025",
-  //     description: "Learned programming, databases, and web development.",
-  //   },
-  // ];
-
-  const achievements = [
-    {
-      title: "Juara 3 LKS IT Software Solution for Business",
-      event: "Provinsi Banten",
-      year: "2025",
-    },
-    {
-      title: "Juara 1 LKS IT Software Solution for Business",
-      event: "Kota Tangerang Selatan",
-      year: "2025",
-    },
-  ];
+  const experience = t.experienceData;
+  const achievements = t.achievementsData;
 
   return (
     <>
@@ -153,7 +127,7 @@ export default function About() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: "easeOut" }}
             >
-              About Me
+              {t.about.title}
             </motion.h2>
             <motion.p
               className="text-base sm:text-lg text-foreground max-w-2xl mx-auto mb-6"
@@ -161,30 +135,19 @@ export default function About() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3, duration: 1 }}
             >
-              I&apos;m a dedicated and creative full-stack web developer.
-              i&apos;m a dedicated and creative full-stack web developer with a
-              strong passion for building user-friendly, efficient, and
-              impactful web applications. My coding journey began with curiosity
-              and has grown into a professional path fueled by constant learning
-              and real-world project experience.
+              {t.about.description}
             </motion.p>
           </div>
 
           <div className="space-y-12">
             <CodeBlock
-              title="Experience"
+              title={t.about.experience}
               data={experience}
               icon={<Briefcase className="text-[#569CD6]" />}
             />
 
-            {/* <CodeBlock
-              title="Education"
-              data={education}
-              icon={<GraduationCap className="text-[#4EC9B0]" />}
-            /> */}
-
             <CodeBlock
-              title="achievements"
+              title={t.about.achievements}
               data={achievements}
               icon={<Medal className="text-[#FFD700]" />}
             />
@@ -223,7 +186,7 @@ export default function About() {
                     d="M9 5l7 7-7 7"
                   />
                 </motion.svg>
-               Show More
+                {t.about.showMore}
               </span>
               <span
                 className="

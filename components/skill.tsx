@@ -3,9 +3,13 @@
 import { useState, useMemo } from "react";
 import { skills } from "@/app/data/skill-data";
 import Image from "next/image";
+import { useLanguage } from "@/components/language-provider";
+import { dictionaries } from "@/app/data/dictionaries";
 
 export default function Skill() {
   const [showAll, setShowAll] = useState(false);
+  const { language } = useLanguage();
+  const t = dictionaries[language];
 
   const displayedSkills = useMemo(() => {
     return showAll ? skills : skills.slice(0, 3);
@@ -21,7 +25,7 @@ export default function Skill() {
   return (
     <section className="mt-24 w-full max-w-6xl px-4 mx-auto">
       <h2 className="text-2xl font-semibold text-[var(--secondary-foreground)] mb-6">
-        My Skills:
+        {t.skills.title}
       </h2>
 
       {/* Wrapper Grid with Overlay */}
@@ -65,7 +69,7 @@ export default function Skill() {
               : "bg-[var(--primary)] text-[var(--primary-foreground)] hover:bg-[var(--primary-foreground)] hover:text-[var(--background)]"
           }`}
         >
-          {showAll ? "Minimize" : "Show More"}
+          {showAll ? t.skills.minimize : t.skills.showMore}
         </button>
       </div>
     </section>

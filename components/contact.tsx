@@ -2,6 +2,8 @@
 
 import { Mail, Github, Phone, Instagram } from "lucide-react";
 import { motion } from "framer-motion";
+import { useLanguage } from "@/components/language-provider";
+import { dictionaries } from "@/app/data/dictionaries";
 
 const contactItems = [
   {
@@ -27,6 +29,9 @@ const contactItems = [
 ];
 
 export default function Contact() {
+  const { language } = useLanguage();
+  const t = dictionaries[language];
+
   return (
     <section
       id="contact"
@@ -39,7 +44,7 @@ export default function Contact() {
         viewport={{ once: true }}
         className="text-3xl sm:text-4xl font-bold text-center mb-4"
       >
-        Contact Me
+        {t.contact.title}
       </motion.h2>
 
       <motion.p
@@ -49,7 +54,7 @@ export default function Contact() {
         viewport={{ once: true }}
         className="text-center text-[var(--muted-foreground)] mb-12"
       >
-        I&apos;m always open to connect, collaborate, or simply chat. Reach me through any platform below.
+        {t.contact.description}
       </motion.p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">

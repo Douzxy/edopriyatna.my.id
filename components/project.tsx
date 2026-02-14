@@ -1,4 +1,4 @@
-"use client"; // pastikan ini ada paling atas jika kamu pakai Next.js App Router (Client Component)
+"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -7,16 +7,20 @@ import { projects } from "@/app/data/projects-data";
 import Skill from "./skill";
 import GithubStats from "./componentProject/githubstats";
 import BlurBackground from "./componentProject/blurBackground";
+import { useLanguage } from "@/components/language-provider";
+import { dictionaries } from "@/app/data/dictionaries";
 
 export default function Project() {
   const [isMobile, setIsMobile] = useState(false);
+  const { language } = useLanguage();
+  const t = dictionaries[language];
 
   useEffect(() => {
     const handleResize = () => {
       setIsMobile(window.innerWidth <= 768);
     };
 
-    handleResize(); // cek saat komponen pertama kali mount
+    handleResize();
     window.addEventListener("resize", handleResize);
 
     return () => window.removeEventListener("resize", handleResize);
@@ -47,17 +51,14 @@ export default function Project() {
         />
 
         <h1 className="relative z-10 text-4xl font-bold text-[var(--secondary-foreground)] mb-4 text-center">
-          My Projects
+          {t.projects.title}
         </h1>
         <p className="relative z-10 text-lg text-center max-w-2xl text-muted-foreground mb-10">
-          Some of the projects I have worked on include web application
-          development, API integration, and designing interactive user
-          interfaces. I continuously learn and improve my skills in the world of
-          web development.
+          {t.projects.description}
         </p>
 
         <h2 className="relative z-10 text-2xl font-semibold text-[var(--secondary-foreground)] mb-4">
-          Projects:
+          {t.projects.subtitle}
         </h2>
         <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 w-full max-w-6xl">
           {displayedProjects.map((project, index) => (
@@ -79,7 +80,6 @@ export default function Project() {
                   {project.title}
                 </h2>
 
-                {/* Tampilkan stack */}
                 <div className="flex flex-wrap gap-2 mt-2">
                   {project.stack?.map((tech: string, index: number) => (
                     <span
@@ -100,7 +100,7 @@ export default function Project() {
             href="/projects"
             className="px-6 py-2 rounded-xl text-white bg-primary hover:bg-background hover:border hover:border-primary transition"
           >
-            Show More
+            {t.projects.showMore}
           </Link>
         </div>
 

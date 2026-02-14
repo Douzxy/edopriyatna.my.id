@@ -3,8 +3,20 @@
 import { motion } from "framer-motion";
 import { Github, Instagram, Mail } from "lucide-react";
 import { FaDiscord, FaWhatsapp } from "react-icons/fa";
+import { useLanguage } from "@/components/language-provider";
+import { dictionaries } from "@/app/data/dictionaries";
 
 export default function Footer() {
+  const { language } = useLanguage();
+  const t = dictionaries[language];
+
+  const quickLinks = [
+    { href: "", label: t.nav.home },
+    { href: "#about", label: t.nav.about },
+    { href: "#projects", label: t.nav.projects },
+    { href: "#contact", label: t.nav.contact },
+  ];
+
   return (
     <footer className="bg-[var(--secondary)] text-[var(--secondary-foreground)] pt-16 pb-8 mt-24 relative overflow-hidden border-t border-[var(--border)] w-full">
       {/* Background Glows */}
@@ -18,56 +30,33 @@ export default function Footer() {
             Douzxy
           </h1>
           <p className="text-sm text-[var(--muted-foreground)]">
-            Fullstack Developer & Creative Technologist. Passionate about tech,
-            design, and collaboration.
+            {t.footer.branding}
           </p>
         </div>
 
         {/* Quick Links */}
         <div className="text-center md:text-left space-y-3">
           <h1 className="text-lg font-semibold text-[var(--foreground)]">
-            Quick Links
+            {t.footer.quickLinks}
           </h1>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-sm text-[var(--muted-foreground)]">
-            <li>
-              <a
-                href=""
-                className="hover:text-[var(--primary)] transition-colors"
-              >
-                Home
-              </a>
-            </li>
-            <li>
-              <a
-                href="#about"
-                className="hover:text-[var(--primary)] transition-colors"
-              >
-                About
-              </a>
-            </li>
-            <li>
-              <a
-                href="#projects"
-                className="hover:text-[var(--primary)] transition-colors"
-              >
-                Projects
-              </a>
-            </li>
-            <li>
-              <a
-                href="#contact"
-                className="hover:text-[var(--primary)] transition-colors"
-              >
-                Contact
-              </a>
-            </li>
+            {quickLinks.map((link, i) => (
+              <li key={i}>
+                <a
+                  href={link.href}
+                  className="hover:text-[var(--primary)] transition-colors"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
 
         {/* Socials */}
         <div className="text-center md:text-left space-y-3">
           <h1 className="text-lg font-semibold text-[var(--foreground)]">
-            Find Me On
+            {t.footer.findMe}
           </h1>
           <div className="grid grid-cols-3 sm:grid-cols-5 gap-4 justify-items-center md:justify-items-start">
             <SocialLink
@@ -101,7 +90,7 @@ export default function Footer() {
 
       {/* Footer Bottom */}
       <div className="mt-10 pt-6 text-center text-sm text-[var(--muted-foreground)] border-t border-[var(--border)]">
-        &copy; {new Date().getFullYear()} Douzxy. All rights reserved.
+        &copy; {new Date().getFullYear()} Douzxy. {t.footer.copyright}
       </div>
     </footer>
   );

@@ -1,9 +1,16 @@
+"use client";
+
 import TypingName from "./componentHero/typingName";
 import HeroButton from "./componentHero/heroButton";
 import HeroImage from "./componentHero/heroImage";
 import HeroBackground from "./componentHero/heroBackground";
+import { useLanguage } from "@/components/language-provider";
+import { dictionaries } from "@/app/data/dictionaries";
 
 export default function Hero() {
+  const { language } = useLanguage();
+  const t = dictionaries[language];
+
   return (
     <section
       id="hero"
@@ -14,14 +21,13 @@ export default function Hero() {
       <div className="relative z-10 w-full max-w-7xl mx-auto p-12 grid md:grid-cols-2 gap-10 items-center font-mono text-white">
         <div className="space-y-6">
           <span className="text-sm text-primary uppercase tracking-widest">
-            Hello, my name is
+            {t.hero.greeting}
           </span>
 
           <TypingName />
 
           <p className="text-base md:text-lg text-primary/80 leading-relaxed">
-            I&apos;m a passionate Full Stack Developer focused on building
-            clean, scalable, and user-centric web applications.
+            {t.hero.description}
           </p>
 
           <HeroButton />
