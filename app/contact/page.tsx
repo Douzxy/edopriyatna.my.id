@@ -9,41 +9,47 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { motion } from "framer-motion";
-
-const contactItems = [
-  {
-    icon: <Phone className="w-6 h-6" />,
-    label: "WhatsApp",
-    href: "https://wa.me/6285718670690",
-  },
-  {
-    icon: <Github className="w-6 h-6" />,
-    label: "GitHub",
-    href: "https://github.com/douzxy",
-  },
-  {
-    icon: <Instagram className="w-6 h-6" />,
-    label: "Instagram",
-    href: "https://instagram.com/edopriyatnaa",
-  },
-  {
-    icon: <Mail className="w-6 h-6" />,
-    label: "Email",
-    href: "mailto:edopriyatna02@gmail.com",
-  },
-  {
-    icon: <Linkedin className="w-6 h-6" />,
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/edopriyatna",
-  },
-  {
-    icon: <MessageSquare className="w-6 h-6" />,
-    label: "Discord",
-    href: "https://discordapp.com/users/douzxy",
-  },
-];
+import { useLanguage } from "@/components/language-provider";
+import { dictionaries } from "@/app/data/dictionaries";
 
 export default function ContactPage() {
+  const { language } = useLanguage();
+  const t = dictionaries[language];
+  const page = t.contactPage;
+
+  const contactItems = [
+    {
+      icon: <Phone className="w-6 h-6" />,
+      label: t.contact.whatsapp,
+      href: "https://wa.me/6285718670690",
+    },
+    {
+      icon: <Github className="w-6 h-6" />,
+      label: t.contact.github,
+      href: "https://github.com/douzxy",
+    },
+    {
+      icon: <Instagram className="w-6 h-6" />,
+      label: t.contact.instagram,
+      href: "https://instagram.com/edopriyatnaa",
+    },
+    {
+      icon: <Mail className="w-6 h-6" />,
+      label: t.contact.email,
+      href: "mailto:edopriyatna02@gmail.com",
+    },
+    {
+      icon: <Linkedin className="w-6 h-6" />,
+      label: page.linkedin,
+      href: "https://www.linkedin.com/in/edopriyatna",
+    },
+    {
+      icon: <MessageSquare className="w-6 h-6" />,
+      label: page.discord,
+      href: "https://discordapp.com/users/douzxy",
+    },
+  ];
+
   return (
     <main className="min-h-screen flex flex-col items-center justify-center px-6 py-24 text-[var(--foreground)] font-sans bg-gradient-to-br from-[var(--background)] to-[var(--card)] relative overflow-hidden">
       {/* Animated subtle grid pattern */}
@@ -66,7 +72,7 @@ export default function ContactPage() {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className="text-5xl sm:text-6xl font-extrabold mb-8 z-10 tracking-wide"
       >
-        Contact Me
+        {page.title}
       </motion.h1>
 
       <motion.p
@@ -76,8 +82,7 @@ export default function ContactPage() {
         transition={{ delay: 0.1, duration: 0.6 }}
         className="max-w-xl text-center text-[var(--muted-foreground)] mb-20 z-10 leading-relaxed text-lg"
       >
-        I&apos;m always open to connect, collaborate, or just have a friendly
-        chat. Reach out through any platform below!
+        {page.description}
       </motion.p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 max-w-5xl w-full z-10">
@@ -113,10 +118,14 @@ export default function ContactPage() {
       <style jsx>{`
         @keyframes gridShift {
           0% {
-            background-position: 0 0, 0 0;
+            background-position:
+              0 0,
+              0 0;
           }
           100% {
-            background-position: 40px 40px, 40px 40px;
+            background-position:
+              40px 40px,
+              40px 40px;
           }
         }
       `}</style>

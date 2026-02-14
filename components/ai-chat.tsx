@@ -44,7 +44,7 @@ const chatDictionaries = {
       "Is he available for freelance?",
     ],
     clearChat: "Clear chat",
-    poweredBy: "Powered by AI",
+    poweredBy: "Powered by Douzxy",
   },
   id: {
     title: "Chat dengan Asisten AI",
@@ -77,7 +77,7 @@ const chatDictionaries = {
       "Apakah dia available untuk freelance?",
     ],
     clearChat: "Hapus chat",
-    poweredBy: "Didukung oleh AI",
+    poweredBy: "Didukung oleh Douzxy",
   },
 };
 
@@ -807,7 +807,7 @@ export default function AiChat() {
                 </button>
               </div>
               <p className="text-[9px] text-[var(--muted-foreground)] text-center mt-1.5 opacity-60">
-                {t.poweredBy} ✨
+                {t.poweredBy} 
               </p>
             </form>
           </motion.div>

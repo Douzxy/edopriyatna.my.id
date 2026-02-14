@@ -242,8 +242,7 @@ export default function ExperienceAchievements() {
   const t = dictionaries[language];
   const [viewMode, setViewMode] = useState<"code" | "visual">("visual");
 
-  const sectionTitle =
-    language === "en" ? "Experience & Achievements" : "Pengalaman & Prestasi";
+  const sectionTitle = t.about.experienceAndAchievements;
 
   // Data for CodeBlock view
   const expCodeData: readonly codeData[] = t.experienceData;

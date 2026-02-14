@@ -6,6 +6,8 @@ import { Github, ArrowLeft, ExternalLink, AlertTriangle } from "lucide-react";
 import { motion } from "framer-motion";
 import { use } from "react";
 import Link from "next/link";
+import { useLanguage } from "@/components/language-provider";
+import { dictionaries } from "@/app/data/dictionaries";
 
 export default function ProjectPage({
   params,
@@ -13,12 +15,14 @@ export default function ProjectPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = use(params);
+  const { language } = useLanguage();
+  const t = dictionaries[language];
   const project = projects.find((p) => p.slug === slug);
 
   if (!project) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[var(--background)] text-[var(--foreground)]">
-        <h1 className="text-2xl font-bold">Project not found</h1>
+        <h1 className="text-2xl font-bold">{t.projects.projectNotFound}</h1>
       </div>
     );
   }
@@ -53,7 +57,7 @@ export default function ProjectPage({
             {project.title}
           </h1>
           <p className="text-lg leading-relaxed text-[var(--muted-foreground)] mb-8">
-            {project.description}
+            {project.description[language]}
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8">
@@ -65,17 +69,17 @@ export default function ProjectPage({
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-green-600 text-white font-semibold shadow-lg border border-green-600 hover:bg-green-700 hover:scale-[1.02] transition-all duration-200 ease-in-out"
               >
-                Visit Website
+                {t.projects.visitWebsite}
                 <ExternalLink className="w-5 h-5" />
               </a>
             ) : (
               <button
                 disabled
                 className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gray-300 text-gray-500 font-semibold shadow-inner border border-gray-400 cursor-not-allowed"
-                title="Website currently unavailable"
+                title={t.projects.websiteUnavailable}
               >
                 <AlertTriangle className="w-5 h-5" />
-                Visit Website
+                {t.projects.visitWebsite}
               </button>
             )}
 
@@ -86,7 +90,7 @@ export default function ProjectPage({
               rel="noopener noreferrer"
               className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold shadow-lg border border-[var(--primary)] hover:bg-[var(--secondary)] hover:text-[var(--secondary-foreground)] hover:scale-[1.02] transition-all duration-200 ease-in-out"
             >
-              View Repository
+              {t.projects.viewRepository}
               <Github className="w-5 h-5" />
             </a>
 
@@ -94,7 +98,7 @@ export default function ProjectPage({
             <Link href="/projects" className="col-span-1 sm:col-span-1">
               <button className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold shadow-lg border-2 border-[var(--secondary)] hover:bg-[var(--background)] hover:scale-[1.02] transition-all duration-200 ease-in-out hover:cursor-pointer">
                 <ArrowLeft className="w-5 h-5" />
-                Back to Projects
+                {t.projects.backToProjects}
               </button>
             </Link>
 

@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { Briefcase, GraduationCap } from "lucide-react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
+import { useLanguage } from "@/components/language-provider";
+import { dictionaries } from "@/app/data/dictionaries";
 
 const ParticleBackground = dynamic(
   () => import("@/components/particlesAbout"),
@@ -53,7 +55,21 @@ const CardItem = ({
   </div>
 );
 
+// Image paths for each section (static, not translated)
+const experienceImages = ["/images/StafACT.jpg", "/images/ITTS.jpg"];
+const experienceAlts = [
+  "Student One Islamic School",
+  "Institut Teknologi Tangerang Selatan",
+];
+const achievementImages = ["/images/lksbanten.jpg", "/images/lkstangsel.jpg"];
+const educationImages = ["/images/SmkAlAmanah.jpg"];
+const educationAlts = ["SMK Al Amanah"];
+
 export default function AboutPage() {
+  const { language } = useLanguage();
+  const t = dictionaries[language];
+  const page = t.aboutPage;
+
   return (
     <section className="relative w-full bg-[var(--background)] text-white py-16 px-4 sm:px-6 md:px-12 lg:px-24 overflow-hidden min-h-screen">
       {/* Particle Background */}
@@ -68,17 +84,13 @@ export default function AboutPage() {
         animate="visible"
         variants={fadeIn}
       >
-        <h1 className="text-4xl sm:text-5xl font-bold mb-4">About Me</h1>
+        <h1 className="text-4xl sm:text-5xl font-bold mb-4">{page.title}</h1>
         <p className="text-base sm:text-lg text-gray-300 leading-relaxed">
-          I&apos;m a dedicated and creative full-stack web developer with a
-          strong passion for building user-friendly, efficient, and impactful
-          web applications. My coding journey began with curiosity and has grown
-          into a professional path fueled by constant learning and real-world
-          project experience.
+          {page.description}
         </p>
       </motion.div>
 
-      {/* Education & Experience & Achiement */}
+      {/* Education & Experience & Achievement */}
       <div className="space-y-16 sm:space-y-20 max-w-5xl mx-auto relative z-10 px-2">
         {/* Experience */}
         <motion.div
@@ -91,27 +103,27 @@ export default function AboutPage() {
         >
           <h2 className="text-3xl font-semibold flex items-center gap-3 text-[#569CD6]">
             <Briefcase />
-            Experience
+            {page.experienceTitle}
           </h2>
 
-          <CardItem
-            imageSrc="/images/StafACT.jpg"
-            alt="Student One Islamic School"
-            title="Staff ICT – Student One Islamic School"
-            subtitle="2025 - Present"
-            description="At Student One Islamic School, I provide technical and administrative support, including developing a Laravel-based fisheries website, managing digital platforms, and assisting in academic and extracurricular activities."
-          />
-
-          <CardItem
-            imageSrc="/images/ITTS.jpg"
-            alt="Institut Teknologi Tangerang Selatan"
-            title="IT Support – Institut Teknologi Tangerang Selatan"
-            subtitle="Feb 2024 - May 2024"
-            description="During my internship, I assisted with website development, maintained computer lab equipment, and supported day-to-day IT operations within the campus environment."
-          />
+          {page.experiences.map(
+            (
+              exp: { title: string; subtitle: string; description: string },
+              index: number,
+            ) => (
+              <CardItem
+                key={index}
+                imageSrc={experienceImages[index] || "/images/default.jpg"}
+                alt={experienceAlts[index] || exp.title}
+                title={exp.title}
+                subtitle={exp.subtitle}
+                description={exp.description}
+              />
+            ),
+          )}
         </motion.div>
 
-        {/* Achiement */}
+        {/* Achievement */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -122,23 +134,29 @@ export default function AboutPage() {
         >
           <h2 className="text-3xl font-semibold flex items-center gap-3 text-[#FFD700]">
             <Briefcase />
-            Achiement
+            {page.achievementTitle}
           </h2>
 
-          <CardItem
-            imageSrc="/images/lksbanten.jpg"
-            alt="3rd Place – LKS Banten IT Software Solution for Business"
-            title="3rd Place – LKS Banten"
-            subtitle="2025"
-            description="Won 3rd place in the provincial LKS competition (IT Software Solution for Business), showcasing competence in building software solutions aligned with business needs and industry standards."
-          />
-          <CardItem
-            imageSrc="/images/lkstangsel.jpg"
-            alt="1st Place – LKS Tangerang Selatan IT Software Solution for Business"
-            title="1st Place – LKS Tangerang Selatan"
-            subtitle="2025"
-            description="Achieved 1st place in the city-level LKS (IT Software Solution for Business), demonstrating strong skills in business-oriented software development and problem-solving under pressure."
-          />
+          {page.achievements.map(
+            (
+              ach: {
+                title: string;
+                subtitle: string;
+                description: string;
+                alt: string;
+              },
+              index: number,
+            ) => (
+              <CardItem
+                key={index}
+                imageSrc={achievementImages[index] || "/images/default.jpg"}
+                alt={ach.alt}
+                title={ach.title}
+                subtitle={ach.subtitle}
+                description={ach.description}
+              />
+            ),
+          )}
         </motion.div>
 
         {/* Education */}
@@ -152,16 +170,24 @@ export default function AboutPage() {
         >
           <h2 className="text-3xl font-semibold flex items-center gap-3 text-[#4EC9B0]">
             <GraduationCap />
-            Education
+            {page.educationTitle}
           </h2>
 
-          <CardItem
-            imageSrc="/images/SmkAlAmanah.jpg"
-            alt="SMK Al Amanah"
-            title="SMK Al Amanah – RPL (Rekayasa Perangkat Lunak)"
-            subtitle="2022 - 2025"
-            description="At SMK Al Amanah, I focused on Software Engineering, building a strong foundation in programming, software development, and real project implementation. The hands-on curriculum gave me experience with web development, database management, and teamwork, helping me grow into an industry-ready developer."
-          />
+          {page.education.map(
+            (
+              edu: { title: string; subtitle: string; description: string },
+              index: number,
+            ) => (
+              <CardItem
+                key={index}
+                imageSrc={educationImages[index] || "/images/default.jpg"}
+                alt={educationAlts[index] || edu.title}
+                title={edu.title}
+                subtitle={edu.subtitle}
+                description={edu.description}
+              />
+            ),
+          )}
         </motion.div>
       </div>
     </section>

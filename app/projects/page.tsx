@@ -4,17 +4,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/app/data/projects-data";
+import { useLanguage } from "@/components/language-provider";
+import { dictionaries } from "@/app/data/dictionaries";
 
 export default function ProjectsPage() {
+  const { language } = useLanguage();
+  const t = dictionaries[language];
+
   return (
     <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] py-16 px-4 sm:px-8 lg:px-16">
       <div className="max-w-7xl mx-auto">
         <h1 className="text-4xl font-bold text-center mb-6 text-[var(--secondary-foreground)]">
-          All Projects
+          {t.projects.allProjects}
         </h1>
         <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-10">
-          Jelajahi seluruh proyek yang telah saya bangun, mulai dari web app
-          sederhana sampai integrasi API yang kompleks.
+          {t.projects.allProjectsDescription}
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">

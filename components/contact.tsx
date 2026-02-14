@@ -5,32 +5,32 @@ import { motion } from "framer-motion";
 import { useLanguage } from "@/components/language-provider";
 import { dictionaries } from "@/app/data/dictionaries";
 
-const contactItems = [
-  {
-    icon: <Phone className="w-5 h-5 text-[var(--primary)]" />,
-    label: "WhatsApp",
-    href: "https://wa.me/6285718670690",
-  },
-  {
-    icon: <Github className="w-5 h-5 text-[var(--primary)]" />,
-    label: "GitHub",
-    href: "https://github.com/douzxy",
-  },
-  {
-    icon: <Mail className="w-5 h-5 text-[var(--primary)]" />,
-    label: "Email",
-    href: "mailto:edopriyatna02@gmail.com",
-  },
-  {
-    icon: <Instagram className="w-5 h-5 text-[var(--primary)]" />,
-    label: "Instagram",
-    href: "https://instagram.com/edopriyatnaa",
-  },
-];
-
 export default function Contact() {
   const { language } = useLanguage();
   const t = dictionaries[language];
+
+  const contactItems = [
+    {
+      icon: <Phone className="w-5 h-5 text-[var(--primary)]" />,
+      label: t.contact.whatsapp,
+      href: "https://wa.me/6285718670690",
+    },
+    {
+      icon: <Github className="w-5 h-5 text-[var(--primary)]" />,
+      label: t.contact.github,
+      href: "https://github.com/douzxy",
+    },
+    {
+      icon: <Mail className="w-5 h-5 text-[var(--primary)]" />,
+      label: t.contact.email,
+      href: "mailto:edopriyatna02@gmail.com",
+    },
+    {
+      icon: <Instagram className="w-5 h-5 text-[var(--primary)]" />,
+      label: t.contact.instagram,
+      href: "https://instagram.com/edopriyatnaa",
+    },
+  ];
 
   return (
     <section
