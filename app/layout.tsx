@@ -143,7 +143,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased bg-[var(--background)] text-[var(--secondary)] font-sans">
+      <body
+        className="antialiased bg-[var(--background)] text-[var(--secondary)] font-sans"
+        suppressHydrationWarning
+      >
         <LayoutWrapper>
           {children}
           <Analytics />

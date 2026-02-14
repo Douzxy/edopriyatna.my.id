@@ -4,8 +4,6 @@ import Project from "@/components/project";
 import Contact from "@/components/contact";
 import Footer from "@/components/footer";
 import SoftSkill from "@/components/soft-skill";
-import Experience from "@/components/experience";
-import Certification from "@/components/certification";
 
 export default function Home() {
   return (
@@ -13,8 +11,6 @@ export default function Home() {
       <Hero />
       <About />
       <SoftSkill />
-      <Experience />
-      <Certification />
       <Project />
       <Contact />
       <Footer />
