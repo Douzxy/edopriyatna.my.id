@@ -1,5 +1,65 @@
 export const projects = [
   {
+    title: "Evolve Digital",
+    slug: "evolve-digital",
+    description: {
+      en: "A Global Digital BrandTech Agency specializing in Web Development, Digital Marketing, E-commerce Solutions, and Branding to help businesses grow.",
+      id: "Agensi BrandTech Digital Global yang berspesialisasi dalam Pengembangan Web, Pemasaran Digital, Solusi E-commerce, dan Branding untuk membantu bisnis berkembang.",
+    },
+    image: "/images/evolve-digital-web.png",
+    githubrepo: "",
+    url: "https://evolvedigital.vercel.app/",
+    stack: ["Next.js", "Tailwind CSS", "TypeScript"],
+  },
+  {
+    title: "Infravox Nusantara",
+    slug: "infravox-nusantara",
+    description: {
+      en: "A modern web platform for infrastructure and communication solutions in Nusantara. Built for performance and scalability.",
+      id: "Platform web modern untuk solusi infrastruktur dan komunikasi di Nusantara. Dibangun untuk performa dan skalabilitas.",
+    },
+    image: "/images/infravox-nusantara-web.png",
+    githubrepo: "",
+    url: "https://infravox-nusantara.vercel.app/",
+    stack: ["Next.js", "Tailwind CSS", "TypeScript"],
+  },
+  {
+    title: "Verdeva",
+    slug: "verdeva",
+    description: {
+      en: "A premium e-commerce platform for selling exotic and decorative plants. Features a modern design, seamless shopping experience, and AI-powered plant care assistant.",
+      id: "Platform e-commerce premium untuk menjual tanaman eksotis dan hias. Menampilkan desain modern, pengalaman belanja yang mulus, dan asisten perawatan tanaman bertenaga AI.",
+    },
+    image: "/images/verdeva-web.png",
+    githubrepo: "",
+    url: "https://verdeva.vercel.app/",
+    stack: ["Next.js", "Tailwind CSS", "TypeScript"],
+  },
+  {
+    title: "Abadikan Studio",
+    slug: "abadikan-studio",
+    description: {
+      en: "A creative photography and videography studio website showcasing portfolios and booking services. Designed to capture and immortalize moments with elegance.",
+      id: "Website studio fotografi dan videografi kreatif yang menampilkan portofolio dan layanan pemesanan. Dirancang untuk mengabadikan momen dengan elegan.",
+    },
+    image: "/images/abadikan-studio-web.png",
+    githubrepo: "",
+    url: "https://abadikan-studio.vercel.app/",
+    stack: ["Next.js", "Tailwind CSS", "TypeScript"],
+  },
+  {
+    title: "SPMB Student One Islamic School",
+    slug: "spmb-student-one-islamic-school",
+    description: {
+      en: "A comprehensive New Student Admission System (SPMB) for Student One Islamic School. Streamlines the registration, selection, and announcement process for applicants.",
+      id: "Sistem Penerimaan Murid Baru (SPMB) yang komprehensif untuk Student One Islamic School. Menyederhanakan proses pendaftaran, seleksi, dan pengumuman bagi calon siswa.",
+    },
+    image: "/images/spmb-so-web.png",
+    githubrepo: "",
+    url: "https://spmb.studentoneislamicschool.sch.id/",
+    stack: ["PHP", "Tailwind CSS", "JavaScript", "MySQL"],
+  },
+  {
     title: "Portfolio Dark Theme",
     slug: "portfolio-dark-theme",
     description: {
@@ -7,21 +67,9 @@ export const projects = [
       id: "Website portofolio pribadi dengan tema gelap yang elegan dan tata letak responsif. Dirancang untuk menampilkan proyek, keahlian, dan pengalaman secara interaktif.",
     },
     image: "/images/PortfolioDarkTheme.png",
-    githubrepo: "https://github.com/Douzxy/PortfolioDarkTheme",
+    githubrepo: "",
     url: "https://portofolio-theme-dark.vercel.app/",
     stack: ["HTML", "JavaScript", "Tailwind CSS"],
-  },
-  {
-    title: "Print Certificate Webinar (CodeIgniter)",
-    slug: "print-certificate",
-    description: {
-      en: "A CodeIgniter-based application that allows event organizers to automatically generate and print participant certificates efficiently and systematically.",
-      id: "Aplikasi berbasis CodeIgniter yang memungkinkan penyelenggara acara untuk membuat dan mencetak sertifikat peserta secara otomatis, efisien, dan sistematis.",
-    },
-    image: "/images/WebinarITTS.png",
-    githubrepo: "https://github.com/Douzxy/qr",
-    url: "",
-    stack: ["PHP", "CodeIgniter", "Bootstrap"],
   },
   {
     title: "Squid Landing Page",
@@ -34,41 +82,5 @@ export const projects = [
     githubrepo: "https://github.com/Douzxy/Squid",
     url: "https://squid-edo-priyatnas-projects.vercel.app/",
     stack: ["HTML", "Tailwind CSS", "JavaScript"],
-  },
-  {
-    title: "Wimcycle",
-    slug: "wimcycle",
-    description: {
-      en: "A simple and modern website for a fictional cycling event. Built with HTML, CSS, and JavaScript for a responsive and interactive user experience.",
-      id: "Website sederhana dan modern untuk acara bersepeda fiktif. Dibangun dengan HTML, CSS, dan JavaScript untuk pengalaman pengguna yang responsif dan interaktif.",
-    },
-    image: "/images/wimcycle.png",
-    githubrepo: "https://github.com/Douzxy/Wimcycle",
-    url: "https://wimcycle.vercel.app/",
-    stack: ["PHP", "Tailwind CSS", "JavaScript", "MySQL"],
-  },
-  {
-    title: "LaundryApp",
-    slug: "laundry-app",
-    description: {
-      en: "A laundry management application built with Laravel. Features include transaction tracking, laundry status updates, admin login, and receipt/report printing.",
-      id: "Aplikasi manajemen laundry yang dibangun dengan Laravel. Fitur meliputi pelacakan transaksi, pembaruan status laundry, login admin, dan pencetakan struk/laporan.",
-    },
-    image: "/images/laundryapp.png",
-    githubrepo: "https://github.com/Douzxy/LaundryApp",
-    url: "",
-    stack: ["PHP", "Bootstrap", "MySQL"],
-  },
-  {
-    title: "Laundry Landing Page (Laravel)",
-    slug: "laundry",
-    description: {
-      en: "A modern, clean landing page for promoting laundry services. Built using Laravel and Tailwind CSS for fast performance and easy content management.",
-      id: "Landing page yang modern dan bersih untuk mempromosikan layanan laundry. Dibangun menggunakan Laravel dan Tailwind CSS untuk performa cepat dan manajemen konten yang mudah.",
-    },
-    image: "/images/landingpagelaundry.png",
-    githubrepo: "https://github.com/Douzxy/Laundry",
-    url: "",
-    stack: ["Laravel", "Tailwind CSS", "Blade"],
   },
 ];

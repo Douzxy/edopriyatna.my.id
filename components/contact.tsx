@@ -35,7 +35,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="w-full max-w-5xl px-6 py-20 mx-auto text-[var(--foreground)]"
+      className="w-full max-w-7xl p-12 mx-auto text-[var(--foreground)]"
     >
       <motion.h2
         initial={{ opacity: 0, y: 20 }}

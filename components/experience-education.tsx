@@ -1,0 +1,283 @@
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { workExperience, education } from "@/app/data/experience-data";
+import { Briefcase, MapPin, Clock } from "lucide-react";
+import Image from "next/image";
+import { useLanguage } from "@/components/language-provider";
+import { useViewMode } from "@/components/view-mode-provider";
+
+// Helper to calculate duration
+function calculateDuration(
+  startDateStr: string,
+  endDateStr: string,
+  lang: "en" | "id",
+) {
+  // Parse "Jun 2025" -> Date
+  const start = new Date(startDateStr);
+  const end =
+    endDateStr === "Present" || endDateStr === "Sekarang"
+      ? new Date()
+      : new Date(endDateStr);
+
+  const diffTime = Math.abs(end.getTime() - start.getTime());
+  const diffMonths = Math.ceil(diffTime / (1000 * 60 * 60 * 24 * 30));
+
+  const years = Math.floor(diffMonths / 12);
+  const months = diffMonths % 12;
+
+  if (lang === "id") {
+    let result = "";
+    if (years > 0) result += `${years} Tahun `;
+    if (months > 0) result += `${months} Bulan`;
+    return result.trim() || "< 1 Bulan";
+  } else {
+    let result = "";
+    if (years > 0) result += `${years} Year${years > 1 ? "s" : ""} `;
+    if (months > 0) result += `${months} Month${months > 1 ? "s" : ""}`;
+    return result.trim() || "< 1 Month";
+  }
+}
+
+// Add preview prop
+export default function ExperienceEducation({
+  preview = false,
+}: {
+  preview?: boolean;
+}) {
+  const { viewMode } = useViewMode();
+  const { language } = useLanguage();
+  const lang = language === "id" ? "id" : "en";
+
+  return (
+    <section>
+      <div className="flex flex-col items-center gap-2 mb-12">
+        <h2 className="text-2xl font-semibold text-white mb-4 text-center">
+          Experience & Education
+        </h2>
+      </div>
+
+      {viewMode === "visual" ? (
+        <>
+          <div className="relative max-w-5xl mx-auto">
+            {/* Timeline Line */}
+            <div className="absolute left-6 sm:left-1/2 sm:-translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[var(--primary)] via-[var(--primary)]/50 to-transparent" />
+
+            <div className="space-y-12">
+              {[
+                ...(preview ? workExperience.slice(0, 1) : workExperience).map(
+                  (w: any) => ({
+                    ...w,
+                    category: "Experience",
+                  }),
+                ),
+                ...(preview ? education.slice(0, 1) : education).map(
+                  (e: any) => ({ ...e, category: "Education" }),
+                ),
+              ].map((item: any, index) => {
+                const isWork = "role" in item;
+                // START LEFT (index 0), then RIGHT (index 1)
+                const isRight = index % 2 !== 0;
+
+                // Resolve localized strings safely
+                // Work: Title=Company, Subtitle=Role
+                // Edu: Title=Institution, Subtitle=Degree
+                const headerTitle = isWork ? item.company : item.institution;
+                const subHeader = isWork ? item.role[lang] : item.degree[lang];
+
+                // Modality (Work) or Field (Education)
+                const details = isWork ? item.modality[lang] : item.field[lang];
+
+                const periodObj = item.period;
+                const periodText =
+                  typeof periodObj === "object" ? periodObj[lang] : periodObj;
+
+                // Calculate Duration dynamically
+                let duration =
+                  isWork && item.duration ? item.duration[lang] : null;
+
+                // Force calculation if "Present" or empty duration for active role
+                const periodEn =
+                  typeof periodObj === "object" ? periodObj.en : periodObj;
+                const periodId =
+                  typeof periodObj === "object" ? periodObj.id : periodObj;
+
+                if (
+                  isWork &&
+                  ((periodEn && periodEn.includes("Present")) ||
+                    (periodId && periodId.includes("Sekarang")) ||
+                    !duration)
+                ) {
+                  const startDate = (periodEn || periodId).split("-")[0].trim();
+                  duration = calculateDuration(
+                    startDate,
+                    lang === "id" ? "Sekarang" : "Present",
+                    lang,
+                  );
+                }
+
+                // Handle types/GPA safely
+                let typeLabel = null;
+                if (isWork && item.type) {
+                  typeLabel = item.type[lang];
+                } else if (!isWork && item.gpa) {
+                  const label = lang === "id" ? "IPK" : "GPA";
+                  typeLabel = `${label}: ${item.gpa}`;
+                }
+
+                const logo = item.logo;
+                const url = item.url || "#";
+
+                return (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.1, duration: 0.5 }}
+                    viewport={{ once: true }}
+                    className={`relative flex items-start gap-6 ${
+                      isRight ? "sm:flex-row" : "sm:flex-row-reverse"
+                    }`}
+                  >
+                    {/* Dot */}
+                    <div className="absolute left-6 sm:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-[var(--primary)] border-2 border-[var(--background)] shadow-lg z-10 ring-4 ring-[var(--primary)]/20" />
+
+                    {/* Content Wrapper */}
+                    <div
+                      className={`ml-14 sm:ml-0 sm:w-[45%] ${
+                        isRight ? "sm:ml-auto" : "sm:mr-auto"
+                      }`}
+                    >
+                      {/* Category Label */}
+                      <div className="mb-2 text-sm font-bold uppercase tracking-wider text-[var(--primary)] text-left ml-1">
+                        {item.category}
+                      </div>
+
+                      <div className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-[var(--primary)]/30 transition-all duration-300 shadow-lg group flex flex-col items-start text-left">
+                        {/* Header: Logo & Badge */}
+                        <div className="flex items-center gap-3 mb-4 w-full flex-row">
+                          <div className="w-12 h-12 shrink-0 rounded-xl bg-white p-1.5 flex items-center justify-center overflow-hidden shadow-sm">
+                            {logo ? (
+                              <Image
+                                src={logo}
+                                alt={headerTitle}
+                                width={48}
+                                height={48}
+                                className="object-contain w-full h-full"
+                              />
+                            ) : (
+                              <Briefcase className="w-6 h-6 text-gray-400" />
+                            )}
+                          </div>
+                          <span className="text-xs font-medium px-3 py-1 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] whitespace-nowrap">
+                            {periodText}
+                          </span>
+                        </div>
+
+                        {/* Title (Company/Institution) -> Linked */}
+                        <Link
+                          href={url}
+                          target="_blank"
+                          className="text-xl font-bold text-white hover:text-[var(--primary)] hover:underline decoration-[var(--primary)] underline-offset-4 transition-colors block"
+                        >
+                          {headerTitle}
+                        </Link>
+
+                        {/* Subtitle (Role/Degree) */}
+                        <div className="text-base font-medium text-[var(--secondary-foreground)] mt-1">
+                          {subHeader}
+                        </div>
+
+                        {/* Details (Location, etc.) */}
+                        <div className="flex flex-col gap-1 mt-3 text-sm text-[var(--muted-foreground)] items-start">
+                          <div className="flex items-center gap-1.5">
+                            <MapPin className="w-3.5 h-3.5" />
+                            <span>{item.location}</span>
+                          </div>
+
+                          {details && (
+                            <div className="flex items-center gap-1.5 text-xs text-[var(--foreground)] opacity-80">
+                              <span>• {details}</span>
+                            </div>
+                          )}
+
+                          {typeLabel && (
+                            <div className="flex items-center gap-2 mt-1">
+                              <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-xs">
+                                {typeLabel}
+                              </span>
+                            </div>
+                          )}
+
+                          {duration && (
+                            <div className="flex items-center gap-1.5 text-xs text-[var(--primary)]/80 mt-1">
+                              <Clock className="w-3 h-3" />
+                              {duration}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </>
+      ) : (
+        <div className="space-y-8">
+          {/* Experience File */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.1 }}
+            className="max-w-4xl mx-auto w-full bg-[#1e1e1e] rounded-xl overflow-hidden border border-white/10 shadow-2xl"
+          >
+            <div className="flex items-center gap-2 px-4 py-3 bg-white/5 border-b border-white/5">
+              <div className="flex gap-1.5">
+                <div className="w-3 h-3 rounded-full bg-red-500" />
+                <div className="w-3 h-3 rounded-full bg-yellow-500" />
+                <div className="w-3 h-3 rounded-full bg-green-500" />
+              </div>
+              <div className="ml-4 text-xs text-[var(--muted-foreground)] font-mono">
+                data/experience.ts
+              </div>
+            </div>
+            <div className="p-6 overflow-x-auto">
+              <pre className="font-mono text-sm leading-relaxed text-[var(--foreground)]">
+                <span className="text-purple-400">const</span>{" "}
+                <span className="text-blue-400">experience</span> ={" "}
+                {JSON.stringify(workExperience, null, 2)}
+              </pre>
+            </div>
+          </motion.div>
+
+          {/* Education File */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.2 }}
+            className="max-w-4xl mx-auto w-full bg-[#1e1e1e] rounded-xl overflow-hidden border border-white/10 shadow-2xl"
+          >
+            <div className="flex items-center gap-2 px-4 py-3 bg-white/5 border-b border-white/5">
+              <div className="flex gap-1.5">
+                <div className="w-3 h-3 rounded-full bg-red-500" />
+                <div className="w-3 h-3 rounded-full bg-yellow-500" />
+                <div className="w-3 h-3 rounded-full bg-green-500" />
+              </div>
+              <div className="ml-4 text-xs text-[var(--muted-foreground)] font-mono">
+                data/education.ts
+              </div>
+            </div>
+            <div className="p-6 overflow-x-auto">
+              <pre className="font-mono text-sm leading-relaxed text-[var(--foreground)]">
+                <span className="text-purple-400">const</span>{" "}
+                <span className="text-blue-400">education</span> ={" "}
+                {JSON.stringify(education, null, 2)}
+              </pre>
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </section>
+  );
+}

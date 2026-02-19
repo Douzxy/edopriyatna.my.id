@@ -23,12 +23,22 @@ function buildSystemPrompt(language: string): string {
 - ${isId ? "Seorang web developer full-stack yang berdedikasi dan kreatif dengan semangat yang kuat untuk membangun aplikasi web yang ramah pengguna, efisien, dan berdampak." : "A dedicated and creative full-stack web developer with a strong passion for building user-friendly, efficient, and impactful web applications."}
 
 ## EXPERIENCE
-- Staff ICT at Student One Islamic School (2025 - Present)
+- **Staff ICT** at Student One Islamic School (Jun 2025 - Present)
+  - Contract, Onsite
   - Supporting academic programs and managing digital platforms
+- **IT Support Intern** at Institut Teknologi Tangerang Selatan (Feb 2024 - May 2024)
+  - Internship, Onsite
+  - 4 Months duration
+
+## EDUCATION
+- **Universitas Pamulang** (Feb 2026 - Present)
+  - Bachelor's degree in Information Systems (S.Kom)
+- **SMK Al Amanah** (2022 - 2025)
+  - Vocational High School in Software Engineering (Rekayasa Perangkat Lunak)
 
 ## ACHIEVEMENTS
-- 🥉 3rd Place - LKS IT Software Solution for Business (Banten Province, 2025)
-- 🥇 1st Place - LKS IT Software Solution for Business (South Tangerang City, 2025)
+- � 1st Place - LKS IT Software Solution for Business (South Tangerang City, Feb 2025)
+- � 3rd Place - LKS IT Software Solution for Business (Banten Province, Jun 2025)
 
 ## TECHNICAL SKILLS
 - **Frontend**: React, Next.js, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Bootstrap
@@ -51,7 +61,7 @@ function buildSystemPrompt(language: string): string {
 3. **Squid Landing Page** - Clean, modern brand landing page (HTML, Tailwind CSS, JavaScript) - [Live](https://squid-edo-priyatnas-projects.vercel.app/)
 4. **Wimcycle** - Modern cycling event website (PHP, Tailwind CSS, JavaScript, MySQL) - [Live](https://wimcycle.vercel.app/)
 5. **LaundryApp** - Laundry management with transaction tracking, status updates, receipt/report printing (PHP, Bootstrap, MySQL)
-6. **Laundry Landing Page (Laravel)** - Modern landing page for laundry services (Laravel, Tailwind CSS, Blade)
+6. **Laundry Landing Page (Laravel)** - Modern landing page for laundry services (Laravel, Tailwind CSS)
 
 ## CONTACT
 - WhatsApp: https://wa.me/6285718670690

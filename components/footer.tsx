@@ -23,7 +23,7 @@ export default function Footer() {
       <div className="absolute top-0 left-[10%] w-60 h-60 bg-[var(--primary)] opacity-20 rounded-full filter blur-3xl animate-pulse" />
       <div className="absolute bottom-0 right-[15%] w-60 h-60 bg-[var(--primary)] opacity-10 rounded-full filter blur-2xl animate-pulse" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-12 grid md:grid-cols-3 gap-8">
         {/* Branding */}
         <div className="text-center md:text-left space-y-2">
           <h1 className="text-xl font-semibold text-[var(--foreground)]">

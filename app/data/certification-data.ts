@@ -1,20 +1,22 @@
 export const certifications = [
   {
+    number: "",
     title: {
-      en: "3rd Place LKS IT Software Solution for Business",
-      id: "Juara 3 LKS IT Software Solution for Business",
+      en: "Learning Basic Programming",
+      id: "Belajar Dasar Pemrograman",
     },
-    issuer: { en: "Banten Province", id: "Provinsi Banten" },
-    year: "2025",
-    type: "competition" as const,
-  },
-  {
-    title: {
-      en: "1st Place LKS IT Software Solution for Business",
-      id: "Juara 1 LKS IT Software Solution for Business",
+    issuer: { en: "Dicoding Indonesia", id: "Dicoding Indonesia" },
+    credentialId: "2VX3O9K6QZYQ",
+    type: { en: "Course", id: "Kursus" },
+    category: { en: "Algorithm", id: "Algoritma" },
+    issueDate: { en: "March 2025", id: "Maret 2025" },
+    credentialUrl: "https://www.dicoding.com/certificates/2VX3O9K6QZYQ",
+    image:
+      "/images/Sertifikat-Dicoding-BelajarDasarPemrograman-EdoPriyatna.jpg", // Placeholder or need to use generic if not available
+    tags: {
+      en: ["Course", "Algorithm"],
+      id: ["Kursus", "Algoritma"],
     },
-    issuer: { en: "South Tangerang City", id: "Kota Tangerang Selatan" },
-    year: "2025",
-    type: "competition" as const,
+    date: { en: "Mar 2025", id: "Mar 2025" },
   },
 ];

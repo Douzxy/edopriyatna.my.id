@@ -10,7 +10,6 @@ export default function Home() {
     <main className="flex min-h-screen flex-col items-center justify-start bg-[var(--background)] text-[var(--foreground)] overflow-x-hidden ">
       <Hero />
       <About />
-      <SoftSkill />
       <Project />
       <Contact />
       <Footer />

@@ -5,7 +5,10 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/components/language-provider";
 import { dictionaries } from "@/app/data/dictionaries";
-import ExperienceAchievements from "./experience-achievements";
+import ExperienceEducation from "./experience-education";
+import Skill from "./skill";
+import Certification from "./certification";
+// import SoftSkill from "./soft-skill";
 
 export default function About() {
   const { language } = useLanguage();
@@ -15,13 +18,13 @@ export default function About() {
     <>
       <section
         id="about"
-        className="w-full text-white py-20 relative z-0 overflow-hidden"
+        className="w-full text-white relative z-0 overflow-hidden"
       >
         <div className="hidden sm:block absolute inset-0">
           <ParticleBackground />
         </div>
-        <div className="max-w-6xl z-10 mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <div className="text-center mb-6">
+        <div className="max-w-7xl mx-auto p-12 z-10 relative flex flex-col gap-24">
+          <div className="text-center">
             <motion.h2
               className="text-4xl font-bold mb-6"
               initial={{ opacity: 0, y: -30 }}
@@ -31,7 +34,7 @@ export default function About() {
               {t.about.title}
             </motion.h2>
             <motion.p
-              className="text-base sm:text-lg text-foreground max-w-2xl mx-auto mb-6"
+              className="text-base sm:text-lg text-foreground max-w-2xl mx-auto"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3, duration: 1 }}
@@ -40,11 +43,17 @@ export default function About() {
             </motion.p>
           </div>
 
+          <Skill />
+          {/* <SoftSkill /> */}
+
           {/* Experience & Achievements with Code/Visual toggle */}
-          <ExperienceAchievements />
+          <ExperienceEducation preview={true} />
+
+          {/* Achievements Preview */}
+          <Certification limitAchievements={2} showCertifications={false} />
 
           {/* Show More button */}
-          <div className="mt-12 flex justify-center">
+          <div className="flex justify-center">
             <Link
               href="/about"
               aria-label="Show more about my achievements"

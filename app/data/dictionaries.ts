@@ -63,16 +63,16 @@ export const dictionaries = {
       allProjects: "All Projects",
       allProjectsDescription:
         "Explore all the projects I have built, from simple web apps to complex API integrations.",
-      visitWebsite: "Visit Website",
+      visitWebsite: "Live Demo",
       websiteUnavailable: "Website currently unavailable",
-      viewRepository: "View Repository",
-      backToProjects: "Back to Projects",
+      viewRepository: "Source Code",
+      backToProjects: "Back",
       projectNotFound: "Project not found",
     },
 
     // Skills
     skills: {
-      title: "My Skills:",
+      title: "My Skills",
       showMore: "Show More",
       minimize: "Minimize",
     },
@@ -229,10 +229,10 @@ export const dictionaries = {
       allProjects: "Semua Proyek",
       allProjectsDescription:
         "Jelajahi seluruh proyek yang telah saya bangun, mulai dari web app sederhana sampai integrasi API yang kompleks.",
-      visitWebsite: "Kunjungi Website",
+      visitWebsite: "Demo Langsung",
       websiteUnavailable: "Website sedang tidak tersedia",
-      viewRepository: "Lihat Repositori",
-      backToProjects: "Kembali ke Proyek",
+      viewRepository: "Kode Sumber",
+      backToProjects: "Kembali",
       projectNotFound: "Proyek tidak ditemukan",
     },
 

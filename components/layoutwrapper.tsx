@@ -6,6 +6,7 @@ import ScrollToTop from "@/components/ui/scrollToTop";
 import AiChat from "@/components/ai-chat";
 import Image from "next/image";
 import { LanguageProvider, useLanguage } from "@/components/language-provider";
+import { ViewModeProvider } from "@/components/view-mode-provider";
 import { dictionaries } from "@/app/data/dictionaries";
 
 function LoadingScreen() {
@@ -91,7 +92,9 @@ export default function LayoutWrapper({
 }) {
   return (
     <LanguageProvider>
-      <LayoutContent>{children}</LayoutContent>
+      <ViewModeProvider>
+        <LayoutContent>{children}</LayoutContent>
+      </ViewModeProvider>
     </LanguageProvider>
   );
 }
