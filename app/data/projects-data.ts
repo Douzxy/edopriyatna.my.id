@@ -24,6 +24,18 @@ export const projects = [
     stack: ["Next.js", "Tailwind CSS", "TypeScript"],
   },
   {
+    title: "Simple Portfolio",
+    slug: "simple-portfolio",
+    description: {
+      en: "A simple portfolio website for a photographer. Built with a focus on visual appeal and responsive design for an optimal user experience.",
+      id: "Website portofolio sederhana untuk seorang fotografer. Dibangun dengan fokus pada daya tarik visual dan desain responsif untuk pengalaman pengguna yang optimal.",
+    },
+    image: "/images/simple-portfolio-douzxy.png",
+    githubrepo: "",
+    url: "https://simple-portfolio-douzxy.vercel.app/",
+    stack: ["Next.js", "TypeScript"],
+  },
+  {
     title: "Verdeva",
     slug: "verdeva",
     description: {
@@ -32,7 +44,7 @@ export const projects = [
     },
     image: "/images/verdeva-web.png",
     githubrepo: "",
-    url: "https://verdeva.vercel.app/",
+    url: "https://verdeva-tree.vercel.app/",
     stack: ["Next.js", "Tailwind CSS", "TypeScript"],
   },
   {
