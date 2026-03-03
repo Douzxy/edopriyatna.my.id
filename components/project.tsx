@@ -111,10 +111,13 @@ export default function Project() {
                   <div className="mt-auto flex items-center flex-wrap gap-2">
                     {project.stack?.map((tech: string, i: number) => {
                       // Try to find matching icon in skills data
-                      const icon = skills.find(
-                        (s) =>
-                          s.title.toLowerCase() === tech.toLowerCase() ||
+                      const icon = (
+                        skills.find(
+                          (s) => s.title.toLowerCase() === tech.toLowerCase(),
+                        ) ||
+                        skills.find((s) =>
                           s.title.toLowerCase().includes(tech.toLowerCase()),
+                        )
                       )?.image;
 
                       return icon ? (

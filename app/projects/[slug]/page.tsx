@@ -65,10 +65,13 @@ export default function ProjectPage({
             <div className="flex items-center gap-3">
               {project.stack?.map((tech: string, i: number) => {
                 // Find matching icon
-                const icon = skills.find(
-                  (s) =>
-                    s.title.toLowerCase() === tech.toLowerCase() ||
+                const icon = (
+                  skills.find(
+                    (s) => s.title.toLowerCase() === tech.toLowerCase(),
+                  ) ||
+                  skills.find((s) =>
                     s.title.toLowerCase().includes(tech.toLowerCase()),
+                  )
                 )?.image;
 
                 return icon ? (

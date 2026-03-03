@@ -33,7 +33,7 @@ export const projects = [
     image: "/images/simple-portfolio-douzxy.png",
     githubrepo: "",
     url: "https://simple-portfolio-douzxy.vercel.app/",
-    stack: ["Next.js", "TypeScript"],
+    stack: ["Next.js", "CSS", "TypeScript"],
   },
   {
     title: "Verdeva",
