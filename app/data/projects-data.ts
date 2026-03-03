@@ -20,7 +20,7 @@ export const projects = [
     },
     image: "/images/infravox-nusantara-web.png",
     githubrepo: "",
-    url: "https://infravox-nusantara.vercel.app/",
+    url: "https://infravoxnusantara.vercel.app/",
     stack: ["Next.js", "Tailwind CSS", "TypeScript"],
   },
   {
@@ -44,7 +44,7 @@ export const projects = [
     },
     image: "/images/verdeva-web.png",
     githubrepo: "",
-    url: "https://verdeva-tree.vercel.app/",
+    url: "https://verdevatree.vercel.app/",
     stack: ["Next.js", "Tailwind CSS", "TypeScript"],
   },
   {
@@ -70,6 +70,18 @@ export const projects = [
     githubrepo: "",
     url: "https://spmb.studentoneislamicschool.sch.id/",
     stack: ["PHP", "Tailwind CSS", "JavaScript", "MySQL"],
+  },
+  {
+    title: "Freshly Laundry",
+    slug: "freshly-laundry",
+    description: {
+      en: "A modern laundry management system for Freshly Laundry. Features a user-friendly interface, seamless shopping experience, and AI-powered plant care assistant.",
+      id: "Sistem manajemen laundry yang modern untuk Freshly Laundry. Menampilkan antarmuka yang mudah digunakan, pengalaman belanja yang mulus, dan asisten perawatan tanaman bertenaga AI.",
+    },
+    image: "/images/freshly-laundry-web.png",
+    githubrepo: "",
+    url: "https://freshlylaundry.vercel.app/",
+    stack: ["Next.js", "Tailwind CSS", "TypeScript"],
   },
   {
     title: "Portfolio Dark Theme",
