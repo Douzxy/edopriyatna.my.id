@@ -12,6 +12,18 @@ export const projects = [
     stack: ["Next.js", "Tailwind CSS", "TypeScript"],
   },
   {
+    title: "Warung n-Deso",
+    slug: "warung-n-deso",
+    description: {
+      en: "A modern e-commerce platform for Warung n-Deso, offering a seamless shopping experience with a focus on local products and community support.",
+      id: "Platform e-commerce modern untuk Warung n-Deso, menawarkan pengalaman belanja yang mulus dengan fokus pada produk lokal dan dukungan komunitas.",
+    },
+    image: "/images/warung-n-deso-web.png",
+    githubrepo: "https://github.com/Douzxy/warung-n-deso.git",
+    url: "https://warung-n-deso.vercel.app/",
+    stack: ["React", "Tailwind CSS", "TypeScript"],
+  },
+  {
     title: "Infravox Nusantara",
     slug: "infravox-nusantara",
     description: {
