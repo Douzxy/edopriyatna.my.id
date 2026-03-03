@@ -21,7 +21,7 @@ export default function Skill() {
       if (window.innerWidth >= 1024) {
         setInitialLimit(12);
       } else {
-        setInitialLimit(6);
+        setInitialLimit(4);
       }
     };
 
@@ -81,7 +81,7 @@ export default function Skill() {
         <>
           {/* Wrapper Grid with Overlay */}
           <div className="relative">
-            <div className="grid grid-cols-3 lg:grid-cols-6 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-6 gap-6">
               {displayedSkills.map((skill, index) => (
                 <div
                   key={index}
