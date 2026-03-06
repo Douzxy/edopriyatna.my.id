@@ -1,5 +1,17 @@
 export const projects = [
   {
+    title: "Budgora",
+    slug: "budgora",
+    description: {
+      en: "A personal finance calculator and management platform to easily track your income, expenses, and financial health.",
+      id: "Platform kalkulator dan manajemen keuangan pribadi untuk melacak pemasukan, pengeluaran, dan kesehatan finansial Anda dengan mudah.",
+    },
+    image: "/images/budgora-web.png",
+    githubrepo: "",
+    url: "https://budgora.vercel.app/",
+    stack: ["Next.js", "Tailwind CSS", "TypeScript", "Supabase"],
+  },
+  {
     title: "Evolve Digital",
     slug: "evolve-digital",
     description: {
