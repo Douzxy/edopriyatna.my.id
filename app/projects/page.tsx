@@ -59,7 +59,7 @@ export default function ProjectsPage() {
 
                 {/* Featured Badge for the first item */}
                 {index === 0 && (
-                  <div className="absolute top-3 right-3 bg-primary text-black text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 z-20 shadow-lg uppercase tracking-wider">
+                  <div className="absolute top-3 right-3 bg-primary text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 z-20 shadow-lg uppercase tracking-wider">
                     <Pin size={10} className="fill-current" /> Featured
                   </div>
                 )}
