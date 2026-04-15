@@ -8,7 +8,7 @@ export const projects = [
     },
     image: "/images/haze-diva-medika-web.png",
     githubrepo: "",
-    url: "https://hazedivamedi.vercel.app/",
+    url: "https://hazedivamedika.vercel.app/",
     stack: ["Next.js", "Tailwind CSS", "TypeScript", "Supabase", "PostgreSQL"],
   },
   {
