@@ -39,7 +39,7 @@ function buildSystemPrompt(language: string): string {
 
 ## KEY PROJECTS
 (Choose 1 or 2 to mention if asked, don't list all unless asked):
-- Haze Diva Medika: A modern web platform for infrastructure and communication solutions in Nusantara. Built for performance and scalability. (Next.js, Tailwind CSS, TypeScript, Supabase, PostgreSQL)
+- Haze Diva Medika: A modern web-based business management system for handling inventory, invoicing, delivery notes, receipts, and financial reports. Built for efficiency and scalability. (Next.js, Tailwind CSS, TypeScript, Supabase, PostgreSQL)
 - Budgora: Personal finance calculator and management platform to easily track your income, expenses, and financial health. (Next.js, Tailwind CSS, TypeScript, Supabase, PostgreSQL)
 - Evolve Digital: Global BrandTech Agency web (Next.js, Tailwind CSS)
 - Warung n-Deso: Modern e-commerce platform (React, Tailwind CSS)

@@ -3,8 +3,8 @@ export const projects = [
     title: "Haze Diva Medika",
     slug: "haze-diva-medika",
     description: {
-      en: "A modern web platform for infrastructure and communication solutions in Nusantara. Built for performance and scalability.",
-      id: "Platform web modern untuk solusi infrastruktur dan komunikasi di Nusantara. Dibangun untuk performa dan skalabilitas.",
+      en: "A modern web-based business management system for handling inventory, invoices, delivery notes, receipts, and financial reports. Designed to streamline operations and improve efficiency.",
+      id: "Sistem manajemen bisnis berbasis web modern untuk mengelola inventori, faktur, surat jalan, kuitansi, serta laporan keuangan dan stok. Dirancang untuk meningkatkan efisiensi operasional.",
     },
     image: "/images/haze-diva-medika-web.png",
     githubrepo: "",
