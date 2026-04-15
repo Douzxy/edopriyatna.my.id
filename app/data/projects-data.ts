@@ -1,5 +1,17 @@
 export const projects = [
   {
+    title: "Haze Diva Medika",
+    slug: "haze-diva-medika",
+    description: {
+      en: "A modern web platform for infrastructure and communication solutions in Nusantara. Built for performance and scalability.",
+      id: "Platform web modern untuk solusi infrastruktur dan komunikasi di Nusantara. Dibangun untuk performa dan skalabilitas.",
+    },
+    image: "/images/haze-diva-medika-web.png",
+    githubrepo: "",
+    url: "https://hazedivamedi.vercel.app/",
+    stack: ["Next.js", "Tailwind CSS", "TypeScript", "Supabase", "PostgreSQL"],
+  },
+  {
     title: "Budgora",
     slug: "budgora",
     description: {
@@ -9,7 +21,7 @@ export const projects = [
     image: "/images/budgora-web.png",
     githubrepo: "",
     url: "https://budgora.vercel.app/",
-    stack: ["Next.js", "Tailwind CSS", "TypeScript", "Supabase"],
+    stack: ["Next.js", "Tailwind CSS", "TypeScript", "Supabase", "PostgreSQL"],
   },
   {
     title: "Evolve Digital",
