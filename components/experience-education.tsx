@@ -162,7 +162,7 @@ export default function ExperienceEducation({
                                 alt={headerTitle}
                                 width={48}
                                 height={48}
-                                className="object-contain w-full h-full"
+                                className="object-contain w-full h-full grayscale group-hover:grayscale-0 transition-all duration-300"
                               />
                             ) : (
                               <Briefcase className="w-6 h-6 text-gray-400" />

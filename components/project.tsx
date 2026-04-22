@@ -77,7 +77,7 @@ export default function Project() {
                     fill
                     loading="lazy"
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    className="object-cover transition-all duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0"
                   />
 
                   {/* Featured Badge (Example: First item only, or based on logic) */}
@@ -130,7 +130,7 @@ export default function Project() {
                             alt={tech}
                             width={32}
                             height={32}
-                            className="w-full h-full object-contain "
+                            className="w-full h-full object-contain grayscale group-hover/icon:grayscale-0 transition-all duration-300"
                           />
                           {/* Tooltip */}
                           <div className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-black/90 text-white text-[10px] rounded opacity-0 group-hover/icon:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap z-20 border border-white/10">

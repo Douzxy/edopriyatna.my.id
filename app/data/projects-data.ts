@@ -60,15 +60,15 @@ export const projects = [
     stack: ["Next.js", "Tailwind CSS", "TypeScript"],
   },
   {
-    title: "Simple Portfolio",
-    slug: "simple-portfolio",
+    title: "Portfolio V3 Douzxy",
+    slug: "portfolio-v3-douzxy",
     description: {
-      en: "A simple portfolio website for a photographer. Built with a focus on visual appeal and responsive design for an optimal user experience.",
+      en: "A portfolio website for a photographer. Built with a focus on visual appeal and responsive design for an optimal user experience.",
       id: "Website portofolio sederhana untuk seorang fotografer. Dibangun dengan fokus pada daya tarik visual dan desain responsif untuk pengalaman pengguna yang optimal.",
     },
     image: "/images/simple-portfolio-douzxy.png",
-    githubrepo: "https://github.com/Douzxy/simple-portfolio.git",
-    url: "https://simple-portfolio-douzxy.vercel.app/",
+    githubrepo: "https://github.com/Douzxy/portfolio-v3-douzxy.git",
+    url: "https://portfolio-v3-douzxy.vercel.app/",
     stack: ["Next.js", "CSS", "TypeScript"],
   },
   {
@@ -120,15 +120,15 @@ export const projects = [
     stack: ["Next.js", "Tailwind CSS", "TypeScript"],
   },
   {
-    title: "Portfolio Dark Theme",
-    slug: "portfolio-dark-theme",
+    title: "Portfolio V2 Douzxy",
+    slug: "portfolio-v2-douzxy",
     description: {
       en: "A personal portfolio website with a sleek dark theme and responsive layout. Designed to showcase projects, skills, and experience in an interactive way.",
       id: "Website portofolio pribadi dengan tema gelap yang elegan dan tata letak responsif. Dirancang untuk menampilkan proyek, keahlian, dan pengalaman secara interaktif.",
     },
     image: "/images/PortfolioDarkTheme.png",
-    githubrepo: "",
-    url: "https://portofolio-theme-dark.vercel.app/",
+    githubrepo: "https://github.com/Douzxy/portfolio-v2-douzxy.git",
+    url: "https://portfolio-v2-douzxy.vercel.app/",
     stack: ["HTML", "JavaScript", "Tailwind CSS"],
   },
   {

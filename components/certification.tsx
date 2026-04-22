@@ -156,7 +156,7 @@ export default function Certification({
                     src={selectedItem.data.image || "/images/placeholder.jpg"}
                     alt={selectedItem.data.title[language]}
                     fill
-                    className="object-contain"
+                    className="object-contain grayscale hover:grayscale-0 transition-all duration-300"
                   />
                 </div>
               </div>
@@ -252,7 +252,7 @@ function CertificationCard({ cert, language, onClick, layoutId }: any) {
           src={cert.image || "/images/placeholder.jpg"}
           alt={cert.title[language]}
           fill
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="object-cover transition-all duration-500 group-hover:scale-105 grayscale group-hover:grayscale-0"
         />
         <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
           <span className="text-white font-medium text-sm flex items-center gap-2 border border-white/30 px-3 py-1.5 rounded-full backdrop-blur-sm">

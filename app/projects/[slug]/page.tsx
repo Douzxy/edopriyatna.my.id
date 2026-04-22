@@ -84,7 +84,7 @@ export default function ProjectPage({
                       src={icon}
                       alt={tech}
                       fill
-                      className="object-contain p-1"
+                      className="object-contain w-full h-full grayscale group-hover:grayscale-0 transition-all duration-300"
                     />
                     {/* Tooltip */}
                     <span className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-black text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
@@ -156,7 +156,7 @@ export default function ProjectPage({
             src={project.image}
             alt={project.title}
             fill
-            className="object-cover"
+            className="object-cover w-full h-full grayscale hover:grayscale-0 transition-all duration-300"
             priority
           />
         </motion.div>
