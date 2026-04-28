@@ -12,6 +12,15 @@ export default function GithubStats() {
           blockSize={15}
           blockMargin={5}
           fontSize={16}
+          theme={{
+            dark: [
+              "#161b22", // background
+              "#22272e", // level 1 (sedikit lebih terang)
+              "#3b424c", // level 2
+              "#6e7681", // level 3
+              "#f0f6fc", // level 4 (paling tinggi)
+            ],
+          }}
         />
       </div>
     </div>
