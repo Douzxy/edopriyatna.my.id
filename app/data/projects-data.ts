@@ -1,5 +1,17 @@
 export const projects = [
   {
+    title: "Bali Tours",
+    slug: "bali-tours",
+    description: {
+      en: "A modern web-based business management system for handling inventory, invoices, delivery notes, receipts, and financial reports. Designed to streamline operations and improve efficiency.",
+      id: "Sistem manajemen bisnis berbasis web modern untuk mengelola inventori, faktur, surat jalan, kuitansi, serta laporan keuangan dan stok. Dirancang untuk meningkatkan efisiensi operasional.",
+    },
+    image: "/images/bali-tours-web.png",
+    githubrepo: "",
+    url: "https://bali.edopriyatna.my.id",
+    stack: ["Next.js", "Tailwind CSS", "TypeScript"],
+  },
+  {
     title: "Haze Diva Medika",
     slug: "haze-diva-medika",
     description: {
