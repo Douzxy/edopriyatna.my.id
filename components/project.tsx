@@ -65,9 +65,9 @@ export default function Project() {
           <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 w-full">
             {displayedProjects.map((project, index) => (
               <Link
-                href={`/projects/${project.slug}`}
                 key={index}
-                className="group relative flex flex-col rounded-2xl bg-secondary border border-secondary/10 hover:bg-secondary/80 hover:border-[var(--primary)]/30 transition-all duration-300 shadow-lg h-full overflow-hidden"
+                href={`/projects/${project.slug}`}
+                className="group relative flex flex-col rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]/50 transition-all duration-300 shadow-lg h-full overflow-hidden"
               >
                 {/* Image Section */}
                 <div className="relative w-full aspect-video overflow-hidden">
@@ -82,7 +82,7 @@ export default function Project() {
 
                   {/* Featured Badge (Example: First item only, or based on logic) */}
                   {index === 0 && (
-                    <div className="absolute top-3 right-3 bg-primary text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 z-20 shadow-lg uppercase tracking-wider">
+                    <div className="absolute top-3 right-3 bg-[var(--primary)] text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 z-20 shadow-lg uppercase tracking-wider">
                       <Pin size={10} className="fill-current" /> Featured
                     </div>
                   )}
@@ -97,11 +97,11 @@ export default function Project() {
 
                 {/* Content Section */}
                 <div className="p-6 flex flex-col flex-1">
-                  <h3 className="text-xl font-bold text-white mb-3 line-clamp-1 transition-colors">
+                  <h3 className="text-xl font-bold text-[var(--foreground)] mb-3 line-clamp-1 transition-colors">
                     {project.title}
                   </h3>
 
-                  <p className="text-gray-400 text-sm mb-6 line-clamp-3 leading-relaxed">
+                  <p className="text-[var(--muted-foreground)] text-sm mb-6 line-clamp-3 leading-relaxed">
                     {language === "id"
                       ? project.description.id
                       : project.description.en}
@@ -123,7 +123,7 @@ export default function Project() {
                       return icon ? (
                         <div
                           key={i}
-                          className="group/icon relative w-8 h-8 p-1.5 rounded-lg border border-white/50"
+                          className="group/icon relative w-8 h-8 p-1.5 rounded-lg border border-[var(--border)] bg-[var(--muted)]/30"
                         >
                           <Image
                             src={icon}
@@ -140,7 +140,7 @@ export default function Project() {
                       ) : (
                         <span
                           key={i}
-                          className="px-2.5 py-1 rounded-md text-[10px] font-medium text-[var(--muted-foreground)] border border-white/50"
+                          className="px-2.5 py-1 rounded-md text-[10px] font-medium text-[var(--muted-foreground)] border border-[var(--border)] bg-[var(--muted)]/30"
                         >
                           {tech}
                         </span>
@@ -155,7 +155,7 @@ export default function Project() {
           <div className="relative z-10 mt-10">
             <Link
               href="/projects"
-              className="px-6 py-2 rounded-xl text-white bg-primary hover:bg-background hover:border hover:border-primary transition"
+              className="px-6 py-2 rounded-xl text-[var(--primary-foreground)] bg-[var(--primary)] hover:bg-[var(--card)] hover:text-[var(--foreground)] border border-transparent hover:border-[var(--primary)] transition shadow"
             >
               {t.projects.showMore}
             </Link>

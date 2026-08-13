@@ -48,7 +48,7 @@ export default function ScrollToTop() {
           animate={{ opacity: 1, y: 0 }} // Fixed: opacity dari 2 ke 1
           exit={{ opacity: 0, y: 50 }}
           transition={{ duration: 0.3 }}
-          className="fixed bottom-24 right-6 z-50 w-14 h-14 rounded-full bg-primary text-white flex items-center justify-center shadow-lg hover:bg-primary/80 transition-colors hover:cursor-pointer"
+          className="fixed bottom-24 right-6 z-50 w-14 h-14 rounded-full bg-[var(--foreground)] text-[var(--background)] border border-[var(--border)] flex items-center justify-center shadow-xl hover:opacity-90 transition-all hover:cursor-pointer"
           aria-label="Scroll to top"
         >
           <ArrowUp className="w-6 h-6" />

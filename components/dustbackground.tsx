@@ -5,7 +5,12 @@ import Particles from "react-tsparticles";
 import type { Engine } from "tsparticles-engine";
 import { loadFull } from "tsparticles";
 
+import { useTheme } from "@/components/theme-provider";
+
 export default function ParticleBackground() {
+  const { theme } = useTheme();
+  const particleColor = theme === "dark" ? "#ffffff" : "#64748b";
+
   const particlesInit = useCallback(async (engine: Engine) => {
     await loadFull(engine);
   }, []);
@@ -29,7 +34,7 @@ export default function ParticleBackground() {
             },
           },
           color: {
-            value: "#ffffff", // putih
+            value: particleColor,
           },
           shape: {
             type: "circle",
@@ -48,7 +53,7 @@ export default function ParticleBackground() {
           links: {
             enable: true,
             distance: 400,
-            color: "#ffffff", // garis putih
+            color: particleColor,
             opacity: 0.4,
             width: 1,
           },

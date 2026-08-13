@@ -13,7 +13,7 @@ export default function AboutPage() {
   const t = dictionaries[language];
 
   return (
-    <section className="w-full text-white relative z-0 overflow-hidden pt-24 pb-16 min-h-screen bg-[var(--background)]">
+    <section className="w-full text-[var(--foreground)] relative z-0 overflow-hidden pt-24 pb-16 min-h-screen bg-[var(--background)]">
       <div className="hidden sm:block absolute inset-0 z-0">
         <ParticleBackground />
       </div>

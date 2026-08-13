@@ -17,14 +17,14 @@ export default function HeroBackground() {
             height="15"
             patternUnits="userSpaceOnUse"
           >
-            <circle cx="2" cy="2" r="0.8" fill="#ffffff" />
+            <circle cx="2" cy="2" r="0.8" fill="currentColor" className="text-[var(--foreground)]" />
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill="url(#dotPattern)" />
       </svg>
 
       <div className="absolute top-20 left-10 w-48 h-48 bg-[var(--primary)] rounded-full blur-3xl opacity-25 animate-pulse" />
-      <div className="absolute bottom-20 right-10 w-40 h-40 bg-white rounded-full blur-2xl opacity-15 animate-pulse" />
+      <div className="absolute bottom-20 right-10 w-40 h-40 bg-[var(--primary)]/30 rounded-full blur-2xl opacity-20 animate-pulse" />
     </>
   );
 }

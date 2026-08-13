@@ -65,8 +65,8 @@ export default function TypingName() {
 
   return (
     <h1
-      className={`text-4xl sm:text-5xl font-bold text-primary-foreground ${
-        status === "blocking" ? "bg-primary/50 rounded px-1 select-all" : ""
+      className={`text-4xl sm:text-5xl font-bold text-[var(--foreground)] ${
+        status === "blocking" ? "bg-[var(--primary)]/20 text-[var(--foreground)] rounded px-1 select-all" : ""
       }`}
     >
       {displayText}

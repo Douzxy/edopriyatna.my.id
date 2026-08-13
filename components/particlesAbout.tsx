@@ -4,8 +4,12 @@ import React, { useCallback } from "react";
 import Particles from "react-tsparticles";
 import type { Engine } from "tsparticles-engine";
 import { loadFull } from "tsparticles";
+import { useTheme } from "@/components/theme-provider";
 
 export default function ParticleBackground() {
+  const { theme } = useTheme();
+  const particleColor = theme === "dark" ? "#ffffff" : "#64748b";
+
   const particlesInit = useCallback(async (engine: Engine) => {
     await loadFull(engine);
   }, []);
@@ -16,7 +20,7 @@ export default function ParticleBackground() {
       init={particlesInit}
       options={{
         fullScreen: { enable: false },
-        background: { color: { value: "#0a0a0a" } }, // warna latar belakang
+        background: { color: { value: "transparent" } }, // warna latar belakang
         fpsLimit: 60,
         particles: {
           number: {
@@ -26,7 +30,7 @@ export default function ParticleBackground() {
               area: 1200,
             },
           },
-          color: { value: "#ffffff" },
+          color: { value: particleColor },
           shape: {
             type: "circle", // lebih ringan daripada polygon
           },

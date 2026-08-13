@@ -32,10 +32,10 @@ export default function ProjectsPage() {
       />
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-12 flex flex-col items-center">
-        <h1 className="text-4xl font-bold text-[var(--secondary-foreground)] mb-4 text-center">
+        <h1 className="text-4xl font-bold text-[var(--foreground)] mb-4 text-center">
           {t.projects.allProjects}
         </h1>
-        <p className="text-lg text-center max-w-2xl text-muted-foreground mb-12">
+        <p className="text-lg text-center max-w-2xl text-[var(--muted-foreground)] mb-12">
           {t.projects.allProjectsDescription}
         </p>
 
@@ -44,7 +44,7 @@ export default function ProjectsPage() {
             <Link
               href={`/projects/${project.slug}`}
               key={index}
-              className="group relative flex flex-col rounded-2xl bg-secondary border border-secondary/10 hover:bg-secondary/80 hover:border-[var(--primary)]/30 transition-all duration-300 shadow-lg h-full overflow-hidden"
+              className="group relative flex flex-col rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]/50 transition-all duration-300 shadow-lg h-full overflow-hidden"
             >
               {/* Image Section */}
               <div className="relative w-full aspect-video overflow-hidden">
@@ -59,7 +59,7 @@ export default function ProjectsPage() {
 
                 {/* Featured Badge for the first item */}
                 {index === 0 && (
-                  <div className="absolute top-3 right-3 bg-primary text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 z-20 shadow-lg uppercase tracking-wider">
+                  <div className="absolute top-3 right-3 bg-[var(--primary)] text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 z-20 shadow-lg uppercase tracking-wider">
                     <Pin size={10} className="fill-current" /> Featured
                   </div>
                 )}
@@ -74,11 +74,11 @@ export default function ProjectsPage() {
 
               {/* Content Section */}
               <div className="p-6 flex flex-col flex-1">
-                <h3 className="text-xl font-bold text-white mb-3 line-clamp-1 transition-colors">
+                <h3 className="text-xl font-bold text-[var(--foreground)] mb-3 line-clamp-1 transition-colors">
                   {project.title}
                 </h3>
 
-                <p className="text-gray-400 text-sm mb-6 line-clamp-3 leading-relaxed">
+                <p className="text-[var(--muted-foreground)] text-sm mb-6 line-clamp-3 leading-relaxed">
                   {language === "id"
                     ? project.description.id
                     : project.description.en}
@@ -99,7 +99,7 @@ export default function ProjectsPage() {
                     return icon ? (
                       <div
                         key={i}
-                        className="group/icon relative w-8 h-8 p-1.5 rounded-lg border border-white/50"
+                        className="group/icon relative w-8 h-8 p-1.5 rounded-lg border border-[var(--border)] bg-[var(--muted)]/30"
                       >
                         <Image
                           src={icon}
@@ -115,7 +115,7 @@ export default function ProjectsPage() {
                     ) : (
                       <span
                         key={i}
-                        className="px-2.5 py-1 rounded-md text-[10px] font-medium text-[var(--muted-foreground)] border border-white/50"
+                        className="px-2.5 py-1 rounded-md text-[10px] font-medium text-[var(--muted-foreground)] border border-[var(--border)] bg-[var(--muted)]/30"
                       >
                         {tech}
                       </span>

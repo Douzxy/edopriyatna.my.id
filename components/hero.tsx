@@ -18,7 +18,7 @@ export default function Hero() {
     >
       <HeroBackground />
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto p-12 grid md:grid-cols-2 gap-10 items-center font-mono text-white">
+      <div className="relative z-10 w-full max-w-7xl mx-auto p-12 grid md:grid-cols-2 gap-10 items-center font-mono text-[var(--foreground)]">
         <div className="space-y-6">
           <span className="text-sm text-primary uppercase tracking-widest">
             {t.hero.greeting}

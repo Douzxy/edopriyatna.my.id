@@ -523,7 +523,7 @@ export default function AiChat() {
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
             onClick={handleOpen}
-            className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[var(--primary)] text-white flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow cursor-pointer"
+            className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[var(--foreground)] text-[var(--background)] border border-[var(--border)] flex items-center justify-center shadow-xl hover:opacity-90 transition-all cursor-pointer"
             aria-label="Open AI Chat"
           >
             <Sparkles className="w-6 h-6" />
@@ -546,19 +546,12 @@ export default function AiChat() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            className="fixed bottom-4 right-4 z-50 w-[92vw] max-w-[400px] h-[75vh] max-h-[600px] flex flex-col rounded-2xl overflow-hidden border border-white/10 backdrop-blur-xl shadow-2xl"
-            style={{ background: "rgba(0, 0, 0, 0.92)" }}
+            className="fixed bottom-4 right-4 z-50 w-[92vw] max-w-[400px] h-[75vh] max-h-[600px] flex flex-col rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--card)] backdrop-blur-xl shadow-2xl"
           >
             {/* Header */}
-            <div
-              className="flex items-center justify-between px-4 py-3 border-b border-white/10"
-              style={{ background: "rgba(255,255,255,0.03)" }}
-            >
+            <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border)] bg-[var(--muted)]/40">
               <div className="flex items-center gap-3">
-                <div
-                  className="w-9 h-9 rounded-full flex items-center justify-center"
-                  style={{ background: "rgba(128,128,128,0.2)" }}
-                >
+                <div className="w-9 h-9 rounded-full flex items-center justify-center bg-[var(--muted)] border border-[var(--border)]">
                   <Bot className="w-5 h-5 text-[var(--primary)]" />
                 </div>
                 <div>
@@ -573,17 +566,17 @@ export default function AiChat() {
               <div className="flex items-center gap-1">
                 <button
                   onClick={clearChat}
-                  className="p-2 rounded-lg hover:bg-white/10 transition cursor-pointer"
+                  className="p-2 rounded-lg hover:bg-[var(--muted)] transition cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                   title={t.clearChat}
                 >
-                  <Trash2 className="w-4 h-4 text-[var(--muted-foreground)]" />
+                  <Trash2 className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="p-2 rounded-lg hover:bg-white/10 transition cursor-pointer"
+                  className="p-2 rounded-lg hover:bg-[var(--muted)] transition cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                   aria-label="Close chat"
                 >
-                  <X className="w-4 h-4 text-[var(--muted-foreground)]" />
+                  <X className="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -604,16 +597,10 @@ export default function AiChat() {
                   animate={{ opacity: 1, y: 0 }}
                   className="flex gap-2 items-start"
                 >
-                  <div
-                    className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5"
-                    style={{ background: "rgba(128,128,128,0.2)" }}
-                  >
+                  <div className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5 bg-[var(--muted)] border border-[var(--border)]">
                     <Bot className="w-4 h-4 text-[var(--primary)]" />
                   </div>
-                  <div
-                    className="rounded-2xl rounded-tl-sm px-3 py-2.5 max-w-[85%] border border-white/10"
-                    style={{ background: "rgba(255,255,255,0.03)" }}
-                  >
+                  <div className="rounded-2xl rounded-tl-sm px-3 py-2.5 max-w-[85%] border border-[var(--border)] bg-[var(--muted)]/40">
                     <p className="text-sm text-[var(--foreground)] leading-relaxed whitespace-pre-wrap">
                       {t.greeting}
                     </p>
@@ -633,11 +620,7 @@ export default function AiChat() {
                     <button
                       key={i}
                       onClick={() => handlePreset(preset.message)}
-                      className="px-3 py-1.5 text-xs font-medium rounded-full border text-[var(--primary)] hover:bg-white/10 transition cursor-pointer whitespace-nowrap"
-                      style={{
-                        background: "rgba(128,128,128,0.08)",
-                        borderColor: "rgba(128,128,128,0.15)",
-                      }}
+                      className="px-3 py-1.5 text-xs font-medium rounded-full border border-[var(--border)] bg-[var(--muted)]/50 text-[var(--foreground)] hover:bg-[var(--accent)] transition cursor-pointer whitespace-nowrap"
                     >
                       {preset.label}
                     </button>
@@ -659,15 +642,7 @@ export default function AiChat() {
                     }`}
                   >
                     {/* Avatar */}
-                    <div
-                      className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5"
-                      style={{
-                        background:
-                          message.role === "user"
-                            ? "var(--accent)"
-                            : "rgba(128,128,128,0.2)",
-                      }}
-                    >
+                    <div className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5 bg-[var(--muted)] border border-[var(--border)]">
                       {message.role === "user" ? (
                         <User className="w-4 h-4 text-[var(--foreground)]" />
                       ) : (
@@ -679,18 +654,13 @@ export default function AiChat() {
                     <div
                       className={`max-w-[85%] px-3 py-2.5 rounded-2xl text-sm leading-relaxed ${
                         message.role === "user"
-                          ? "bg-[var(--primary)] text-white rounded-tr-sm"
-                          : "border border-white/10 text-[var(--foreground)] rounded-tl-sm"
+                          ? "bg-[var(--foreground)] text-[var(--background)] rounded-tr-sm font-medium"
+                          : "border border-[var(--border)] bg-[var(--muted)]/40 text-[var(--foreground)] rounded-tl-sm"
                       }`}
-                      style={
-                        message.role === "assistant"
-                          ? { background: "rgba(255,255,255,0.03)" }
-                          : undefined
-                      }
                     >
                       {message.role === "assistant" ? (
                         <div
-                          className="prose prose-invert prose-sm max-w-none [&>p]:mb-2 [&>ul]:mb-2 [&>ol]:mb-2 [&>p:last-child]:mb-0"
+                          className="prose prose-sm max-w-none [&>p]:mb-2 [&>ul]:mb-2 [&>ol]:mb-2 [&>p:last-child]:mb-0 text-[var(--foreground)]"
                           dangerouslySetInnerHTML={{
                             __html: formatMarkdown(message.content),
                           }}
@@ -711,16 +681,10 @@ export default function AiChat() {
                     animate={{ opacity: 1 }}
                     className="flex gap-2 items-start"
                   >
-                    <div
-                      className="w-7 h-7 rounded-full flex items-center justify-center shrink-0"
-                      style={{ background: "rgba(128,128,128,0.2)" }}
-                    >
+                    <div className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-[var(--muted)] border border-[var(--border)]">
                       <Bot className="w-4 h-4 text-[var(--primary)]" />
                     </div>
-                    <div
-                      className="rounded-2xl rounded-tl-sm px-4 py-3 border border-white/10"
-                      style={{ background: "rgba(255,255,255,0.03)" }}
-                    >
+                    <div className="rounded-2xl rounded-tl-sm px-4 py-3 border border-[var(--border)] bg-[var(--muted)]/40">
                       <div className="flex gap-1">
                         <span
                           className="w-2 h-2 rounded-full bg-[var(--primary)] animate-bounce"
@@ -753,11 +717,7 @@ export default function AiChat() {
                       <button
                         key={i}
                         onClick={() => handlePreset(suggestion)}
-                        className="px-2.5 py-1 text-[11px] font-medium rounded-full border text-[var(--muted-foreground)] hover:bg-white/10 hover:text-[var(--foreground)] transition cursor-pointer"
-                        style={{
-                          background: "rgba(255,255,255,0.03)",
-                          borderColor: "rgba(255,255,255,0.08)",
-                        }}
+                        className="px-2.5 py-1 text-[11px] font-medium rounded-full border border-[var(--border)] bg-[var(--muted)]/30 text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--foreground)] transition cursor-pointer"
                       >
                         {suggestion}
                       </button>
@@ -776,7 +736,7 @@ export default function AiChat() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
                   onClick={scrollToBottom}
-                  className="absolute bottom-20 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[var(--primary)] text-white flex items-center justify-center shadow-lg cursor-pointer"
+                  className="absolute bottom-20 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[var(--foreground)] text-[var(--background)] flex items-center justify-center shadow-lg cursor-pointer"
                 >
                   <ArrowDown className="w-4 h-4" />
                 </motion.button>
@@ -786,8 +746,7 @@ export default function AiChat() {
             {/* Input Area */}
             <form
               onSubmit={handleSubmit}
-              className="px-3 py-3 border-t border-white/10"
-              style={{ background: "rgba(255,255,255,0.03)" }}
+              className="px-3 py-3 border-t border-[var(--border)] bg-[var(--muted)]/30"
             >
               <div className="flex items-center gap-2">
                 <input
@@ -796,13 +755,12 @@ export default function AiChat() {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder={t.placeholder}
                   disabled={isLoading}
-                  className="flex-1 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)]/50 focus:ring-1 focus:ring-[var(--primary)]/20 transition disabled:opacity-50"
-                  style={{ background: "rgba(255,255,255,0.03)" }}
+                  className="flex-1 border border-[var(--border)] bg-[var(--background)] rounded-xl px-3 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)]/20 transition disabled:opacity-50"
                 />
                 <button
                   type="submit"
                   disabled={isLoading || !input.trim()}
-                  className="w-10 h-10 rounded-xl bg-[var(--primary)] text-white flex items-center justify-center hover:opacity-90 transition disabled:opacity-30 cursor-pointer shrink-0"
+                  className="w-10 h-10 rounded-xl bg-[var(--foreground)] text-[var(--background)] flex items-center justify-center hover:opacity-90 transition disabled:opacity-30 cursor-pointer shrink-0"
                   aria-label="Send message"
                 >
                   <Send className="w-4 h-4" />

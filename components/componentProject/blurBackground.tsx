@@ -2,11 +2,11 @@ export default function BlurBackground() {
   return (
     <>
       <div
-        className="absolute inset-0 z-0 pointer-events-none opacity-20"
+        className="absolute inset-0 z-0 pointer-events-none opacity-15"
         style={{
           backgroundImage: `
-        radial-gradient(circle, rgba(255, 255, 255, 0.9) 0.6px, transparent 1.2px),
-        linear-gradient(180deg, #444444, oklch(0.1448 0 0))
+        radial-gradient(circle, var(--foreground) 0.6px, transparent 1.2px),
+        linear-gradient(180deg, transparent, var(--background))
       `,
           backgroundRepeat: "repeat",
           backgroundSize: "12px 12px, 100% 100%",
@@ -14,7 +14,7 @@ export default function BlurBackground() {
       />
 
       <div
-        className="absolute rounded-full bg-white opacity-30 blur-3xl pulse-blur"
+        className="absolute rounded-full bg-[var(--primary)] opacity-20 blur-3xl pulse-blur"
         style={{
           width: "200px",
           height: "200px",
@@ -26,7 +26,7 @@ export default function BlurBackground() {
         }}
       />
       <div
-        className="absolute rounded-full bg-white opacity-20 blur-2xl pulse-blur"
+        className="absolute rounded-full bg-[var(--primary)] opacity-15 blur-2xl pulse-blur"
         style={{
           width: "150px",
           height: "150px",

@@ -18,7 +18,7 @@ export default function About() {
     <>
       <section
         id="about"
-        className="w-full text-white relative z-0 overflow-hidden"
+        className="w-full text-[var(--foreground)] relative z-0 overflow-hidden"
       >
         <div className="hidden sm:block absolute inset-0">
           <ParticleBackground />

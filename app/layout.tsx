@@ -144,7 +144,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="antialiased bg-[var(--background)] text-[var(--secondary)] font-sans"
+        className="antialiased bg-[var(--background)] text-[var(--foreground)] font-sans transition-colors duration-300"
         suppressHydrationWarning
       >
         <LayoutWrapper>

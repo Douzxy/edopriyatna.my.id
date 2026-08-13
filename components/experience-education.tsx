@@ -51,7 +51,7 @@ export default function ExperienceEducation({
   return (
     <section>
       <div className="flex flex-col items-center gap-2 mb-12">
-        <h2 className="text-2xl font-semibold text-white mb-4 text-center">
+        <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-4 text-center">
           Experience & Education
         </h2>
       </div>
@@ -152,10 +152,10 @@ export default function ExperienceEducation({
                         {item.category}
                       </div>
 
-                      <div className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-[var(--primary)]/30 transition-all duration-300 shadow-lg group flex flex-col items-start text-left">
+                      <div className="p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]/50 transition-all duration-300 shadow-lg group flex flex-col items-start text-left">
                         {/* Header: Logo & Badge */}
                         <div className="flex items-center gap-3 mb-4 w-full flex-row">
-                          <div className="w-12 h-12 shrink-0 rounded-xl bg-white p-1.5 flex items-center justify-center overflow-hidden shadow-sm">
+                          <div className="w-12 h-12 shrink-0 rounded-xl bg-white p-1.5 flex items-center justify-center overflow-hidden shadow-sm border border-[var(--border)]">
                             {logo ? (
                               <Image
                                 src={logo}
@@ -177,13 +177,13 @@ export default function ExperienceEducation({
                         <Link
                           href={url}
                           target="_blank"
-                          className="text-xl font-bold text-white hover:text-[var(--primary)] hover:underline decoration-[var(--primary)] underline-offset-4 transition-colors block"
+                          className="text-xl font-bold text-[var(--foreground)] hover:text-[var(--primary)] hover:underline decoration-[var(--primary)] underline-offset-4 transition-colors block"
                         >
                           {headerTitle}
                         </Link>
 
                         {/* Subtitle (Role/Degree) */}
-                        <div className="text-base font-medium text-[var(--secondary-foreground)] mt-1">
+                        <div className="text-base font-medium text-[var(--foreground)]/80 mt-1">
                           {subHeader}
                         </div>
 
@@ -202,14 +202,14 @@ export default function ExperienceEducation({
 
                           {typeLabel && (
                             <div className="flex items-center gap-2 mt-1">
-                              <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-xs">
+                              <span className="px-2 py-0.5 rounded bg-[var(--muted)]/50 border border-[var(--border)] text-xs text-[var(--foreground)]">
                                 {typeLabel}
                               </span>
                             </div>
                           )}
 
                           {duration && (
-                            <div className="flex items-center gap-1.5 text-xs text-[var(--primary)]/80 mt-1">
+                            <div className="flex items-center gap-1.5 text-xs text-[var(--primary)] mt-1 font-medium">
                               <Clock className="w-3 h-3" />
                               {duration}
                             </div>
@@ -230,9 +230,9 @@ export default function ExperienceEducation({
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.1 }}
-            className="max-w-4xl mx-auto w-full bg-[#1e1e1e] rounded-xl overflow-hidden border border-white/10 shadow-2xl"
+            className="max-w-4xl mx-auto w-full bg-[var(--card)] rounded-xl overflow-hidden border border-[var(--border)] shadow-2xl"
           >
-            <div className="flex items-center gap-2 px-4 py-3 bg-white/5 border-b border-white/5">
+            <div className="flex items-center gap-2 px-4 py-3 bg-[var(--muted)]/50 border-b border-[var(--border)]">
               <div className="flex gap-1.5">
                 <div className="w-3 h-3 rounded-full bg-red-500" />
                 <div className="w-3 h-3 rounded-full bg-yellow-500" />
@@ -256,9 +256,9 @@ export default function ExperienceEducation({
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2 }}
-            className="max-w-4xl mx-auto w-full bg-[#1e1e1e] rounded-xl overflow-hidden border border-white/10 shadow-2xl"
+            className="max-w-4xl mx-auto w-full bg-[var(--card)] rounded-xl overflow-hidden border border-[var(--border)] shadow-2xl"
           >
-            <div className="flex items-center gap-2 px-4 py-3 bg-white/5 border-b border-white/5">
+            <div className="flex items-center gap-2 px-4 py-3 bg-[var(--muted)]/50 border-b border-[var(--border)]">
               <div className="flex gap-1.5">
                 <div className="w-3 h-3 rounded-full bg-red-500" />
                 <div className="w-3 h-3 rounded-full bg-yellow-500" />

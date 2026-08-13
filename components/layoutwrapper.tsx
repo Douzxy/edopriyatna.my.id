@@ -7,6 +7,7 @@ import AiChat from "@/components/ai-chat";
 import Image from "next/image";
 import { LanguageProvider, useLanguage } from "@/components/language-provider";
 import { ViewModeProvider } from "@/components/view-mode-provider";
+import { ThemeProvider } from "@/components/theme-provider";
 import { dictionaries } from "@/app/data/dictionaries";
 
 function LoadingScreen() {
@@ -91,10 +92,12 @@ export default function LayoutWrapper({
   children: React.ReactNode;
 }) {
   return (
-    <LanguageProvider>
-      <ViewModeProvider>
-        <LayoutContent>{children}</LayoutContent>
-      </ViewModeProvider>
-    </LanguageProvider>
+    <ThemeProvider>
+      <LanguageProvider>
+        <ViewModeProvider>
+          <LayoutContent>{children}</LayoutContent>
+        </ViewModeProvider>
+      </LanguageProvider>
+    </ThemeProvider>
   );
 }

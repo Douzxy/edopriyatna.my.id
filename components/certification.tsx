@@ -55,7 +55,7 @@ export default function Certification({
         {/* Achievements Section */}
         {achievementsList.length > 0 && (
           <div>
-            <h3 className="text-2xl font-semibold text-white mb-6 text-center">
+            <h3 className="text-2xl font-semibold text-[var(--foreground)] mb-6 text-center">
               {language === "en" ? "Achievements" : "Prestasi"}
             </h3>
             <div
@@ -91,7 +91,7 @@ export default function Certification({
         {/* Certifications Section */}
         {showCertifications && certList.length > 0 && (
           <div>
-            <h3 className="text-2xl font-semibold text-white mb-6 text-center">
+            <h3 className="text-2xl font-semibold text-[var(--foreground)] mb-6 text-center">
               {language === "en" ? "Certifications" : "Sertifikasi"}
             </h3>
             <div
@@ -138,7 +138,7 @@ export default function Certification({
             />
             <motion.div
               layoutId={selectedItem.layoutId}
-              className="relative w-full max-w-6xl bg-[#18181b] rounded-2xl overflow-hidden shadow-2xl border border-white/10 flex flex-col md:flex-row max-h-[90vh]"
+              className="relative w-full max-w-6xl bg-[var(--card)] rounded-2xl overflow-hidden shadow-2xl border border-[var(--border)] flex flex-col md:flex-row max-h-[90vh]"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Close Button */}
@@ -162,13 +162,13 @@ export default function Certification({
               </div>
 
               {/* Modal Details */}
-              <div className="w-full md:w-2/5 p-6 md:p-8 flex flex-col bg-[#1e1e1e] overflow-y-auto">
-                <p className="text-xs font-mono text-gray-500 mb-2 uppercase tracking-wider">
+              <div className="w-full md:w-2/5 p-6 md:p-8 flex flex-col bg-[var(--card)] overflow-y-auto">
+                <p className="text-xs font-mono text-[var(--muted-foreground)] mb-2 uppercase tracking-wider">
                   {selectedItem.data.credentialId !== "-"
                     ? selectedItem.data.credentialId
                     : ""}
                 </p>
-                <h2 className="text-xl md:text-2xl font-bold text-white mb-2 leading-snug">
+                <h2 className="text-xl md:text-2xl font-bold text-[var(--foreground)] mb-2 leading-snug">
                   {selectedItem.data.title[language]}
                 </h2>
                 <p className="text-base text-[var(--primary)] mb-6 font-medium">
@@ -177,28 +177,28 @@ export default function Certification({
 
                 <div className="space-y-4">
                   <div>
-                    <span className="text-[10px] text-gray-500 uppercase tracking-widest font-semibold block mb-1">
+                    <span className="text-[10px] text-[var(--muted-foreground)] uppercase tracking-widest font-semibold block mb-1">
                       Type
                     </span>
-                    <span className="inline-block px-2 py-1 rounded bg-white/5 border border-white/10 text-xs text-gray-300">
+                    <span className="inline-block px-2 py-1 rounded bg-[var(--muted)]/50 border border-[var(--border)] text-xs text-[var(--foreground)]">
                       {selectedItem.data.type?.[language]}
                     </span>
                   </div>
 
                   <div>
-                    <span className="text-[10px] text-gray-500 uppercase tracking-widest font-semibold block mb-1">
+                    <span className="text-[10px] text-[var(--muted-foreground)] uppercase tracking-widest font-semibold block mb-1">
                       Category
                     </span>
-                    <p className="text-sm text-gray-300">
+                    <p className="text-sm text-[var(--foreground)]">
                       {selectedItem.data.category?.[language]}
                     </p>
                   </div>
 
                   <div>
-                    <span className="text-[10px] text-gray-500 uppercase tracking-widest font-semibold block mb-1">
+                    <span className="text-[10px] text-[var(--muted-foreground)] uppercase tracking-widest font-semibold block mb-1">
                       Issue Date
                     </span>
-                    <p className="text-sm text-gray-300 font-mono">
+                    <p className="text-sm text-[var(--foreground)] font-mono">
                       {selectedItem.data.issueDate?.[language] ||
                         selectedItem.data.date[language]}
                     </p>
@@ -211,14 +211,14 @@ export default function Certification({
                       href={selectedItem.data.credentialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[var(--primary)] font-bold text-sm hover:bg-[var(--secondary)] transition-colors shadow-lg hover:shadow-[var(--primary)]/20"
+                      className="flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[var(--primary)] font-bold text-sm hover:opacity-90 transition-colors shadow-lg text-white"
                     >
                       Credential URL <ArrowRight className="w-4 h-4" />
                     </a>
                   ) : (
                     <button
                       disabled
-                      className="flex items-center justify-center gap-2 w-full py-3 rounded-full bg-gray-800 text-gray-500 font-bold text-sm cursor-not-allowed border border-white/5"
+                      className="flex items-center justify-center gap-2 w-full py-3 rounded-full bg-[var(--muted)] text-[var(--muted-foreground)] font-bold text-sm cursor-not-allowed border border-[var(--border)]"
                     >
                       No Credential URL
                     </button>
@@ -234,12 +234,11 @@ export default function Certification({
 }
 
 // Sub-component for Card
-// Sub-component for Card
 function CertificationCard({ cert, language, onClick, layoutId }: any) {
   return (
     <motion.div
       layoutId={layoutId}
-      className="group relative bg-[#1e1e1e] rounded-xl overflow-hidden border border-white/10 hover:border-[var(--primary)]/50 transition-colors shadow-lg flex flex-col cursor-pointer h-full"
+      className="group relative bg-[var(--card)] rounded-xl overflow-hidden border border-[var(--border)] hover:border-[var(--primary)]/50 transition-colors shadow-lg flex flex-col cursor-pointer h-full"
       onClick={onClick}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -247,7 +246,7 @@ function CertificationCard({ cert, language, onClick, layoutId }: any) {
       transition={{ delay: 0.1 }}
     >
       {/* Image Preview */}
-      <div className="relative w-full aspect-[16/10] bg-gray-800 overflow-hidden">
+      <div className="relative w-full aspect-[16/10] bg-[var(--muted)] overflow-hidden">
         <Image
           src={cert.image || "/images/placeholder.jpg"}
           alt={cert.title[language]}
@@ -263,18 +262,18 @@ function CertificationCard({ cert, language, onClick, layoutId }: any) {
 
       {/* Card Content */}
       <div className="p-5 flex flex-col flex-1">
-        <p className="text-[10px] text-gray-500 font-mono mb-2 uppercase tracking-wide">
+        <p className="text-[10px] text-[var(--muted-foreground)] font-mono mb-2 uppercase tracking-wide">
           {cert.credentialId !== "-" ? cert.credentialId : ""}
         </p>
-        <h3 className="text-base font-bold text-white leading-snug mb-2 line-clamp-2 group-hover:text-[var(--primary)] transition-colors">
+        <h3 className="text-base font-bold text-[var(--foreground)] leading-snug mb-2 line-clamp-2 group-hover:text-[var(--primary)] transition-colors">
           {cert.title[language]}
         </h3>
-        <p className="text-xs text-gray-400 mb-4 line-clamp-1">
+        <p className="text-xs text-[var(--muted-foreground)] mb-4 line-clamp-1">
           {cert.issuer[language]}
         </p>
 
-        <div className="mt-auto pt-3 border-t border-white/5 flex items-center justify-between">
-          <span className="px-2 py-0.5 rounded bg-[#2a2a2a] border border-white/5 text-[10px] text-gray-300">
+        <div className="mt-auto pt-3 border-t border-[var(--border)] flex items-center justify-between">
+          <span className="px-2 py-0.5 rounded bg-[var(--muted)]/50 border border-[var(--border)] text-[10px] text-[var(--foreground)]">
             {cert.category?.[language] || "Tech"}
           </span>
           <p className="text-[10px] text-gray-500 uppercase tracking-widest">

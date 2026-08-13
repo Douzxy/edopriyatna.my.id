@@ -4,6 +4,7 @@ import { Mail, Github, Phone, Instagram } from "lucide-react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/components/language-provider";
 import { dictionaries } from "@/app/data/dictionaries";
+import { FaWhatsapp } from "react-icons/fa";
 
 export default function Contact() {
   const { language } = useLanguage();
@@ -11,7 +12,7 @@ export default function Contact() {
 
   const contactItems = [
     {
-      icon: <Phone className="w-5 h-5 text-[var(--primary)]" />,
+      icon: <FaWhatsapp className="w-5 h-5 text-[var(--primary)]" />,
       label: t.contact.whatsapp,
       href: "https://wa.me/6285718670690",
     },
@@ -67,7 +68,7 @@ export default function Contact() {
             whileHover={{ y: -5, scale: 1.03 }}
             whileTap={{ scale: 0.98 }}
             transition={{ type: "spring", stiffness: 300 }}
-            className="flex flex-col items-center justify-center gap-2 p-5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition shadow-lg backdrop-blur-md text-center group"
+            className="flex flex-col items-center justify-center gap-2 p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]/50 transition shadow-lg backdrop-blur-md text-center group"
           >
             <motion.div
               whileHover={{ rotate: 8 }}

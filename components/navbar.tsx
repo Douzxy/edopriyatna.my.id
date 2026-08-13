@@ -3,7 +3,9 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/components/language-provider";
+import { useTheme } from "@/components/theme-provider";
 import { dictionaries } from "@/app/data/dictionaries";
+import { Sun, Moon } from "lucide-react";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,6 +13,7 @@ export default function Navbar() {
   const [lastScrollY, setLastScrollY] = useState(0);
   const pathname = usePathname();
   const { language, toggleLanguage } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
   const t = dictionaries[language];
 
   const navLinks = [
@@ -82,10 +85,10 @@ export default function Navbar() {
                 key={href}
                 href={href}
                 aria-label={`Navigate to ${label} page`}
-                className={`px-3 py-1 text-[14px] rounded-2xl flex items-center transition duration-200 ${
+                className={`px-3.5 py-1.5 text-[13px] rounded-full flex items-center transition-all duration-200 ${
                   isActive
-                    ? "text-white"
-                    : "text-[var(--foreground)]/70 hover:opacity-80"
+                    ? "bg-[var(--foreground)] text-[var(--background)] font-semibold shadow-sm"
+                    : "text-[var(--foreground)]/70 hover:text-[var(--foreground)] hover:bg-[var(--muted)]/50"
                 }`}
               >
                 {label}
@@ -96,13 +99,13 @@ export default function Navbar() {
           {/* Language Toggle */}
           <button
             onClick={toggleLanguage}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold border border-white/20 bg-white/5 hover:bg-white/15 text-[var(--foreground)] transition-all duration-300 cursor-pointer backdrop-blur-sm"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold border border-[var(--border)] bg-[var(--card)]/80 hover:bg-[var(--card)] text-[var(--foreground)] transition-all duration-300 cursor-pointer backdrop-blur-sm shadow-sm"
             aria-label="Toggle language"
           >
             <span
               className={`px-1.5 py-0.5 rounded-full transition-all duration-300 ${
                 language === "id"
-                  ? "bg-[var(--primary)] text-white"
+                  ? "bg-[var(--foreground)] text-[var(--background)]"
                   : "text-[var(--foreground)]/60"
               }`}
             >
@@ -112,27 +115,41 @@ export default function Navbar() {
             <span
               className={`px-1.5 py-0.5 rounded-full transition-all duration-300 ${
                 language === "en"
-                  ? "bg-[var(--primary)] text-white"
+                  ? "bg-[var(--foreground)] text-[var(--background)]"
                   : "text-[var(--foreground)]/60"
               }`}
             >
               ENG
             </span>
           </button>
+
+          {/* Theme Toggle */}
+          <button
+            onClick={toggleTheme}
+            className="p-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/50 hover:bg-[var(--card)] text-[var(--foreground)] transition-all duration-300 cursor-pointer backdrop-blur-sm flex items-center justify-center"
+            aria-label="Toggle theme"
+            title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+          >
+            {theme === "dark" ? (
+              <Sun className="w-4 h-4 text-amber-400 transition-transform duration-300 hover:rotate-45" />
+            ) : (
+              <Moon className="w-4 h-4 text-slate-700 transition-transform duration-300 hover:-rotate-12" />
+            )}
+          </button>
         </div>
 
         {/* Mobile toggle */}
-        <div className="flex items-center gap-3 md:hidden">
+        <div className="flex items-center gap-2 md:hidden">
           {/* Language Toggle Mobile */}
           <button
             onClick={toggleLanguage}
-            className="flex items-center gap-1 px-2 py-1 rounded-full text-xs font-bold border border-white/20 bg-white/5 text-[var(--foreground)] transition-all duration-300 cursor-pointer"
+            className="flex items-center gap-1 px-2 py-1 rounded-full text-xs font-bold border border-[var(--border)] bg-[var(--card)]/80 text-[var(--foreground)] transition-all duration-300 cursor-pointer shadow-sm"
             aria-label="Toggle language"
           >
             <span
               className={`px-1 py-0.5 rounded-full transition-all duration-300 ${
                 language === "id"
-                  ? "bg-[var(--primary)] text-white"
+                  ? "bg-[var(--foreground)] text-[var(--background)]"
                   : "text-[var(--foreground)]/60"
               }`}
             >
@@ -141,12 +158,25 @@ export default function Navbar() {
             <span
               className={`px-1 py-0.5 rounded-full transition-all duration-300 ${
                 language === "en"
-                  ? "bg-[var(--primary)] text-white"
+                  ? "bg-[var(--foreground)] text-[var(--background)]"
                   : "text-[var(--foreground)]/60"
               }`}
             >
               EN
             </span>
+          </button>
+
+          {/* Theme Toggle Mobile */}
+          <button
+            onClick={toggleTheme}
+            className="p-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/80 text-[var(--foreground)] transition-all duration-300 cursor-pointer flex items-center justify-center shadow-sm"
+            aria-label="Toggle theme"
+          >
+            {theme === "dark" ? (
+              <Sun className="w-4 h-4 text-amber-400" />
+            ) : (
+              <Moon className="w-4 h-4 text-slate-700" />
+            )}
           </button>
 
           <button
@@ -175,7 +205,7 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden bg-[var(--background)]/90 border-t border-b-slate-500 backdrop-blur">
+        <div className="md:hidden bg-[var(--card)] border-t border-[var(--border)] backdrop-blur">
           <div
             className="flex flex-col space-y-3 px-4 py-3 font-medium"
             style={{ fontFamily: "var(--font-sans)" }}
@@ -185,7 +215,7 @@ export default function Navbar() {
                 key={href}
                 href={href}
                 className={`hover:underline transition duration-200 ${
-                  pathname === href ? "text-white" : ""
+                  pathname === href ? "text-[var(--primary)] font-bold" : "text-[var(--foreground)]"
                 }`}
                 onClick={() => setIsOpen(false)}
               >
