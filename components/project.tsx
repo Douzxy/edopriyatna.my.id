@@ -3,13 +3,22 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
 import { projects } from "@/app/data/projects-data";
 import { ArrowRight, Pin } from "lucide-react";
 import { skills } from "@/app/data/skill-data";
-import GithubStats from "./componentProject/githubstats";
 import BlurBackground from "./componentProject/blurBackground";
 import { useLanguage } from "@/components/language-provider";
 import { dictionaries } from "@/app/data/dictionaries";
+
+const GithubStats = dynamic(() => import("./componentProject/githubstats"), {
+  ssr: false,
+  loading: () => (
+    <div className="relative z-10 mb-16 w-full my-24 flex justify-center items-center h-48 rounded-2xl bg-[var(--card)]/50 border border-[var(--border)] animate-pulse text-[var(--muted-foreground)] text-sm">
+      Loading GitHub activity...
+    </div>
+  ),
+});
 
 export default function Project() {
   const [isMobile, setIsMobile] = useState(false);
@@ -22,7 +31,7 @@ export default function Project() {
     };
 
     handleResize();
-    window.addEventListener("resize", handleResize);
+    window.addEventListener("resize", handleResize, { passive: true });
 
     return () => window.removeEventListener("resize", handleResize);
   }, []);

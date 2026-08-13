@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
+import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import LayoutWrapper from "@/components/layoutwrapper";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Douzxy – Modern Web Developer, UI/UX Designer & Fullstack Engineer",
@@ -144,7 +151,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="antialiased bg-[var(--background)] text-[var(--foreground)] font-sans transition-colors duration-300"
+        className={`${geistMono.variable} antialiased bg-[var(--background)] text-[var(--foreground)] font-sans transition-colors duration-300`}
         suppressHydrationWarning
       >
         <LayoutWrapper>

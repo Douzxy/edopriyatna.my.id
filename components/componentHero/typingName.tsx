@@ -8,11 +8,11 @@ export default function TypingName() {
     "/Portfolio",
   ]).current;
 
-  const [displayText, setDisplayText] = useState("");
-  const [charIndex, setCharIndex] = useState(0);
+  const [displayText, setDisplayText] = useState("Edo-Priyatna");
+  const [charIndex, setCharIndex] = useState("Edo-Priyatna".length);
   const [nameIndex, setNameIndex] = useState(0);
   const [status, setStatus] = useState<"typing" | "pause" | "blocking">(
-    "typing"
+    "pause"
   );
 
   const currentName = names[nameIndex];

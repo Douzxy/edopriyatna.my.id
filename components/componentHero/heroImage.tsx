@@ -7,11 +7,12 @@ export default function HeroImage() {
         src={"/images/hero-image-123.png"}
         alt="Projectravel Profile Picture"
         fill
-        sizes="(max-width: 640px) 150px, 288px"
+        sizes="(max-width: 640px) 320px, 384px"
         className="object-cover rounded-full grayscale transition-all duration-300 -rotate-20"
         style={{ objectPosition: "center 35%" }}
         priority
-        quality={60}
+        loading="eager"
+        quality={75}
         fetchPriority="high"
       />
     </div>

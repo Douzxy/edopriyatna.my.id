@@ -26,7 +26,7 @@ export default function Skill() {
     };
 
     handleResize(); // Check on mount
-    window.addEventListener("resize", handleResize);
+    window.addEventListener("resize", handleResize, { passive: true });
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
