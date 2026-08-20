@@ -12,6 +12,12 @@ export const skills = [
     image: "/images/react-icon.png",
   },
   {
+    title: "Vue.js",
+    description:
+      "Experienced in Vue.js for building interactive user interfaces and reactive web applications.",
+    image: "/images/vuejs-icon.svg",
+  },
+  {
     title: "Laravel",
     slug: "laravel",
     description:
@@ -35,6 +41,12 @@ export const skills = [
     description:
       "Proficient in PostgreSQL for relational database management. Experienced in designing normalized schemas, writing complex SQL queries, and ensuring data integrity.",
     image: "/images/postgresql-icon.png",
+  },
+  {
+    title: "Redis",
+    description:
+      "Skilled in Redis for in-memory data storage, caching, session management, and high-performance data operations.",
+    image: "/images/redis-icon.svg",
   },
   {
     title: "Docker",
@@ -108,6 +120,12 @@ export const skills = [
     description:
       "Skilled in Python for general-purpose programming, scripting, and backend development. Capable of writing clean and efficient code.",
     image: "/images/python-icon.png",
+  },
+  {
+    title: "FastAPI",
+    description:
+      "Proficient in FastAPI for building high-performance, asynchronous RESTful APIs with Python and automated OpenAPI documentation.",
+    image: "/images/fastapi-icon.svg",
   },
   {
     title: "Linux",
