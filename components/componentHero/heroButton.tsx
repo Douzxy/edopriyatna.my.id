@@ -12,7 +12,11 @@ export default function HeroButton() {
   return (
     <div className="flex flex-col sm:flex-row gap-4 mt-6">
       <a
-        href="/assets/EdoPriyatna-CV.pdf"
+        href={
+          language === "id"
+            ? "/assets/cv-edopriyatna-indonesia.pdf"
+            : "/assets/cv-edopriyatna-inggris.pdf"
+        }
         download
         target="_blank"
         rel="noopener noreferrer"
