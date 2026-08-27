@@ -14,7 +14,7 @@ export default function Contact() {
     {
       icon: <FaWhatsapp className="w-5 h-5 text-[var(--primary)]" />,
       label: t.contact.whatsapp,
-      href: "https://wa.me/6285718670690",
+      href: "https://wa.me/6289612264122",
     },
     {
       icon: <Github className="w-5 h-5 text-[var(--primary)]" />,

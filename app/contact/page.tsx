@@ -21,7 +21,7 @@ export default function ContactPage() {
     {
       icon: <Phone className="w-6 h-6" />,
       label: t.contact.whatsapp,
-      href: "https://wa.me/6285718670690",
+      href: "https://wa.me/6289612264122",
     },
     {
       icon: <Github className="w-6 h-6" />,

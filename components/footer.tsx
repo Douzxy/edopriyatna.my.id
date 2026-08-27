@@ -60,7 +60,7 @@ export default function Footer() {
           </h1>
           <div className="grid grid-cols-3 sm:grid-cols-5 gap-4 justify-items-center md:justify-items-start">
             <SocialLink
-              href="https://wa.me/6285718670690"
+              href="https://wa.me/6289612264122"
               icon={<FaWhatsapp className="w-5 h-5" />}
               label="WhatsApp"
             />

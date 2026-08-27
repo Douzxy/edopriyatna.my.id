@@ -50,7 +50,7 @@ function buildSystemPrompt(language: string): string {
 - Other projects: Simple Portfolio, Abadikan Studio, Portfolio Dark Theme, Squid Landing Page.
 
 ## CONTACT
-- WA: https://wa.me/6285718670690
+- WA: https://wa.me/6289612264122
 - GitHub: https://github.com/douzxy
 - Email: edopriyatna02@gmail.com
 - IG: https://instagram.com/edopriyatnaa
