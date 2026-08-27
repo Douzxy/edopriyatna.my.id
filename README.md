@@ -1,98 +1,54 @@
-# ✨ Douzxy Portfolio
+# ✨ Edo Priyatna (Douzxy) — Personal Portfolio Website
 
 ![Douzxy Portfolio Screenshot](./public/images/edopriyatna.vercel.app.png)
 
-**Douzxy Portfolio** is a personal developer portfolio built with [Next.js](https://nextjs.org), [TypeScript](https://www.typescriptlang.org/), and [Tailwind CSS](https://tailwindcss.com).  
-It showcases your projects, skills, experiences, and personal profile in a modern, responsive, and interactive layout.
+Official personal portfolio website of **Edo Priyatna (Douzxy)** — Fullstack Systems Architect & Software Engineer.
+
+- **Live URL**: [https://edopriyatna.my.id](https://edopriyatna.my.id)
 
 ---
 
-## 🚀 Getting Started
+## 📌 Ringkasan Website
 
-To run this project locally, follow these steps:
+Website ini berfungsi sebagai **Platform Portofolio & Rekam Jejak Digital Resmi** oleh Edo Priyatna untuk menampilkan karya pengembangan perangkat lunak, sistem manajemen database, aplikasi web, dan layanan profesional.
 
-### 1. Install dependencies
-
-```bash
-npm install
-# or
-yarn install
-# or
-pnpm install
-# or
-bun install
-```
-
-### 2. Start the development server
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Then open [http://localhost:3000](http://localhost:3000) in your browser to view it.
+### 🌟 Fitur Utama Website
+- **Katalog Portofolio Interaktif**: Menampilkan daftar proyek sistem aplikasi & website live lengkap dengan deskripsi, teknologi yang digunakan, serta tautan demo live.
+- **Multilingual Support**: Dukungan pilihan bahasa (Bahasa Indonesia & English).
+- **Responsive Dark Theme**: Desain antarmuka modern bertema gelap yang nyaman diakses dari smartphone, tablet, maupun komputer desktop.
+- **Direct Communication & Contact**: Akses langsung ke kontak WhatsApp resmi (`+62 896-1226-4122`), GitHub, LinkedIn, & Email.
+- **Subdomain Integration**: Terhubung langsung dengan unit layanan agen digital [Douzxy Engineering](https://engineering.edopriyatna.my.id).
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Teknologi & Stack
 
-- [Next.js](https://nextjs.org) — React framework for production
-- [TypeScript](https://www.typescriptlang.org/) — Strongly typed JavaScript
-- [Tailwind CSS](https://tailwindcss.com) — Utility-first CSS framework
-- [ShadCN/UI](https://ui.shadcn.com) — Beautiful UI components using Radix and Tailwind
-- [next/font](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) — Font optimization
-- [Geist Font](https://vercel.com/font) — Official Vercel font
+- **Framework**: [Next.js](https://nextjs.org) (App Router & React Server Components)
+- **Bahasa Pemrograman**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com) & Framer Motion
+- **Komponen UI**: Shadcn UI & Lucide Icons
+- **Deployment**: Vercel Global Edge Network
 
 ---
 
-## 📁 Project Structure
+## 📁 Struktur Konten
 
 ```bash
-app/              # App router and layout system
-components/       # Reusable UI components
-data/             # Static data (skills, projects, etc.)
-public/images/    # Static assets (images, icons, screenshots)
-styles/           # Global styles and Tailwind config
-lib/              # Utility functions and helpers
+app/              # Sistem Halaman & Layout (App Router Next.js)
+components/       # Komponen UI Portofolio, Header, Footer, & Kartu Proyek
+data/             # Data Statis Proyek, Skill, & Pengalaman Kerja
+public/images/    # Aset Gambar, Logo, & Tangkapan Layar Proyek Live
 ```
 
 ---
 
-## 📚 Learn More
+## 👤 Kontak & Profil
 
-- [Next.js Documentation](https://nextjs.org/docs)
-- [Interactive Next.js Tutorial](https://nextjs.org/learn)
-- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
-- [ShadCN UI Documentation](https://ui.shadcn.com/docs)
-- [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html)
+**Edo Priyatna (Douzxy)**  
+*Fullstack & Systems Specialist*
 
----
-
-## 📦 Deploy to Vercel
-
-The easiest way to deploy this portfolio is via [Vercel](https://vercel.com), the creators of Next.js.
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new?utm_source=create-next-app&utm_medium=default-template&utm_campaign=create-next-app)
-
-Once deployed, you can access your live website at your Vercel subdomain or custom domain.
-
----
-
-## 👤 Author
-
-**Douzxy (Edo Priyatna)**  
-Crafted with ❤️ using modern web technologies.
-
-- 🔗 GitHub: [https://github.com/douzxy](https://github.com/douzxy)
-- 🔗 Portfolio: [https://edopriyatna.my.id](https://edopriyatna.my.id)
-
----
-
-## 📄 License
-
-This project is licensed under the [MIT License](LICENSE).
+- 🌍 Website Utama: [https://edopriyatna.my.id](https://edopriyatna.my.id)
+- ⚡ Subdomain Layanan: [https://engineering.edopriyatna.my.id](https://engineering.edopriyatna.my.id)
+- 🐙 GitHub: [https://github.com/Douzxy](https://github.com/Douzxy)
+- 💬 WhatsApp: `+62 896-1226-4122`
+- 📧 Email: `edopriyatnaa@gmail.com`
