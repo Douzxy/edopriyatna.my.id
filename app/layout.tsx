@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   authors: [
     {
       name: "Edo Priyatna",
-      url: "https://edopriyatna.vercel.app/",
+      url: "https://edopriyatna.my.id/",
     },
   ],
   creator: "Edo Priyatna",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     title: "Douzxy – Modern Web Developer & Fullstack Engineer",
     description:
       "Explore the portfolio of Edo Priyatna (Douzxy). Expert in building scalable web applications with Laravel, React, and Next.js.",
-    url: "https://edopriyatna.vercel.app/",
+    url: "https://edopriyatna.my.id/",
     siteName: "Douzxy",
     locale: "en_US",
     type: "website",
@@ -73,11 +73,14 @@ export const metadata: Metadata = {
     images: ["/og-image.jpg"],
   },
   alternates: {
-    canonical: "https://edopriyatna.vercel.app/",
+    canonical: "https://edopriyatna.my.id/",
   },
-  metadataBase: new URL("https://edopriyatna.vercel.app/"),
+  metadataBase: new URL("https://edopriyatna.my.id/"),
   icons: {
     icon: "/favicon.ico",
+  },
+  verification: {
+    google: "CKT51o5vHuo0URA_gXfbbk_VbArGcTWlHyNT3DhqsGM",
   },
 };
 
@@ -102,8 +105,8 @@ export default function RootLayout({
                   name: "Edo Priyatna",
                   alternateName: "Douzxy",
                   jobTitle: "Fullstack Engineer & UI/UX Designer",
-                  url: "https://edopriyatna.vercel.app/",
-                  image: "https://edopriyatna.vercel.app/profile.jpg", // Ensure you have a profile image
+                  url: "https://edopriyatna.my.id/",
+                  image: "https://edopriyatna.my.id/profile.jpg", // Ensure you have a profile image
                   sameAs: [
                     "https://github.com/Douzxy",
                     "https://wa.me/6285718670690",
@@ -126,7 +129,7 @@ export default function RootLayout({
                 {
                   "@type": "WebSite",
                   name: "Douzxy Portfolio",
-                  url: "https://edopriyatna.vercel.app/",
+                  url: "https://edopriyatna.my.id/",
                   description:
                     "Professional Portfolio of Edo Priyatna (Douzxy) - Web Developer & UI/UX Designer",
                   publisher: {

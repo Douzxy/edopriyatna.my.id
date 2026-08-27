@@ -54,7 +54,7 @@ function buildSystemPrompt(language: string): string {
 - GitHub: https://github.com/douzxy
 - Email: edopriyatna02@gmail.com
 - IG: https://instagram.com/edopriyatnaa
-- Portfolio: https://edopriyatna.vercel.app/
+- Portfolio: https://edopriyatna.my.id/
 
 ## RESPONSE FORMATTING
 - USE MARKDOWN. Use **bold** for key info.

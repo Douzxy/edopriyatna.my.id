@@ -89,7 +89,7 @@ Once deployed, you can access your live website at your Vercel subdomain or cust
 Crafted with ❤️ using modern web technologies.
 
 - 🔗 GitHub: [https://github.com/douzxy](https://github.com/douzxy)
-- 🔗 Portfolio: [https://edopriyatna.vercel.app](https://edopriyatna.vercel.app)
+- 🔗 Portfolio: [https://edopriyatna.my.id](https://edopriyatna.my.id)
 
 ---
 

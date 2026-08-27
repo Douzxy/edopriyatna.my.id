@@ -3,25 +3,25 @@ import type { MetadataRoute } from 'next'
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: 'https://edopriyatna.vercel.app',
+      url: 'https://edopriyatna.my.id',
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1,
     },
     {
-      url: 'https://edopriyatna.vercel.app/projects',
+      url: 'https://edopriyatna.my.id/projects',
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
-      url: 'https://edopriyatna.vercel.app/about',
+      url: 'https://edopriyatna.my.id/about',
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.7,
     },
     {
-      url: 'https://edopriyatna.vercel.app/contact',
+      url: 'https://edopriyatna.my.id/contact',
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.5,

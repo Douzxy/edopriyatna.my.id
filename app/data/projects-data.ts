@@ -3,8 +3,8 @@ export const projects = [
     title: "Bali Tours",
     slug: "bali-tours",
     description: {
-      en: "A modern web-based business management system for handling inventory, invoices, delivery notes, receipts, and financial reports. Designed to streamline operations and improve efficiency.",
-      id: "Sistem manajemen bisnis berbasis web modern untuk mengelola inventori, faktur, surat jalan, kuitansi, serta laporan keuangan dan stok. Dirancang untuk meningkatkan efisiensi operasional.",
+      en: "A modern travel and tour booking web platform for Bali vacation packages, activities, and local guides. Designed with high visual appeal and easy booking flow.",
+      id: "Platform web pemesanan paket wisata dan tur Bali yang modern, menampilkan paket liburan, aktivitas, dan pemandu lokal dengan antarmuka yang menarik dan alur pemesanan yang mudah.",
     },
     image: "/images/bali-tours-web.png",
     githubrepo: "",
@@ -123,8 +123,8 @@ export const projects = [
     title: "Freshly Laundry",
     slug: "freshly-laundry",
     description: {
-      en: "A modern laundry management system for Freshly Laundry. Features a user-friendly interface, seamless shopping experience, and AI-powered plant care assistant.",
-      id: "Sistem manajemen laundry yang modern untuk Freshly Laundry. Menampilkan antarmuka yang mudah digunakan, pengalaman belanja yang mulus, dan asisten perawatan tanaman bertenaga AI.",
+      en: "A modern laundry management system for Freshly Laundry. Features order tracking, service management, and customer notifications for streamlined operations.",
+      id: "Sistem manajemen laundry modern untuk Freshly Laundry. Menampilkan pelacakan pesanan, manajemen layanan, dan notifikasi pelanggan untuk operasional yang lebih efisien.",
     },
     image: "/images/freshly-laundry-web.png",
     githubrepo: "https://github.com/Douzxy/freshly-laundry.git",
