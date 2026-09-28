@@ -11,10 +11,53 @@ export const dictionaries = {
     // Hero
     hero: {
       greeting: "Hello, my name is",
+      badge: "Available for Projects & Full-Time Roles",
       description:
-        "I'm a passionate Full Stack Developer focused on building clean, scalable, and user-centric web applications.",
+        "Full Stack Developer specializing in building high-performance web applications, scalable business systems, and seamless digital experiences that drive real results.",
       downloadCv: "Download CV",
       myProjects: "My Projects",
+      stats: [
+        { value: "10+", label: "Projects Delivered" },
+        { value: "2x", label: "LKS IT Software Winner" },
+        { value: "2+", label: "Years Experience" },
+        { value: "100%", label: "Code Quality" },
+      ],
+    },
+
+    // Services
+    services: {
+      tag: "What I Offer",
+      title: "Services & Solutions",
+      description:
+        "Delivering robust, scalable, and modern digital solutions tailored to solve business problems and accelerate growth.",
+      items: [
+        {
+          title: "Fullstack Web Systems",
+          description:
+            "End-to-end web applications with secure databases, automated business logic, role-based access, and intuitive management dashboards.",
+          tech: ["Next.js", "Laravel", "Supabase", "PostgreSQL"],
+        },
+        {
+          title: "High-Performance Websites",
+          description:
+            "Ultra-fast landing pages and company profiles built for high conversion, search engine dominance, fluid animations, and mobile perfection.",
+          tech: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+        },
+        {
+          title: "API & Backend Architecture",
+          description:
+            "Reliable RESTful API development, third-party system integrations, auth workflows, and optimized database queries.",
+          tech: ["PHP", "Node.js", "Supabase", "REST APIs"],
+        },
+        {
+          title: "UI/UX & Interactive Design",
+          description:
+            "User-centered digital experiences crafted with clean component design systems, modern dark aesthetics, and delightful micro-interactions.",
+          tech: ["Figma", "UI/UX", "Design Systems", "Prototyping"],
+        },
+      ],
+      ctaText: "Have an idea or need an engineer on your team?",
+      ctaButton: "Let's Talk",
     },
 
     // About
@@ -55,10 +98,10 @@ export const dictionaries = {
 
     // Projects
     projects: {
-      title: "My Projects",
+      title: "Featured Projects",
       description:
-        "Some of the projects I have worked on include web application development, API integration, and designing interactive user interfaces. I continuously learn and improve my skills in the world of web development.",
-      subtitle: "Projects:",
+        "Selected web applications, commercial platforms, and technical systems engineered with attention to performance, security, and user experience.",
+      subtitle: "Recent Work:",
       showMore: "Show More",
       allProjects: "All Projects",
       allProjectsDescription:
@@ -66,8 +109,15 @@ export const dictionaries = {
       visitWebsite: "Live Demo",
       websiteUnavailable: "Website currently unavailable",
       viewRepository: "Source Code",
-      backToProjects: "Back",
+      backToProjects: "Back to Projects",
       projectNotFound: "Project not found",
+      caseStudy: {
+        overview: "Project Overview",
+        challenge: "The Challenge",
+        solution: "The Solution & Architecture",
+        keyFeatures: "Key Features",
+        results: "Key Outcomes",
+      },
     },
 
     // Skills
@@ -86,13 +136,28 @@ export const dictionaries = {
 
     // Contact
     contact: {
-      title: "Contact Me",
+      title: "Get in Touch",
+      subtitle: "Ready to bring your ideas to life?",
       description:
-        "I'm always open to connect, collaborate, or simply chat. Reach me through any platform below.",
+        "Whether you're looking to build a new web application, revamp your digital presence, or hire a dedicated developer, I'm just a message away.",
       whatsapp: "WhatsApp",
       github: "GitHub",
       email: "Email",
       instagram: "Instagram",
+      form: {
+        nameLabel: "Your Name",
+        namePlaceholder: "John Doe",
+        emailLabel: "Your Email",
+        emailPlaceholder: "name@company.com",
+        subjectLabel: "Subject / Project Type",
+        subjectPlaceholder: "e.g. Web App Development, Hiring inquiry",
+        messageLabel: "Your Message",
+        messagePlaceholder: "Tell me about your project or inquiry...",
+        submitBtn: "Send Message",
+        sendingBtn: "Sending...",
+        successMsg: "Message sent! I'll reply within 24 hours.",
+        errorMsg: "Failed to send directly. Opening your email app...",
+      },
     },
 
     // About Page (detailed)
@@ -177,10 +242,53 @@ export const dictionaries = {
     // Hero
     hero: {
       greeting: "Halo, nama saya",
+      badge: "Terbuka untuk Proyek Freelance & Full-Time",
       description:
-        "Saya seorang Full Stack Developer yang bersemangat, berfokus pada pembuatan aplikasi web yang bersih, skalabel, dan berpusat pada pengguna.",
+        "Full Stack Developer yang berspesialisasi dalam membangun aplikasi web berkinerja tinggi, sistem bisnis terukur, dan pengalaman digital modern yang memberikan dampak nyata.",
       downloadCv: "Unduh CV",
       myProjects: "Proyek Saya",
+      stats: [
+        { value: "10+", label: "Proyek Selesai" },
+        { value: "2x", label: "Juara LKS IT Software" },
+        { value: "2+", label: "Tahun Pengalaman" },
+        { value: "100%", label: "Kualitas Kode" },
+      ],
+    },
+
+    // Services
+    services: {
+      tag: "Layanan Saya",
+      title: "Layanan & Solusi Teknis",
+      description:
+        "Menghadirkan solusi digital yang tangguh, terukur, dan modern yang dirancang khusus untuk memecahkan masalah bisnis dan mempercepat pertumbuhan.",
+      items: [
+        {
+          title: "Sistem Web Fullstack",
+          description:
+            "Aplikasi web end-to-end dengan database aman, otomatisasi logika bisnis, hak akses bertingkat, dan dashboard manajemen yang intuitif.",
+          tech: ["Next.js", "Laravel", "Supabase", "PostgreSQL"],
+        },
+        {
+          title: "Website Kinerja Tinggi",
+          description:
+            "Landing page dan company profile ultra-cepat dengan optimasi konversi, peringkat SEO tinggi, animasi halus, dan responsif optimal di mobile.",
+          tech: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+        },
+        {
+          title: "Arsitektur API & Backend",
+          description:
+            "Pengembangan RESTful API yang andal, integrasi sistem pihak ketiga, alur autentikasi aman, dan query database yang teroptimasi.",
+          tech: ["PHP", "Node.js", "Supabase", "REST APIs"],
+        },
+        {
+          title: "UI/UX & Desain Interaktif",
+          description:
+            "Pengalaman digital berpusat pada pengguna yang dibangun dengan sistem desain rapi, estetika tema modern, dan mikro-interaksi yang memikat.",
+          tech: ["Figma", "UI/UX", "Design Systems", "Prototyping"],
+        },
+      ],
+      ctaText: "Punya ide proyek atau butuh engineer di tim Anda?",
+      ctaButton: "Konsultasi Sekarang",
     },
 
     // About
@@ -221,10 +329,10 @@ export const dictionaries = {
 
     // Projects
     projects: {
-      title: "Proyek Saya",
+      title: "Proyek Unggulan",
       description:
-        "Beberapa proyek yang telah saya kerjakan meliputi pengembangan aplikasi web, integrasi API, dan perancangan antarmuka pengguna yang interaktif. Saya terus belajar dan meningkatkan keterampilan saya di dunia pengembangan web.",
-      subtitle: "Proyek:",
+        "Koleksi aplikasi web, platform komersial, dan sistem teknis yang dirancang dengan perhatian mendalam terhadap performa, keamanan, dan pengalaman pengguna.",
+      subtitle: "Karya Terbaru:",
       showMore: "Selengkapnya",
       allProjects: "Semua Proyek",
       allProjectsDescription:
@@ -232,8 +340,15 @@ export const dictionaries = {
       visitWebsite: "Demo Langsung",
       websiteUnavailable: "Website sedang tidak tersedia",
       viewRepository: "Kode Sumber",
-      backToProjects: "Kembali",
+      backToProjects: "Kembali ke Proyek",
       projectNotFound: "Proyek tidak ditemukan",
+      caseStudy: {
+        overview: "Ringkasan Proyek",
+        challenge: "Tantangan Masalah",
+        solution: "Solusi & Arsitektur",
+        keyFeatures: "Fitur Utama",
+        results: "Hasil & Dampak",
+      },
     },
 
     // Skills
@@ -253,12 +368,27 @@ export const dictionaries = {
     // Contact
     contact: {
       title: "Hubungi Saya",
+      subtitle: "Siap mewujudkan ide digital Anda?",
       description:
-        "Saya selalu terbuka untuk terhubung, berkolaborasi, atau sekadar mengobrol. Hubungi saya melalui platform di bawah ini.",
+        "Baik Anda ingin membangun aplikasi web baru, merombak tampilan digital bisnis Anda, atau merekrut developer berdedikasi, saya siap berdiskusi.",
       whatsapp: "WhatsApp",
       github: "GitHub",
       email: "Surel",
       instagram: "Instagram",
+      form: {
+        nameLabel: "Nama Anda",
+        namePlaceholder: "Misal: Budi Santoso",
+        emailLabel: "Email Anda",
+        emailPlaceholder: "nama@perusahaan.com",
+        subjectLabel: "Subjek / Kebutuhan",
+        subjectPlaceholder: "Misal: Pembuatan Web App, Lowongan Pekerjaan",
+        messageLabel: "Pesan Anda",
+        messagePlaceholder: "Ceritakan singkat mengenai proyek atau kebutuhan Anda...",
+        submitBtn: "Kirim Pesan",
+        sendingBtn: "Mengirim...",
+        successMsg: "Pesan terkirim! Saya akan membalas dalam waktu maksimal 24 jam.",
+        errorMsg: "Gagal mengirim langsung. Membuka aplikasi email Anda...",
+      },
     },
 
     // About Page (detailed)

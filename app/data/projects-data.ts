@@ -1,4 +1,34 @@
-export const projects = [
+export interface ProjectItem {
+  title: string;
+  slug: string;
+  description: {
+    en: string;
+    id: string;
+  };
+  image: string;
+  githubrepo: string;
+  url: string;
+  stack: string[];
+  role?: string;
+  challenge?: {
+    en: string;
+    id: string;
+  };
+  solution?: {
+    en: string;
+    id: string;
+  };
+  features?: {
+    en: string[];
+    id: string[];
+  };
+  metrics?: {
+    en: string;
+    id: string;
+  };
+}
+
+export const projects: ProjectItem[] = [
   {
     title: "Bali Tours",
     slug: "bali-tours",
@@ -10,6 +40,33 @@ export const projects = [
     githubrepo: "",
     url: "https://bali.edopriyatna.my.id",
     stack: ["Next.js", "Tailwind CSS", "TypeScript"],
+    role: "Lead Frontend & UI/UX Developer",
+    challenge: {
+      en: "Travel platforms often overwhelm international tourists with cluttered forms and slow loading media. The challenge was building an immersive visual experience that maintains sub-second page loads.",
+      id: "Platform perjalanan seringkali membingungkan turis dengan formulir yang rumit dan loading gambar yang lambat. Tantangannya adalah menciptakan pengalaman visual yang memikat dengan kecepatan load di bawah 1 detik.",
+    },
+    solution: {
+      en: "Engineered with Next.js App Router, image optimization, dynamic interactive itineraries, and a streamlined booking conversion funnel.",
+      id: "Dibangun menggunakan Next.js App Router dengan optimasi gambar otomatis, rencana perjalanan interaktif dinamis, serta alur konversi pemesanan yang ringkas.",
+    },
+    features: {
+      en: [
+        "Curated Bali tour catalog with categorized filter search",
+        "Direct WhatsApp & email instant itinerary booking",
+        "Responsive, high-aesthetic mobile-first layout",
+        "SEO-optimized metadata for global travel search queries",
+      ],
+      id: [
+        "Katalog paket wisata Bali dengan filter pencarian kategori",
+        "Pemesanan rencana perjalanan instan langsung ke WhatsApp & Email",
+        "Tampilan mobile-first yang responsif dan berestetika tinggi",
+        "Metadata teroptimasi SEO untuk menjaring pencarian wisatawan internasional",
+      ],
+    },
+    metrics: {
+      en: "Achieved 95+ Google Lighthouse performance score and fast booking initiation flow.",
+      id: "Mencapai skor performa Google Lighthouse 95+ dan alur inisiasi pemesanan yang cepat.",
+    },
   },
   {
     title: "Haze Diva Medika",
@@ -22,6 +79,33 @@ export const projects = [
     githubrepo: "",
     url: "https://hazedivamedika.vercel.app/",
     stack: ["Next.js", "Tailwind CSS", "TypeScript", "Supabase", "PostgreSQL"],
+    role: "Fullstack Engineer & Database Architect",
+    challenge: {
+      en: "Manual paperwork for medical delivery notes, handwritten receipts, and stock tracking led to discrepancy errors and administrative bottlenecks.",
+      id: "Pencatatan manual untuk surat jalan alat medis, kuitansi kertas, dan stok barang sering menimbulkan ketidakcocokan data dan menghambat operasional harian.",
+    },
+    solution: {
+      en: "Architected a fullstack ERP web portal with PostgreSQL schema, automated invoice generation, real-time stock deductions, and printable PDF documents.",
+      id: "Merancang portal web ERP fullstack dengan skema PostgreSQL relasional, pembuatan invoice otomatis, pengurangan stok real-time, dan ekspor cetak dokumen PDF.",
+    },
+    features: {
+      en: [
+        "Real-time medical supply inventory and low-stock alerts",
+        "One-click generation of invoices, receipts, and delivery notes",
+        "Role-based authentication & activity audit logging",
+        "Monthly financial summary & revenue analytics charts",
+      ],
+      id: [
+        "Inventaris stok alat medis real-time dengan notifikasi stok menipis",
+        "Pembuatan faktur, kuitansi, dan surat jalan resmi dalam satu klik",
+        "Autentikasi berbasis peran (RBAC) dan riwayat log aktivitas",
+        "Rekapitulasi keuangan bulanan dan grafik analitik pendapatan",
+      ],
+    },
+    metrics: {
+      en: "Reduced administrative document processing time by over 60% with zero data discrepancies.",
+      id: "Memangkas waktu pembuatan dokumen administrasi lebih dari 60% tanpa selisih data.",
+    },
   },
   {
     title: "Budgora",
@@ -34,6 +118,33 @@ export const projects = [
     githubrepo: "",
     url: "https://budgora.vercel.app/",
     stack: ["Next.js", "Tailwind CSS", "TypeScript", "Supabase", "PostgreSQL"],
+    role: "Fullstack Developer",
+    challenge: {
+      en: "Users need a frictionless, privacy-conscious platform to track cash flow without complicated spreadsheets or tedious data entry.",
+      id: "Pengguna membutuhkan platform pelacak arus kas yang cepat dan menjaga privasi tanpa kerumitan spreadsheet atau input data yang berbelit-belit.",
+    },
+    solution: {
+      en: "Built a responsive financial dashboard with interactive calculation modules, categorized spending analysis, and seamless cloud syncing via Supabase.",
+      id: "Membangun dashboard keuangan responsif dengan modul kalkulasi interaktif, analitik pengeluaran per kategori, dan sinkronisasi awan aman via Supabase.",
+    },
+    features: {
+      en: [
+        "Instant financial health calculator and budget forecast",
+        "Visual expense breakdown with interactive charts",
+        "Secure user authentication with personal cloud storage",
+        "Clean, dark-mode optimized interface designed for quick logging",
+      ],
+      id: [
+        "Kalkulator kesehatan finansial instan dan proyeksi anggaran",
+        "Visualisasi rincian pengeluaran dengan grafik interaktif",
+        "Autentikasi aman pengguna dengan penyimpanan data awan pribadi",
+        "Antarmuka elegan bertema gelap yang dirancang untuk pencatatan cepat",
+      ],
+    },
+    metrics: {
+      en: "Delivers sub-100ms calculation times with high data privacy standards.",
+      id: "Menyediakan waktu kalkulasi di bawah 100ms dengan standar privasi data yang tinggi.",
+    },
   },
   {
     title: "Evolve Digital",
@@ -46,6 +157,31 @@ export const projects = [
     githubrepo: "",
     url: "https://evolvedigital.vercel.app/",
     stack: ["Next.js", "Tailwind CSS", "TypeScript"],
+    role: "Frontend Engineer",
+    challenge: {
+      en: "An agency website must exude authority, high-tech modernity, and silky smooth animations without degrading mobile performance.",
+      id: "Website agensi harus memancarkan kredibilitas, teknologi tinggi, dan animasi mulus tanpa mengorbankan performa saat dibuka di perangkat mobile.",
+    },
+    solution: {
+      en: "Designed with custom micro-interactions, responsive typography, and lightweight CSS/Framer animations.",
+      id: "Dirancang dengan mikro-interaksi kustom, tipografi responsif, serta animasi CSS/Framer yang ringan.",
+    },
+    features: {
+      en: [
+        "Interactive services showcase and portfolio grid",
+        "High-converting inquiry & lead capture sections",
+        "Fast global CDN delivery via Vercel edge network",
+      ],
+      id: [
+        "Showcase layanan interaktif dan galeri portofolio agensi",
+        "Section penangkap prospek klien (lead capture) dengan konversi tinggi",
+        "Pengiriman konten global super cepat melalui jaringan edge Vercel",
+      ],
+    },
+    metrics: {
+      en: "100% responsive across all standard screen resolutions with modern aesthetic fidelity.",
+      id: "100% responsif di seluruh resolusi layar dengan standar visual modern.",
+    },
   },
   {
     title: "Warung n-Deso",
@@ -58,6 +194,27 @@ export const projects = [
     githubrepo: "https://github.com/Douzxy/warung-n-deso.git",
     url: "https://warung-n-deso.vercel.app/",
     stack: ["React", "Tailwind CSS", "TypeScript"],
+    role: "Frontend Developer",
+    challenge: {
+      en: "Enabling local traditional businesses to sell online with an intuitive, mobile-friendly interface for everyday shoppers.",
+      id: "Membantu UMKM kuliner lokal berjualan online dengan antarmuka yang ramah pengguna awam di smartphone.",
+    },
+    solution: {
+      en: "Created a single-page application with cart management, local order routing, and WhatsApp checkout integration.",
+      id: "Membangun SPA interaktif dengan manajemen keranjang belanja dan checkout langsung via WhatsApp.",
+    },
+    features: {
+      en: [
+        "Product catalog with categories and search filtering",
+        "Real-time cart calculation and item quantity management",
+        "Automated WhatsApp message order generator",
+      ],
+      id: [
+        "Katalog produk dengan kategori dan filter pencarian",
+        "Perhitungan keranjang belanja real-time dan pengaturan kuantitas",
+        "Generator format pesanan WhatsApp otomatis",
+      ],
+    },
   },
   {
     title: "Infravox Nusantara",
@@ -70,6 +227,7 @@ export const projects = [
     githubrepo: "",
     url: "https://infravoxnusantara.vercel.app/",
     stack: ["Next.js", "Tailwind CSS", "TypeScript"],
+    role: "Frontend Engineer",
   },
   {
     title: "Portfolio V3 Douzxy",
@@ -82,6 +240,7 @@ export const projects = [
     githubrepo: "https://github.com/Douzxy/portfolio-v3-douzxy.git",
     url: "https://portfolio-v3-douzxy.vercel.app/",
     stack: ["Next.js", "CSS", "TypeScript"],
+    role: "UI/UX & Web Developer",
   },
   {
     title: "Verdeva",
@@ -94,6 +253,7 @@ export const projects = [
     githubrepo: "",
     url: "https://verdevatree.vercel.app/",
     stack: ["Next.js", "Tailwind CSS", "TypeScript"],
+    role: "Frontend Engineer",
   },
   {
     title: "Abadikan Studio",
@@ -106,6 +266,7 @@ export const projects = [
     githubrepo: "",
     url: "https://abadikan-studio.vercel.app/",
     stack: ["Next.js", "Tailwind CSS", "TypeScript"],
+    role: "Frontend Developer",
   },
   {
     title: "SPMB Student One Islamic School",
@@ -118,6 +279,31 @@ export const projects = [
     githubrepo: "",
     url: "https://spmb.studentoneislamicschool.sch.id/",
     stack: ["PHP", "Tailwind CSS", "JavaScript", "MySQL"],
+    role: "Fullstack Developer & Systems Administrator",
+    challenge: {
+      en: "Handling hundreds of concurrent student applicants, document uploads, and payment verifications without server crashes or data mix-ups.",
+      id: "Menangani ratusan pendaftar siswa baru secara serentak, pengunggahan berkas digital, dan verifikasi biaya masuk tanpa kegagalan server atau kekeliruan data.",
+    },
+    solution: {
+      en: "Engineered a secure admission portal with structured MySQL relational tables, candidate dashboard, and admin review verification tools.",
+      id: "Membangun portal pendaftaran aman dengan relasi tabel MySQL terstruktur, dasbor calon siswa, serta alat verifikasi berkas bagi tim admisi.",
+    },
+    features: {
+      en: [
+        "Online student registration and automated registration number generation",
+        "Document upload & review management for administrators",
+        "Admission exam schedule and real-time pass/fail announcement",
+      ],
+      id: [
+        "Pendaftaran siswa online dan nomor registrasi otomatis",
+        "Pengelolaan unggah berkas dan verifikasi bagi tim panitia",
+        "Jadwal ujian seleksi dan pengumuman kelulusan real-time",
+      ],
+    },
+    metrics: {
+      en: "Successfully processed thousands of applicant interactions annually for Student One.",
+      id: "Sukses memproses ribuan interaksi pendaftaran siswa baru setiap tahunnya untuk Student One.",
+    },
   },
   {
     title: "Freshly Laundry",
@@ -130,6 +316,7 @@ export const projects = [
     githubrepo: "https://github.com/Douzxy/freshly-laundry.git",
     url: "https://freshlylaundry.vercel.app/",
     stack: ["Next.js", "Tailwind CSS", "TypeScript"],
+    role: "Frontend Engineer",
   },
   {
     title: "Portfolio V2 Douzxy",
@@ -142,6 +329,7 @@ export const projects = [
     githubrepo: "https://github.com/Douzxy/portfolio-v2-douzxy.git",
     url: "https://portfolio-v2-douzxy.vercel.app/",
     stack: ["HTML", "JavaScript", "Tailwind CSS"],
+    role: "Web Developer",
   },
   {
     title: "Squid Landing Page",
@@ -154,5 +342,6 @@ export const projects = [
     githubrepo: "https://github.com/Douzxy/Squid",
     url: "https://squid-edo-priyatnas-projects.vercel.app/",
     stack: ["HTML", "Tailwind CSS", "JavaScript"],
+    role: "Frontend Developer",
   },
 ];

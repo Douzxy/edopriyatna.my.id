@@ -16,7 +16,7 @@ Website ini berfungsi sebagai **Platform Portofolio & Rekam Jejak Digital Resmi*
 - **Katalog Portofolio Interaktif**: Menampilkan daftar proyek sistem aplikasi & website live lengkap dengan deskripsi, teknologi yang digunakan, serta tautan demo live.
 - **Multilingual Support**: Dukungan pilihan bahasa (Bahasa Indonesia & English).
 - **Responsive Dark Theme**: Desain antarmuka modern bertema gelap yang nyaman diakses dari smartphone, tablet, maupun komputer desktop.
-- **Direct Communication & Contact**: Akses langsung ke kontak WhatsApp resmi (`+62 896-1226-4122`), GitHub, LinkedIn, & Email.
+- **Direct Communication & Contact**: Akses langsung ke kontak WhatsApp resmi (`+62 857-1867-0690`), GitHub, LinkedIn, & Email.
 - **Subdomain Integration**: Terhubung langsung dengan unit layanan agen digital [Douzxy Engineering](https://engineering.edopriyatna.my.id).
 
 ---
@@ -50,5 +50,5 @@ public/images/    # Aset Gambar, Logo, & Tangkapan Layar Proyek Live
 - 🌍 Website Utama: [https://edopriyatna.my.id](https://edopriyatna.my.id)
 - ⚡ Subdomain Layanan: [https://engineering.edopriyatna.my.id](https://engineering.edopriyatna.my.id)
 - 🐙 GitHub: [https://github.com/Douzxy](https://github.com/Douzxy)
-- 💬 WhatsApp: `+62 896-1226-4122`
-- 📧 Email: `edopriyatnaa@gmail.com`
+- 💬 WhatsApp: `+62 857-1867-0690`
+- 📧 Email: `edopriyatna.tech@gmail.com`

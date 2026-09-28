@@ -3,9 +3,18 @@
 import { projects } from "@/app/data/projects-data";
 import { skills } from "@/app/data/skill-data";
 import Image from "next/image";
-import { Github, ArrowLeft, ExternalLink, AlertTriangle } from "lucide-react";
+import {
+  Github,
+  ArrowLeft,
+  ExternalLink,
+  CheckCircle2,
+  Target,
+  Sparkles,
+  TrendingUp,
+  MessageSquare,
+} from "lucide-react";
 import { motion } from "framer-motion";
-import { use } from "react";
+import { use, useEffect } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/language-provider";
 import { dictionaries } from "@/app/data/dictionaries";
@@ -20,6 +29,12 @@ export default function ProjectPage({
   const t = dictionaries[language];
   const project = projects.find((p) => p.slug === slug);
 
+  useEffect(() => {
+    if (project) {
+      document.title = `${project.title} – Case Study | Edo Priyatna (Douzxy)`;
+    }
+  }, [project]);
+
   if (!project) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[var(--background)] text-[var(--foreground)]">
@@ -28,56 +43,67 @@ export default function ProjectPage({
     );
   }
 
+  const caseText = t.projects.caseStudy || {
+    overview: "Project Overview",
+    challenge: "The Challenge",
+    solution: "The Solution & Architecture",
+    keyFeatures: "Key Features",
+    results: "Key Outcomes",
+  };
+
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] pt-24 pb-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto">
         {/* Back Button */}
         <div className="mb-8">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors"
+            className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors cursor-pointer group"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
             <span className="font-medium">{t.projects.backToProjects}</span>
           </Link>
         </div>
 
         {/* Header Section */}
         <div className="mb-8">
-          <h1 className="text-4xl sm:text-5xl font-bold text-[var(--secondary-foreground)] mb-6">
+          {project.role && (
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/20 mb-4">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>{project.role}</span>
+            </div>
+          )}
+
+          <h1 className="text-4xl sm:text-5xl font-bold text-[var(--secondary-foreground)] mb-6 tracking-tight">
             {project.title}
           </h1>
-          <p className="text-lg text-[var(--muted-foreground)] leading-relaxed max-w-3xl">
+
+          <p className="text-lg sm:text-xl text-[var(--muted-foreground)] leading-relaxed max-w-3xl">
             {project.description[language]}
           </p>
         </div>
 
         {/* Separator */}
-        <div className="border-b border-dashed border-[var(--muted-foreground)]/30 my-8" />
+        <div className="border-b border-dashed border-[var(--border)] my-8" />
 
-        {/* Tech Stack & Links Row */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-12">
+        {/* Tech Stack & Action Links */}
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-10">
           {/* Tech Stack */}
-          <div className="flex items-center flex-wrap gap-4">
-            <span className="text-base font-semibold text-[var(--foreground)]">
-              Tech Stack :
+          <div className="flex items-center flex-wrap gap-3">
+            <span className="text-sm font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">
+              Tech Stack:
             </span>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center flex-wrap gap-2">
               {project.stack?.map((tech: string, i: number) => {
-                // Find matching icon
                 const icon = (
-                  skills.find(
-                    (s) => s.title.toLowerCase() === tech.toLowerCase(),
-                  ) ||
-                  skills.find((s) =>
-                    s.title.toLowerCase().includes(tech.toLowerCase()),
-                  )
+                  skills.find((s) => s.title.toLowerCase() === tech.toLowerCase()) ||
+                  skills.find((s) => s.title.toLowerCase().includes(tech.toLowerCase()))
                 )?.image;
 
                 return icon ? (
                   <div
                     key={i}
-                    className="relative w-8 h-8 p-1.5 rounded-lg border border-white/10 bg-white/5 hover:border-[var(--primary)]/50 transition-colors group"
+                    className="relative w-8 h-8 p-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]/50 transition-colors group"
                     title={tech}
                   >
                     <Image
@@ -86,15 +112,11 @@ export default function ProjectPage({
                       fill
                       className="object-contain w-full h-full grayscale group-hover:grayscale-0 transition-all duration-300"
                     />
-                    {/* Tooltip */}
-                    <span className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-black text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-                      {tech}
-                    </span>
                   </div>
                 ) : (
                   <span
                     key={i}
-                    className="px-3 py-1 text-sm rounded-full bg-white/5 border border-white/10 text-[var(--muted-foreground)]"
+                    className="px-3 py-1 text-xs rounded-lg bg-[var(--muted)]/50 border border-[var(--border)] text-[var(--foreground)]"
                   >
                     {tech}
                   </span>
@@ -103,63 +125,156 @@ export default function ProjectPage({
             </div>
           </div>
 
-          {/* Links */}
-          <div className="flex items-center gap-6 text-[var(--foreground)]">
-            {project.githubrepo && (
-              <a
-                href={project.githubrepo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 font-medium hover:text-[var(--primary)] transition-colors"
-              >
-                <Github className="w-5 h-5" />
-                {t.projects.viewRepository}
-              </a>
-            )}
-
-            {project.githubrepo && project.url && (
-              <span className="text-[var(--muted-foreground)]/50 hidden sm:block">
-                |
-              </span>
-            )}
-
-            {project.url ? (
+          {/* Action CTAs */}
+          <div className="flex items-center gap-4 flex-wrap">
+            {project.url && (
               <a
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 font-medium hover:text-[var(--primary)] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 transition-all shadow-md cursor-pointer"
               >
-                <ExternalLink className="w-5 h-5" />
-                {t.projects.visitWebsite}
+                <ExternalLink className="w-4 h-4" />
+                <span>{t.projects.visitWebsite}</span>
               </a>
-            ) : (
-              <span
-                className="flex items-center gap-2 font-medium text-[var(--muted-foreground)]/50 cursor-not-allowed"
-                title={t.projects.websiteUnavailable}
-              >
-                <AlertTriangle className="w-5 h-5" />
-                {t.projects.visitWebsite}
-              </span>
             )}
+
+            {project.githubrepo ? (
+              <a
+                href={project.githubrepo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]/50 text-[var(--foreground)] font-semibold transition cursor-pointer"
+              >
+                <Github className="w-4 h-4" />
+                <span>{t.projects.viewRepository}</span>
+              </a>
+            ) : null}
           </div>
         </div>
 
-        {/* Project Image */}
+        {/* Project Hero Image */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="relative w-full aspect-video rounded-2xl overflow-hidden border border-white/10 shadow-2xl"
+          className="relative w-full aspect-video rounded-2xl overflow-hidden border border-[var(--border)] shadow-2xl mb-16 bg-[var(--card)]"
         >
           <Image
             src={project.image}
             alt={project.title}
             fill
-            className="object-cover w-full h-full grayscale hover:grayscale-0 transition-all duration-300"
+            className="object-cover w-full h-full"
             priority
           />
         </motion.div>
+
+        {/* Case Study Breakdown (If available) */}
+        {(project.challenge || project.solution || project.features) && (
+          <div className="space-y-12">
+            {/* Challenge & Solution Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {project.challenge && (
+                <div className="p-8 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
+                  <div className="flex items-center gap-3 mb-4 text-[var(--foreground)]">
+                    <Target className="w-6 h-6" />
+                    <h3 className="text-xl font-bold text-[var(--foreground)]">
+                      {caseText.challenge}
+                    </h3>
+                  </div>
+                  <p className="text-[var(--muted-foreground)] leading-relaxed text-base">
+                    {project.challenge[language]}
+                  </p>
+                </div>
+              )}
+
+              {project.solution && (
+                <div className="p-8 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
+                  <div className="flex items-center gap-3 mb-4 text-[var(--foreground)]">
+                    <Sparkles className="w-6 h-6" />
+                    <h3 className="text-xl font-bold text-[var(--foreground)]">
+                      {caseText.solution}
+                    </h3>
+                  </div>
+                  <p className="text-[var(--muted-foreground)] leading-relaxed text-base">
+                    {project.solution[language]}
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Key Features Section */}
+            {project.features && (
+              <div className="p-8 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
+                <h3 className="text-xl font-bold text-[var(--foreground)] mb-6 flex items-center gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-[var(--foreground)]" />
+                  <span>{caseText.keyFeatures}</span>
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {project.features[language].map((feature, i) => (
+                    <div
+                      key={i}
+                      className="flex items-start gap-3 p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-[var(--foreground)] shrink-0 mt-0.5" />
+                      <span className="text-sm text-[var(--foreground)]/90 leading-snug">
+                        {feature}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Outcomes & Metrics Banner */}
+            {project.metrics && (
+              <div className="p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex items-center gap-4">
+                <div className="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] shrink-0">
+                  <TrendingUp className="w-6 h-6" />
+                </div>
+                <div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-0.5">
+                    {caseText.results}
+                  </div>
+                  <div className="text-sm sm:text-base font-medium text-[var(--foreground)]">
+                    {project.metrics[language]}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Bottom Contact / Inquire CTA */}
+        <div className="mt-16 p-8 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-center space-y-4">
+          <h3 className="text-2xl font-bold text-[var(--foreground)]">
+            {language === "id"
+              ? "Tertarik dengan solusi serupa untuk bisnis Anda?"
+              : "Looking for a similar custom system for your business?"}
+          </h3>
+          <p className="text-[var(--muted-foreground)] max-w-xl mx-auto text-sm sm:text-base">
+            {language === "id"
+              ? "Mari berdiskusi tentang bagaimana arsitektur modern dan sistem terotomasi dapat meningkatkan efisiensi tim Anda."
+              : "Let's connect and discuss how tailored web engineering can scale your operations and drive growth."}
+          </p>
+          <div className="pt-2 flex justify-center gap-4 flex-wrap">
+            <Link
+              href="/#contact"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 transition shadow-lg cursor-pointer"
+            >
+              <MessageSquare className="w-4 h-4" />
+              <span>{language === "id" ? "Hubungi Edo" : "Get in Touch"}</span>
+            </Link>
+            <a
+              href="https://wa.me/6285718670690"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-[var(--border)] text-[var(--foreground)] bg-[var(--background)] hover:bg-[var(--muted)] font-semibold transition cursor-pointer"
+            >
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   );

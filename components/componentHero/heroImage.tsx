@@ -5,7 +5,7 @@ export default function HeroImage() {
     <div className="relative w-80 h-80 sm:w-96 sm:h-96 rounded-full overflow-hidden shadow-xl mx-auto">
       <Image
         src={"/images/hero-image-123.png"}
-        alt="Projectravel Profile Picture"
+        alt="Edo Priyatna (Douzxy) - Full Stack Engineer"
         fill
         sizes="(max-width: 640px) 320px, 384px"
         className="object-cover rounded-full grayscale transition-all duration-300 -rotate-20"

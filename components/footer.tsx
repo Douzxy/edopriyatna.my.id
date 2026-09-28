@@ -60,7 +60,7 @@ export default function Footer() {
           </h1>
           <div className="grid grid-cols-3 sm:grid-cols-5 gap-4 justify-items-center md:justify-items-start">
             <SocialLink
-              href="https://wa.me/6289612264122"
+              href="https://wa.me/6285718670690"
               icon={<FaWhatsapp className="w-5 h-5" />}
               label="WhatsApp"
             />
@@ -80,7 +80,7 @@ export default function Footer() {
               label="Discord"
             />
             <SocialLink
-              href="mailto:edopriyatna02@gmail.com"
+              href="mailto:edopriyatna.tech@gmail.com"
               icon={<Mail className="w-5 h-5" />}
               label="Email"
             />

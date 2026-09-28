@@ -14,7 +14,6 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
 
   const applyTheme = useCallback((newTheme: Theme) => {
     const root = document.documentElement;
@@ -33,7 +32,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
     setThemeState(initialTheme);
     applyTheme(initialTheme);
-    setMounted(true);
   }, [applyTheme]);
 
   const toggleTheme = useCallback(() => {

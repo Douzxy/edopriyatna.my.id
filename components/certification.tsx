@@ -234,7 +234,14 @@ export default function Certification({
 }
 
 // Sub-component for Card
-function CertificationCard({ cert, language, onClick, layoutId }: any) {
+interface CertificationCardProps {
+  cert: (typeof certifications)[0];
+  language: "en" | "id";
+  onClick: () => void;
+  layoutId: string;
+}
+
+function CertificationCard({ cert, language, onClick, layoutId }: CertificationCardProps) {
   return (
     <motion.div
       layoutId={layoutId}

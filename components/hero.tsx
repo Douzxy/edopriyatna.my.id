@@ -4,6 +4,7 @@ import TypingName from "./componentHero/typingName";
 import HeroButton from "./componentHero/heroButton";
 import HeroImage from "./componentHero/heroImage";
 import HeroBackground from "./componentHero/heroBackground";
+import HeroStats from "./componentHero/heroStats";
 import { useLanguage } from "@/components/language-provider";
 import { dictionaries } from "@/app/data/dictionaries";
 
@@ -14,26 +15,43 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative w-screen min-h-screen pt-20 flex items-center justify-center bg-hero-pattern bg-cover bg-center overflow-hidden"
+      className="relative w-screen min-h-screen pt-24 pb-12 flex items-center justify-center bg-hero-pattern bg-cover bg-center overflow-hidden"
     >
       <HeroBackground />
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto p-12 grid md:grid-cols-2 gap-10 items-center font-mono text-[var(--foreground)]">
-        <div className="space-y-6">
-          <span className="text-sm text-primary uppercase tracking-widest">
-            {t.hero.greeting}
-          </span>
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 flex flex-col font-mono text-[var(--foreground)]">
+        <div className="grid md:grid-cols-2 gap-10 items-center">
+          <div className="space-y-6">
+            {/* Availability Pill */}
+            {t.hero.badge && (
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-sans font-medium bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] backdrop-blur-sm shadow-sm">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--foreground)] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--foreground)]" />
+                </span>
+                <span>{t.hero.badge}</span>
+              </div>
+            )}
 
-          <TypingName />
+            <div>
+              <span className="text-sm text-[var(--primary)] uppercase tracking-widest block mb-2 font-mono">
+                {t.hero.greeting}
+              </span>
+              <TypingName />
+            </div>
 
-          <p className="text-base md:text-lg text-primary/80 leading-relaxed">
-            {t.hero.description}
-          </p>
+            <p className="text-base md:text-lg text-[var(--muted-foreground)] font-sans leading-relaxed max-w-xl">
+              {t.hero.description}
+            </p>
 
-          <HeroButton />
+            <HeroButton />
+          </div>
+
+          <HeroImage />
         </div>
 
-        <HeroImage />
+        {/* Stats Highlight Bar */}
+        <HeroStats />
       </div>
     </section>
   );

@@ -65,15 +65,15 @@ export default function ExperienceEducation({
             <div className="space-y-12">
               {[
                 ...(preview ? workExperience.slice(0, 1) : workExperience).map(
-                  (w: any) => ({
+                  (w) => ({
                     ...w,
-                    category: "Experience",
+                    category: "Experience" as const,
                   }),
                 ),
                 ...(preview ? education.slice(0, 1) : education).map(
-                  (e: any) => ({ ...e, category: "Education" }),
+                  (e) => ({ ...e, category: "Education" as const }),
                 ),
-              ].map((item: any, index) => {
+              ].map((item, index) => {
                 const isWork = "role" in item;
                 // START LEFT (index 0), then RIGHT (index 1)
                 const isRight = index % 2 !== 0;

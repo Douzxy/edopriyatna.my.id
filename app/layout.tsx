@@ -109,7 +109,7 @@ export default function RootLayout({
                   image: "https://edopriyatna.my.id/profile.jpg", // Ensure you have a profile image
                   sameAs: [
                     "https://github.com/Douzxy",
-                    "https://wa.me/6289612264122",
+                    "https://wa.me/6285718670690",
                     "https://instagram.com/edopriyatnaa",
                     "https://linkedin.com/in/edopriyatna", // Add LinkedIn if available
                   ],
