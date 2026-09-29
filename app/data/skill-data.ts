@@ -1,226 +1,302 @@
+export interface SkillItem {
+  name: string;
+  highlight?: boolean;
+  desc?: {
+    en: string;
+    id: string;
+  };
+}
+
+export interface SkillCategory {
+  id: string;
+  title: {
+    en: string;
+    id: string;
+  };
+  shortTitle: {
+    en: string;
+    id: string;
+  };
+  description: {
+    en: string;
+    id: string;
+  };
+  iconName: string;
+  color: string;
+  skills: SkillItem[];
+}
+
+export const skillCategories: SkillCategory[] = [
+  {
+    id: "frontend",
+    title: {
+      en: "Frontend Engineering",
+      id: "Frontend Engineering",
+    },
+    shortTitle: {
+      en: "Frontend",
+      id: "Frontend",
+    },
+    description: {
+      en: "Building responsive, accessible, and high-performance interactive user interfaces.",
+      id: "Membangun antarmuka interaktif yang responsif, aksesibel, dan berkinerja tinggi.",
+    },
+    iconName: "Layout",
+    color: "#3b82f6",
+    skills: [
+      { name: "React.js", highlight: true },
+      { name: "Next.js", highlight: true },
+      { name: "TypeScript", highlight: true },
+      { name: "JavaScript (ES6+)" },
+      { name: "HTML5" },
+      { name: "CSS3" },
+      { name: "Tailwind CSS", highlight: true },
+      { name: "Bootstrap" },
+      { name: "Vite.js" },
+    ],
+  },
+  {
+    id: "backend",
+    title: {
+      en: "Backend & Architecture",
+      id: "Backend & Arsitektur",
+    },
+    shortTitle: {
+      en: "Backend",
+      id: "Backend",
+    },
+    description: {
+      en: "Developing robust server-side APIs, secure auth pipelines, and backend services.",
+      id: "Mengembangkan REST API yang tangguh, sistem autentikasi aman, dan layanan server.",
+    },
+    iconName: "Server",
+    color: "#10b981",
+    skills: [
+      { name: "Laravel (PHP)", highlight: true },
+      { name: "Node.js", highlight: true },
+      { name: "REST API", highlight: true },
+      { name: "Python (Web Scraping & Automation)", highlight: true },
+      { name: "Playwright" },
+      { name: "JWT Authentication" },
+      { name: "OAuth Authentication" },
+    ],
+  },
+  {
+    id: "database",
+    title: {
+      en: "Database & Storage",
+      id: "Database & Penyimpanan",
+    },
+    shortTitle: {
+      en: "Database",
+      id: "Database",
+    },
+    description: {
+      en: "Designing normalized schemas, query tuning, relational and NoSQL data stores.",
+      id: "Merancang skema relasional teroptimasi, query tuning, dan manajemen data NoSQL.",
+    },
+    iconName: "Database",
+    color: "#8b5cf6",
+    skills: [
+      { name: "PostgreSQL", highlight: true },
+      { name: "MySQL", highlight: true },
+      { name: "Supabase", highlight: true },
+      { name: "Redis", highlight: true },
+      { name: "MongoDB" },
+      { name: "Firebase" },
+      { name: "Database Design", highlight: true },
+      { name: "Query Optimization" },
+    ],
+  },
+  {
+    id: "cloud",
+    title: {
+      en: "Cloud & DevOps Deployment",
+      id: "Cloud & Deployment Server",
+    },
+    shortTitle: {
+      en: "Cloud & DevOps",
+      id: "Cloud & Server",
+    },
+    description: {
+      en: "Infrastructure orchestration, Linux VPS provisioning, CDN tuning, and SSL pipelines.",
+      id: "Manajemen infrastruktur server, VPS Linux Ubuntu, optimasi CDN, dan instalasi SSL.",
+    },
+    iconName: "Cloud",
+    color: "#f59e0b",
+    skills: [
+      { name: "VPS Deployment (Ubuntu/Linux)", highlight: true },
+      { name: "Cloudflare & DNS Config", highlight: true },
+      { name: "Cloudflare R2 Storage", highlight: true },
+      { name: "Vercel & Netlify" },
+      { name: "cPanel Hosting" },
+      { name: "Domain & DNS Configuration" },
+      { name: "SSL / TLS Security Configuration" },
+    ],
+  },
+  {
+    id: "enterprise",
+    title: {
+      en: "Business & Enterprise Systems",
+      id: "Sistem Bisnis & Enterprise",
+    },
+    shortTitle: {
+      en: "Enterprise",
+      id: "Enterprise",
+    },
+    description: {
+      en: "Designing scalable enterprise solutions for core business operations and transactions.",
+      id: "Merancang solusi perangkat lunak untuk operasional bisnis, transaksi, dan skala enterprise.",
+    },
+    iconName: "Building2",
+    color: "#ef4444",
+    skills: [
+      { name: "ERP Systems", highlight: true },
+      { name: "CRM Development", highlight: true },
+      { name: "Inventory Management", highlight: true },
+      { name: "POS (Point of Sale)", highlight: true },
+      { name: "Multi-tenant Architecture", highlight: true },
+      { name: "E-Commerce Platforms" },
+      { name: "Booking Systems" },
+      { name: "Payment Gateway Integration" },
+    ],
+  },
+  {
+    id: "automation",
+    title: {
+      en: "Automation & Integration",
+      id: "Otomasi & Integrasi API",
+    },
+    shortTitle: {
+      en: "Automation",
+      id: "Otomasi",
+    },
+    description: {
+      en: "Eliminating manual bottlenecks with automated workflows and multi-party API integrations.",
+      id: "Menghilangkan proses manual lewat alur kerja otomatis dan integrasi API pihak ketiga.",
+    },
+    iconName: "Cpu",
+    color: "#06b6d4",
+    skills: [
+      { name: "n8n Workflow Automation", highlight: true },
+      { name: "Payment Gateway Integration", highlight: true },
+      { name: "Shipping API Integration (JNE/J&T/SiCepat)", highlight: true },
+      { name: "Third-party API Integration" },
+      { name: "Browser Automation (Playwright/Puppeteer)" },
+      { name: "Web Scraping & Data Extraction" },
+    ],
+  },
+  {
+    id: "seo",
+    title: {
+      en: "SEO & Core Web Vitals",
+      id: "SEO & Performa Web",
+    },
+    shortTitle: {
+      en: "SEO & Speed",
+      id: "SEO & Performa",
+    },
+    description: {
+      en: "Maximizing search engine discoverability, structured schemas, and sub-second load speeds.",
+      id: "Memaksimalkan visibilitas di Google, struktur data terindeks, dan loading kilat.",
+    },
+    iconName: "Gauge",
+    color: "#ec4899",
+    skills: [
+      { name: "Technical SEO", highlight: true },
+      { name: "Core Web Vitals Optimization", highlight: true },
+      { name: "Schema.org Structured Data", highlight: true },
+      { name: "Google Search Console" },
+      { name: "Sitemap.xml & Robots.txt" },
+      { name: "Meta Tags & Open Graph" },
+      { name: "Performance Optimization" },
+    ],
+  },
+  {
+    id: "design",
+    title: {
+      en: "UI/UX & Creative Tools",
+      id: "Desain UI/UX & Kreatif",
+    },
+    shortTitle: {
+      en: "UI/UX & Design",
+      id: "UI/UX & Desain",
+    },
+    description: {
+      en: "Crafting intuitive user interfaces, design systems, and digital visual assets.",
+      id: "Merancang antarmuka pengguna intuitif, design system, dan aset visual digital.",
+    },
+    iconName: "Palette",
+    color: "#a855f7",
+    skills: [
+      { name: "Figma (UI/UX & Prototyping)", highlight: true },
+      { name: "Adobe Photoshop" },
+      { name: "Canva" },
+      { name: "Design Systems", highlight: true },
+      { name: "Wireframing & Mockups" },
+      { name: "Responsive Layout Design" },
+    ],
+  },
+  {
+    id: "tools",
+    title: {
+      en: "DevOps & Engineering Tools",
+      id: "DevOps & Alat Kolaborasi",
+    },
+    shortTitle: {
+      en: "Tools & DevOps",
+      id: "Alat & DevOps",
+    },
+    description: {
+      en: "Version control workflows, containerization, API testing, and agile team execution.",
+      id: "Alur kerja version control, kontainerisasi, pengujian API, dan kolaborasi tim Agile.",
+    },
+    iconName: "Wrench",
+    color: "#64748b",
+    skills: [
+      { name: "Git & GitHub", highlight: true },
+      { name: "Docker Containers", highlight: true },
+      { name: "Postman (API Testing)", highlight: true },
+      { name: "Jira (Agile / Scrum)", highlight: true },
+      { name: "Linux Terminal (Bash)" },
+      { name: "Office & Data Reporting" },
+    ],
+  },
+];
+
+// Preserved flat array for backward compatibility with project cards lookups
 export const skills = [
-  {
-    title: "Next.js",
-    description:
-      "Experienced in Next.js for server-side rendering and building static websites. Proficient in building RESTful APIs and handling asynchronous operations.",
-    image: "/images/nextjs-icon.png",
-  },
-  {
-    title: "React",
-    description:
-      "Proficient in React.js for building dynamic user interfaces. Experienced with hooks, state management, and component lifecycle methods.",
-    image: "/images/react-icon.png",
-  },
-  {
-    title: "Vue.js",
-    description:
-      "Experienced in Vue.js for building interactive user interfaces and reactive web applications.",
-    image: "/images/vuejs-icon.svg",
-  },
-  {
-    title: "Laravel",
-    slug: "laravel",
-    description:
-      "Skilled in Laravel for backend development. Experienced with Eloquent ORM, routing, middleware, and building secure web applications.",
-    image: "/images/laravel-icon.png",
-  },
-  {
-    title: "TypeScript",
-    description:
-      "Skilled in TypeScript for building robust and maintainable applications. Experienced in type annotations and interfaces to enhance code quality.",
-    image: "/images/typescript-icon.png",
-  },
-  {
-    title: "Node.js",
-    description:
-      "Skilled in Node.js for backend development. Experienced with Express.js and building scalable RESTful APIs.",
-    image: "/images/node-js-icon.png",
-  },
-  {
-    title: "PostgreSQL",
-    description:
-      "Proficient in PostgreSQL for relational database management. Experienced in designing normalized schemas, writing complex SQL queries, and ensuring data integrity.",
-    image: "/images/postgresql-icon.png",
-  },
-  {
-    title: "Redis",
-    description:
-      "Skilled in Redis for in-memory data storage, caching, session management, and high-performance data operations.",
-    image: "/images/redis-icon.svg",
-  },
-  {
-    title: "Docker",
-    description:
-      "Proficient in Docker for containerizing applications. Experienced in creating Dockerfiles and using Docker Compose for development and deployment.",
-    image: "/images/docker-icon.png",
-  },
-  {
-    title: "Figma",
-    description:
-      "Proficient in Figma for UI/UX design, creating wireframes, prototypes, and collaborating on design systems to ensure seamless developer handoff.",
-    image: "/images/figma-icon.png",
-  },
-  {
-    title: "Tailwind CSS",
-    description:
-      "Proficient in Tailwind CSS for utility-first styling. Experienced in building responsive and modern web interfaces rapidly.",
-    image: "/images/tailwind-icon.png",
-  },
-  {
-    title: "Prisma",
-    description:
-      "Skilled in Prisma ORM for type-safe database access. Experienced in defining data models and performing complex queries efficiently.",
-    image: "/images/prisma-icon.png",
-  },
-  {
-    title: "Supabase",
-    description:
-      "Experienced with Supabase as an open-source Firebase alternative. Skilled in using its database, authentication, and real-time capabilities.",
-    image: "/images/supabase-icon.png",
-  },
-  {
-    title: "Vite.js",
-    description:
-      "Experienced in Vite for ultra-fast frontend tooling, prioritizing speed and performance in modern web development workflows.",
-    image: "/images/vite-icon.png",
-  },
-  {
-    title: "Git",
-    description:
-      "Proficient in using Git for version control. Experienced in branching, merging, and collaborating on projects effectively.",
-    image: "/images/git-icon.png",
-  },
-  {
-    title: "GitHub",
-    description:
-      "Proficient in GitHub for version control and collaboration. Experienced in using pull requests, issues, and actions for CI/CD workflows.",
-    image: "/images/github-icon.png",
-  },
-  {
-    title: "JavaScript",
-    slug: "javascript",
-    description:
-      "Proficient in JavaScript, including ES6+ features and asynchronous programming. Experienced in building interactive web applications.",
-    image: "/images/javascript-icon.png",
-  },
-  {
-    title: "PHP",
-    description:
-      "Proficient in PHP for server-side scripting. Experienced in building dynamic web pages and interacting with databases.",
-    image: "/images/php-icon.png",
-  },
-  {
-    title: "MySQL",
-    description:
-      "Proficient in MySQL for relational database management. Experienced in designing schemas, writing SQL queries, and optimizing database performance.",
-    image: "/images/mysql-icon.png",
-  },
-  {
-    title: "Python",
-    description:
-      "Skilled in Python for general-purpose programming, scripting, and backend development. Capable of writing clean and efficient code.",
-    image: "/images/python-icon.png",
-  },
-  {
-    title: "FastAPI",
-    description:
-      "Proficient in FastAPI for building high-performance, asynchronous RESTful APIs with Python and automated OpenAPI documentation.",
-    image: "/images/fastapi-icon.svg",
-  },
-  {
-    title: "Linux",
-    description:
-      "Proficient in Linux operating systems for server management, command-line operations, and deploying applications in production environments.",
-    image: "/images/linux-icon.png",
-  },
-  {
-    title: "Nginx",
-    description:
-      "Skilled in Nginx for web server configuration, load balancing, and setting up reverse proxies to optimize application performance.",
-    image: "/images/nginx-icon.png",
-  },
-  {
-    title: "Postman",
-    description:
-      "Proficient in Postman for API development and testing. Experienced in creating collections, automating tests, and documenting APIs.",
-    image: "/images/postman-icon.png",
-  },
-  {
-    title: "Livewire",
-    description:
-      "Experienced in Laravel Livewire for building dynamic interfaces without leaving HTML and PHP, simplifying the development of modern applications.",
-    image: "/images/livewire-icon.png",
-  },
-  {
-    title: "CodeIgniter",
-    description:
-      "Skilled in CodeIgniter framework for developing lightweight and fast PHP applications using the Model-View-Controller (MVC) architecture.",
-    image: "/images/codeIgniter-icon.png",
-  },
-  {
-    title: "WordPress",
-    description:
-      "Experienced in WordPress for creating content management systems, customizing themes, and managing plugins for various web needs.",
-    image: "/images/wordpress-icon.png",
-  },
-  {
-    title: "Shadcn UI",
-    description:
-      "Proficient in Shadcn UI for building accessible and customizable component libraries. Skilled in creating consistent and modern user interfaces.",
-    image: "/images/shadcn-icon.png",
-  },
-  {
-    title: "TanStack",
-    description:
-      "Experienced with TanStack libraries (Query, Table) for efficient data fetching and complex data presentation in React applications.",
-    image: "/images/tanstack-icon.png",
-  },
-  {
-    title: "Bootstrap",
-    description:
-      "Experienced in Bootstrap for rapid UI development. Skilled in using its grid system and components to create responsive web applications.",
-    image: "/images/bootstrap-icon.png",
-  },
-  {
-    title: "HTML",
-    description:
-      "Skilled in HTML5, focusing on semantic markup and accessibility standards. Experienced in structuring web content effectively.",
-    image: "/images/html-icon.png",
-  },
-  {
-    title: "CSS",
-    description:
-      "Experienced in CSS3, including Flexbox and Grid layouts, animations, and responsive design techniques.",
-    image: "/images/css-icon.png",
-  },
-  {
-    title: "Jira",
-    description:
-      "Experienced in Jira for project management and issue tracking. Familiar with agile methodologies and tracking project progress.",
-    image: "/images/jira-icon.png",
-  },
-  {
-    title: "jQuery",
-    description:
-      "Skilled in jQuery for simplifying HTML DOM tree traversal and manipulation, event handling, and animation in legacy web projects.",
-    image: "/images/jquery-icon.png",
-  },
-  {
-    title: "NPM",
-    description:
-      "Skilled in NPM for package management. Experienced in managing dependencies, scripts, and publishing packages.",
-    image: "/images/npm-icon.png",
-  },
-  {
-    title: "Adobe Photoshop",
-    description:
-      "Proficient in Adobe Photoshop for image editing, manipulation, and creating visual assets for web and digital media.",
-    image: "/images/adobe-photoshop-icon.png",
-  },
-  {
-    title: "Canva",
-    description:
-      "Experienced in Canva for rapid layout design, creating social media graphics, and designing visually appealing presentations.",
-    image: "/images/canva-icon.png",
-  },
+  { title: "Next.js", image: "/images/nextjs-icon.png" },
+  { title: "React", image: "/images/react-icon.png" },
+  { title: "React.js", image: "/images/react-icon.png" },
+  { title: "TypeScript", image: "/images/typescript-icon.png" },
+  { title: "JavaScript", image: "/images/javascript-icon.png" },
+  { title: "JavaScript (ES6+)", image: "/images/javascript-icon.png" },
+  { title: "Tailwind CSS", image: "/images/tailwind-icon.png" },
+  { title: "Bootstrap", image: "/images/bootstrap-icon.png" },
+  { title: "Vite.js", image: "/images/vite-icon.png" },
+  { title: "HTML5", image: "/images/html-icon.png" },
+  { title: "HTML", image: "/images/html-icon.png" },
+  { title: "CSS3", image: "/images/css-icon.png" },
+  { title: "CSS", image: "/images/css-icon.png" },
+  { title: "Laravel", image: "/images/laravel-icon.png" },
+  { title: "Laravel (PHP)", image: "/images/laravel-icon.png" },
+  { title: "Node.js", image: "/images/node-js-icon.png" },
+  { title: "Python", image: "/images/python-icon.png" },
+  { title: "PHP", image: "/images/php-icon.png" },
+  { title: "PostgreSQL", image: "/images/postgresql-icon.png" },
+  { title: "MySQL", image: "/images/mysql-icon.png" },
+  { title: "Supabase", image: "/images/supabase-icon.png" },
+  { title: "Redis", image: "/images/redis-icon.svg" },
+  { title: "Docker", image: "/images/docker-icon.png" },
+  { title: "Linux", image: "/images/linux-icon.png" },
+  { title: "Nginx", image: "/images/nginx-icon.png" },
+  { title: "Git", image: "/images/git-icon.png" },
+  { title: "GitHub", image: "/images/github-icon.png" },
+  { title: "Figma", image: "/images/figma-icon.png" },
+  { title: "Shadcn UI", image: "/images/shadcn-icon.png" },
+  { title: "TanStack", image: "/images/tanstack-icon.png" },
+  { title: "Prisma", image: "/images/prisma-icon.png" },
+  { title: "FastAPI", image: "/images/fastapi-icon.svg" },
+  { title: "Postman", image: "/images/postman-icon.png" },
 ];

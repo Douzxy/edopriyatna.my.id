@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import dynamic from "next/dynamic";
 import { projects } from "@/app/data/projects-data";
 import { ArrowRight, Pin } from "lucide-react";
 import { skills } from "@/app/data/skill-data";
@@ -11,14 +10,6 @@ import BlurBackground from "./componentProject/blurBackground";
 import { useLanguage } from "@/components/language-provider";
 import { dictionaries } from "@/app/data/dictionaries";
 
-const GithubStats = dynamic(() => import("./componentProject/githubstats"), {
-  ssr: false,
-  loading: () => (
-    <div className="relative z-10 mb-16 w-full my-24 flex justify-center items-center h-48 rounded-2xl bg-[var(--card)]/50 border border-[var(--border)] animate-pulse text-[var(--muted-foreground)] text-sm">
-      Loading GitHub activity...
-    </div>
-  ),
-});
 
 export default function Project() {
   const [isMobile, setIsMobile] = useState(false);
@@ -86,8 +77,19 @@ export default function Project() {
                     fill
                     loading="lazy"
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-all duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0"
+                    className={`transition-all duration-500 group-hover:scale-105 grayscale group-hover:grayscale-0 ${
+                      project.image.includes("-logo")
+                        ? "object-contain p-8"
+                        : "object-cover"
+                    }`}
                   />
+
+                  {/* Project Badge */}
+                  {project.badge && (
+                    <div className="absolute top-3 left-3 bg-black/75 backdrop-blur-md text-white border border-white/10 text-[10px] font-semibold px-2.5 py-1 rounded-full z-20 shadow-md">
+                      {project.badge[language] || project.badge.en}
+                    </div>
+                  )}
 
                   {/* Featured Badge (Example: First item only, or based on logic) */}
                   {index === 0 && (
@@ -106,6 +108,12 @@ export default function Project() {
 
                 {/* Content Section */}
                 <div className="p-6 flex flex-col flex-1">
+                  {project.client && (
+                    <span className="text-[11px] font-medium text-[var(--primary)] mb-1 block line-clamp-1">
+                      {project.client}
+                    </span>
+                  )}
+
                   <h3 className="text-xl font-bold text-[var(--foreground)] mb-3 line-clamp-1 transition-colors">
                     {project.title}
                   </h3>
@@ -170,7 +178,6 @@ export default function Project() {
             </Link>
           </div>
 
-          <GithubStats />
         </div>
       </div>
     </>

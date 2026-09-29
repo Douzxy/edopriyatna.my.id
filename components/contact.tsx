@@ -1,11 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { Mail, Github, Instagram, Send, CheckCircle2, MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/components/language-provider";
 import { dictionaries } from "@/app/data/dictionaries";
 import { FaWhatsapp } from "react-icons/fa";
+
+const GithubStats = dynamic(() => import("./componentProject/githubstats"), {
+  ssr: false,
+  loading: () => (
+    <div className="relative z-10 mb-16 w-full my-12 flex justify-center items-center h-48 rounded-2xl bg-[var(--card)]/50 border border-[var(--border)] animate-pulse text-[var(--muted-foreground)] text-sm">
+      Loading GitHub activity...
+    </div>
+  ),
+});
 
 export default function Contact() {
   const { language } = useLanguage();
@@ -79,6 +89,10 @@ export default function Contact() {
       id="contact"
       className="relative w-full max-w-7xl px-6 sm:px-12 py-20 mx-auto text-[var(--foreground)] overflow-hidden"
     >
+      <div className="mb-16">
+        <GithubStats />
+      </div>
+
       <div className="text-center max-w-3xl mx-auto mb-16">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}

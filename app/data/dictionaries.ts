@@ -56,6 +56,33 @@ export const dictionaries = {
           tech: ["Figma", "UI/UX", "Design Systems", "Prototyping"],
         },
       ],
+      workflow: {
+        tag: "How I Work",
+        title: "Work Process & Collaboration",
+        description: "A structured, transparent engineering process ensuring on-time delivery and high product standards.",
+        steps: [
+          {
+            number: "01",
+            title: "Discovery & Analysis",
+            description: "Deep dive into your business model, system requirements, data workflows, and core pain points.",
+          },
+          {
+            number: "02",
+            title: "Architecture & UI Prototype",
+            description: "Designing database schemas, system architecture, and interactive Figma UI before coding begins.",
+          },
+          {
+            number: "03",
+            title: "Agile Development & Testing",
+            description: "Clean TypeScript code implementation with regular milestone previews and rigorous security testing.",
+          },
+          {
+            number: "04",
+            title: "Deployment & Support",
+            description: "Production launch on custom domain/server, documentation handover, and post-launch maintenance.",
+          },
+        ],
+      },
       ctaText: "Have an idea or need an engineer on your team?",
       ctaButton: "Let's Talk",
     },
@@ -79,6 +106,13 @@ export const dictionaries = {
         period: "2025 - Present",
         description:
           "Supporting academic programs and managing digital platforms.",
+      },
+      {
+        role: "Web Developer (Client Project)",
+        company: "Haze Diva Medika",
+        period: "Mar 2026 - May 2026",
+        description:
+          "Developed a custom B2B web management system for medical supply inventory, official delivery notes (Surat Jalan), and invoicing.",
       },
     ],
 
@@ -111,6 +145,11 @@ export const dictionaries = {
       viewRepository: "Source Code",
       backToProjects: "Back to Projects",
       projectNotFound: "Project not found",
+      categories: {
+        all: "All Projects",
+        systems: "Web Systems & Apps",
+        landingPages: "Websites & Landing Pages",
+      },
       caseStudy: {
         overview: "Project Overview",
         challenge: "The Challenge",
@@ -287,6 +326,33 @@ export const dictionaries = {
           tech: ["Figma", "UI/UX", "Design Systems", "Prototyping"],
         },
       ],
+      workflow: {
+        tag: "Alur Kerja",
+        title: "Proses Kerja & Kolaborasi",
+        description: "Metodologi pengerjaan terstruktur dan transparan untuk memastikan proyek selesai tepat waktu dengan kualitas terbaik.",
+        steps: [
+          {
+            number: "01",
+            title: "Konsultasi & Analisis Kebutuhan",
+            description: "Membedah model bisnis, alur proses data, fitur wajib, serta target solusi yang ingin dicapai.",
+          },
+          {
+            number: "02",
+            title: "Arsitektur & Desain Prototipe",
+            description: "Merancang skema database, alur sistem, serta prototipe UI/UX sebelum tahap penulisan kode.",
+          },
+          {
+            number: "03",
+            title: "Pengembangan & Uji Coba",
+            description: "Penulisan kode bersih berstandar industri dengan update berkala dan pengujian fungsional menyeluruh.",
+          },
+          {
+            number: "04",
+            title: "Peluncuran & Pendampingan",
+            description: "Deployment ke domain resmi/server produksi, serah terima panduan sistem, dan garansi pasca-rilis.",
+          },
+        ],
+      },
       ctaText: "Punya ide proyek atau butuh engineer di tim Anda?",
       ctaButton: "Konsultasi Sekarang",
     },
@@ -310,6 +376,13 @@ export const dictionaries = {
         period: "2025 - Sekarang",
         description:
           "Mendukung program akademik dan mengelola platform digital.",
+      },
+      {
+        role: "Web Developer (Proyek Klien)",
+        company: "Haze Diva Medika",
+        period: "Mar 2026 - Mei 2026",
+        description:
+          "Membangun sistem web B2B kustom untuk inventaris alat medis, pembuatan surat jalan resmi otomatis, dan penagihan faktur.",
       },
     ],
 
@@ -342,6 +415,11 @@ export const dictionaries = {
       viewRepository: "Kode Sumber",
       backToProjects: "Kembali ke Proyek",
       projectNotFound: "Proyek tidak ditemukan",
+      categories: {
+        all: "Semua Proyek",
+        systems: "Sistem & Aplikasi Web",
+        landingPages: "Website & Landing Page",
+      },
       caseStudy: {
         overview: "Ringkasan Proyek",
         challenge: "Tantangan Masalah",

@@ -22,16 +22,18 @@ export default function Hero() {
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 flex flex-col font-mono text-[var(--foreground)]">
         <div className="grid md:grid-cols-2 gap-10 items-center">
           <div className="space-y-6">
-            {/* Availability Pill */}
-            {t.hero.badge && (
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-sans font-medium bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] backdrop-blur-sm shadow-sm">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--foreground)] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--foreground)]" />
-                </span>
-                <span>{t.hero.badge}</span>
-              </div>
-            )}
+            {/* Open to Work Pill */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] backdrop-blur-sm shadow-xs">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--foreground)] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--foreground)]" />
+              </span>
+              <span className="font-bold tracking-wide">
+                {language === "id"
+                  ? "Open to Work — Full-Time, Freelance & Kontrak"
+                  : "Open to Work — Full-Time, Freelance & Contract"}
+              </span>
+            </div>
 
             <div>
               <span className="text-sm text-[var(--primary)] uppercase tracking-widest block mb-2 font-mono">

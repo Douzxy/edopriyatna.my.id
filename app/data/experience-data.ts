@@ -11,6 +11,17 @@ export const workExperience = [
     url: "https://studentoneislamicschool.sch.id/",
   },
   {
+    role: { en: "Web Developer (Client Project)", id: "Web Developer (Proyek Klien)" },
+    company: "Haze Diva Medika",
+    location: "Tangerang Selatan, Banten, Indonesia 🇮🇩",
+    period: { en: "Mar 2026 - May 2026", id: "Mar 2026 - Mei 2026" },
+    duration: { en: "3 Months", id: "3 Bulan" },
+    type: { en: "Client Project", id: "Proyek Klien" },
+    modality: { en: "Remote", id: "Remote" },
+    logo: "/images/hdm-logo.png",
+    url: "https://hazedivamedika.vercel.app/",
+  },
+  {
     role: { en: "IT Support", id: "IT Support" },
     company: "Institut Teknologi Tangerang Selatan",
     location: "Tangerang Selatan, Banten, Indonesia 🇮🇩",
@@ -34,7 +45,11 @@ export const education = [
     period: { en: "Feb 2026 - Present", id: "Feb 2026 - Sekarang" },
     location: "Tangerang Selatan, Banten, Indonesia 🇮🇩",
     logo: "/images/unpam-logo.png",
-    gpa: "-",
+    gpa: "",
+    status: {
+      en: "Active Undergraduate",
+      id: "Mahasiswa Aktif",
+    },
     url: "https://unpam.ac.id/",
   },
   {

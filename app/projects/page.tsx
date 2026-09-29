@@ -1,17 +1,44 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { projects } from "@/app/data/projects-data";
-import { ArrowRight, Pin } from "lucide-react";
+import { projects, ProjectCategory } from "@/app/data/projects-data";
+import { ArrowRight, Pin, LayoutGrid, Server, Globe } from "lucide-react";
 import { skills } from "@/app/data/skill-data";
 import BlurBackground from "@/components/componentProject/blurBackground";
 import { useLanguage } from "@/components/language-provider";
 import { dictionaries } from "@/app/data/dictionaries";
 
 export default function ProjectsPage() {
+  const [activeCategory, setActiveCategory] = useState<"all" | ProjectCategory>("all");
   const { language } = useLanguage();
   const t = dictionaries[language];
+
+  const filteredProjects = activeCategory === "all"
+    ? projects
+    : projects.filter((p) => p.category === activeCategory);
+
+  const categories = [
+    {
+      id: "all" as const,
+      label: t.projects.categories?.all || (language === "id" ? "Semua Proyek" : "All Projects"),
+      icon: LayoutGrid,
+      count: projects.length,
+    },
+    {
+      id: "system" as const,
+      label: t.projects.categories?.systems || (language === "id" ? "Sistem & Aplikasi Web" : "Web Systems & Apps"),
+      icon: Server,
+      count: projects.filter((p) => p.category === "system").length,
+    },
+    {
+      id: "landing-page" as const,
+      label: t.projects.categories?.landingPages || (language === "id" ? "Website & Landing Page" : "Websites & Landing Pages"),
+      icon: Globe,
+      count: projects.filter((p) => p.category === "landing-page").length,
+    },
+  ];
 
   return (
     <div className="relative flex flex-col items-center justify-center min-h-screen w-full backdrop-blur-2xl overflow-visible bg-[var(--background)] pt-24 pb-16">
@@ -35,15 +62,47 @@ export default function ProjectsPage() {
         <h1 className="text-4xl font-bold text-[var(--foreground)] mb-4 text-center">
           {t.projects.allProjects}
         </h1>
-        <p className="text-lg text-center max-w-2xl text-[var(--muted-foreground)] mb-12">
+        <p className="text-lg text-center max-w-2xl text-[var(--muted-foreground)] mb-8">
           {t.projects.allProjectsDescription}
         </p>
 
+        {/* Category Tabs */}
+        <div className="flex items-center justify-center flex-wrap gap-2.5 mb-12 p-1.5 rounded-2xl bg-[var(--card)]/80 border border-[var(--border)] backdrop-blur-md shadow-sm">
+          {categories.map((cat) => {
+            const Icon = cat.icon;
+            const isActive = activeCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                onClick={() => setActiveCategory(cat.id)}
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-300 ${
+                  isActive
+                    ? "bg-[var(--primary)] text-white shadow-md shadow-[var(--primary)]/25"
+                    : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--muted)]/50"
+                }`}
+              >
+                <Icon size={16} />
+                <span>{cat.label}</span>
+                <span
+                  className={`ml-1 text-[10px] px-1.5 py-0.5 rounded-full ${
+                    isActive
+                      ? "bg-white/20 text-white"
+                      : "bg-[var(--muted)] text-[var(--muted-foreground)]"
+                  }`}
+                >
+                  {cat.count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Projects Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 w-full">
-          {projects.map((project, index) => (
+          {filteredProjects.map((project, index) => (
             <Link
               href={`/projects/${project.slug}`}
-              key={index}
+              key={project.slug}
               className="group relative flex flex-col rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]/50 transition-all duration-300 shadow-lg h-full overflow-hidden"
             >
               {/* Image Section */}
@@ -54,11 +113,22 @@ export default function ProjectsPage() {
                   fill
                   loading="lazy"
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition-all duration-500 group-hover:scale-110 grayscale group-hover:grayscale-0"
+                  className={`transition-all duration-500 group-hover:scale-105 grayscale group-hover:grayscale-0 ${
+                    project.image.includes("-logo")
+                      ? "object-contain p-8"
+                      : "object-cover"
+                  }`}
                 />
 
-                {/* Featured Badge for the first item */}
-                {index === 0 && (
+                {/* Project Badge */}
+                {project.badge && (
+                  <div className="absolute top-3 left-3 bg-black/75 backdrop-blur-md text-white border border-white/10 text-[10px] font-semibold px-2.5 py-1 rounded-full z-20 shadow-md">
+                    {project.badge[language] || project.badge.en}
+                  </div>
+                )}
+
+                {/* Featured Badge for first system item */}
+                {index === 0 && activeCategory === "all" && (
                   <div className="absolute top-3 right-3 bg-[var(--primary)] text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 z-20 shadow-lg uppercase tracking-wider">
                     <Pin size={10} className="fill-current" /> Featured
                   </div>
@@ -74,6 +144,12 @@ export default function ProjectsPage() {
 
               {/* Content Section */}
               <div className="p-6 flex flex-col flex-1">
+                {project.client && (
+                  <span className="text-[11px] font-medium text-[var(--primary)] mb-1 block line-clamp-1">
+                    {project.client}
+                  </span>
+                )}
+
                 <h3 className="text-xl font-bold text-[var(--foreground)] mb-3 line-clamp-1 transition-colors">
                   {project.title}
                 </h3>

@@ -115,13 +115,15 @@ export default function ExperienceEducation({
                   );
                 }
 
-                // Handle types/GPA safely
+                // Handle types/GPA/status safely
                 let typeLabel = null;
                 if (isWork && item.type) {
                   typeLabel = item.type[lang];
-                } else if (!isWork && item.gpa) {
+                } else if (!isWork && item.gpa && item.gpa !== "-") {
                   const label = lang === "id" ? "IPK" : "GPA";
                   typeLabel = `${label}: ${item.gpa}`;
+                } else if (!isWork && item.status) {
+                  typeLabel = item.status[lang] || item.status.en;
                 }
 
                 const logo = item.logo;

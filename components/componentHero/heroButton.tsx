@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FileDown, Terminal } from "lucide-react";
+import { FileDown, Terminal, Briefcase } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { dictionaries } from "@/app/data/dictionaries";
 
@@ -10,7 +10,7 @@ export default function HeroButton() {
   const t = dictionaries[language];
 
   return (
-    <div className="flex flex-col sm:flex-row gap-4 mt-6">
+    <div className="flex flex-wrap items-center gap-3 mt-6">
       <a
         href={
           language === "id"
@@ -20,16 +20,26 @@ export default function HeroButton() {
         download
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex items-center relative px-6 py-2 rounded-xl text-[var(--primary-foreground)] font-medium bg-[var(--primary)] hover:opacity-90 transition shadow-lg cursor-pointer"
+        className="group flex items-center px-5 py-2.5 rounded-xl text-[var(--primary-foreground)] font-medium bg-[var(--primary)] hover:opacity-90 transition-all shadow-md cursor-pointer text-sm font-sans"
       >
-        <FileDown size={20} className="mr-2" /> {t.hero.downloadCv}
+        <FileDown size={18} className="mr-2" /> {t.hero.downloadCv}
       </a>
 
       <Link
-        href={"/projects"}
-        className="group flex relative px-6 py-2 rounded-xl border border-[var(--primary)] text-[var(--foreground)] bg-transparent hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition shadow cursor-pointer"
+        href="/projects"
+        className="group flex items-center px-5 py-2.5 rounded-xl border border-[var(--border)] text-[var(--foreground)] bg-[var(--card)]/60 hover:bg-[var(--card)] hover:border-[var(--foreground)] transition-all shadow-xs cursor-pointer text-sm font-sans"
       >
-        <Terminal size={20} className="mr-2" /> {t.hero.myProjects}
+        <Terminal size={18} className="mr-2" /> {t.hero.myProjects}
+      </Link>
+
+      <Link
+        href="#contact"
+        className="group flex items-center px-5 py-2.5 rounded-xl border border-[var(--border)] text-[var(--foreground)] bg-transparent hover:bg-[var(--card)] hover:border-[var(--foreground)] transition-all shadow-xs cursor-pointer text-sm font-sans"
+      >
+        <Briefcase size={18} className="mr-2 text-[var(--foreground)]" />
+        <span>
+          {language === "id" ? "Freelance & Kontrak" : "Freelance & Contract"}
+        </span>
       </Link>
     </div>
   );

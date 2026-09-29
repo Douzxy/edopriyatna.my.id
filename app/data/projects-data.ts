@@ -1,6 +1,14 @@
+export type ProjectCategory = "system" | "landing-page";
+
 export interface ProjectItem {
   title: string;
   slug: string;
+  category: ProjectCategory;
+  badge?: {
+    en: string;
+    id: string;
+  };
+  client?: string;
   description: {
     en: string;
     id: string;
@@ -30,128 +38,106 @@ export interface ProjectItem {
 
 export const projects: ProjectItem[] = [
   {
-    title: "Bali Tours",
-    slug: "bali-tours",
-    description: {
-      en: "A modern travel and tour booking web platform for Bali vacation packages, activities, and local guides. Designed with high visual appeal and easy booking flow.",
-      id: "Platform web pemesanan paket wisata dan tur Bali yang modern, menampilkan paket liburan, aktivitas, dan pemandu lokal dengan antarmuka yang menarik dan alur pemesanan yang mudah.",
+    title: "Student One Islamic School",
+    slug: "studentoneislamicschool",
+    category: "system",
+    badge: {
+      en: "Production (Workplace)",
+      id: "Produksi (Tempat Kerja)",
     },
-    image: "/images/bali-tours-web.png",
+    client: "Student One Islamic School",
+    description: {
+      en: "The official web platform and digital ecosystem for Student One Islamic School, including institutional profiles, student services, and entrance admission systems.",
+      id: "Platform web resmi dan ekosistem digital terpadu untuk Student One Islamic School, mencakup profil institusi sekolah, informasi akademik, serta sistem admisi pendaftaran siswa baru.",
+    },
+    image: "/images/studentone-logo.png",
     githubrepo: "",
-    url: "https://bali.edopriyatna.my.id",
-    stack: ["Next.js", "Tailwind CSS", "TypeScript"],
-    role: "Lead Frontend & UI/UX Developer",
+    url: "https://studentoneislamicschool.sch.id/",
+    stack: ["PHP", "Tailwind CSS", "JavaScript", "MySQL"],
+    role: "Fullstack Developer & Systems Administrator",
     challenge: {
-      en: "Travel platforms often overwhelm international tourists with cluttered forms and slow loading media. The challenge was building an immersive visual experience that maintains sub-second page loads.",
-      id: "Platform perjalanan seringkali membingungkan turis dengan formulir yang rumit dan loading gambar yang lambat. Tantangannya adalah menciptakan pengalaman visual yang memikat dengan kecepatan load di bawah 1 detik.",
+      en: "Handling high volumes of concurrent applicant registrations, heavy digital document uploads, and payment verifications without server downtime or student data discrepancies.",
+      id: "Menangani lonjakan ratusan pendaftar santri baru secara serentak, pengunggahan berkas digital ukuran besar, dan verifikasi biaya masuk tanpa kegagalan server atau kekeliruan data.",
     },
     solution: {
-      en: "Engineered with Next.js App Router, image optimization, dynamic interactive itineraries, and a streamlined booking conversion funnel.",
-      id: "Dibangun menggunakan Next.js App Router dengan optimasi gambar otomatis, rencana perjalanan interaktif dinamis, serta alur konversi pemesanan yang ringkas.",
+      en: "Engineered a robust institutional portal with structured MySQL relational schemas, automated applicant registration numbers, candidate dashboard, and dedicated verification tools for the admission committee.",
+      id: "Membangun portal pendaftaran terpadu dengan relasi tabel MySQL terstruktur, penomoran registrasi otomatis, dasbor calon santri, serta alat verifikasi berkas bagi tim panitia admisi.",
     },
     features: {
       en: [
-        "Curated Bali tour catalog with categorized filter search",
-        "Direct WhatsApp & email instant itinerary booking",
-        "Responsive, high-aesthetic mobile-first layout",
-        "SEO-optimized metadata for global travel search queries",
+        "Official institutional portal detailing academic programs and school values",
+        "Online student registration with automated registration numbering",
+        "Administrative dashboard for candidate document verification & review",
+        "Real-time entrance exam schedules and live acceptance announcements",
       ],
       id: [
-        "Katalog paket wisata Bali dengan filter pencarian kategori",
-        "Pemesanan rencana perjalanan instan langsung ke WhatsApp & Email",
-        "Tampilan mobile-first yang responsif dan berestetika tinggi",
-        "Metadata teroptimasi SEO untuk menjaring pencarian wisatawan internasional",
+        "Website profil sekolah resmi dengan informasi program akademik dan kurikulum",
+        "Pendaftaran santri online dengan generator nomor registrasi otomatis",
+        "Pengelolaan unggah berkas dan verifikasi bagi tim panitia admisi",
+        "Jadwal ujian seleksi dan pengumuman kelulusan calon siswa secara real-time",
       ],
     },
     metrics: {
-      en: "Achieved 95+ Google Lighthouse performance score and fast booking initiation flow.",
-      id: "Mencapai skor performa Google Lighthouse 95+ dan alur inisiasi pemesanan yang cepat.",
+      en: "Active in production at studentoneislamicschool.sch.id, successfully processing thousands of applicant interactions annually.",
+      id: "Berjalan aktif di lingkungan produksi (sch.id) dan sukses memproses ribuan interaksi pendaftaran siswa baru setiap tahunnya.",
     },
   },
   {
     title: "Haze Diva Medika",
     slug: "haze-diva-medika",
-    description: {
-      en: "A modern web-based business management system for handling inventory, invoices, delivery notes, receipts, and financial reports. Designed to streamline operations and improve efficiency.",
-      id: "Sistem manajemen bisnis berbasis web modern untuk mengelola inventori, faktur, surat jalan, kuitansi, serta laporan keuangan dan stok. Dirancang untuk meningkatkan efisiensi operasional.",
+    category: "system",
+    badge: {
+      en: "Production (Client Project)",
+      id: "Produksi (Proyek Klien)",
     },
-    image: "/images/haze-diva-medika-web.png",
+    client: "Distributor Alat Kesehatan (Medical Equipment Distributor)",
+    description: {
+      en: "A production B2B enterprise management system built for Haze Diva Medika, a medical equipment distributor. Streamlines daily warehouse operations, automated invoice billing, official delivery notes (Surat Jalan), receipts, and real-time inventory tracking.",
+      id: "Sistem manajemen bisnis ERP B2B tingkat produksi untuk distributor alat medis (Haze Diva Medika). Menyederhanakan operasional harian gudang, faktur penagihan otomatis, surat jalan resmi, kuitansi, dan pelacakan stok barang medis secara real-time.",
+    },
+    image: "/images/hdm-logo.png",
     githubrepo: "",
     url: "https://hazedivamedika.vercel.app/",
     stack: ["Next.js", "Tailwind CSS", "TypeScript", "Supabase", "PostgreSQL"],
-    role: "Fullstack Engineer & Database Architect",
+    role: "Web Developer (Client Project)",
     challenge: {
-      en: "Manual paperwork for medical delivery notes, handwritten receipts, and stock tracking led to discrepancy errors and administrative bottlenecks.",
-      id: "Pencatatan manual untuk surat jalan alat medis, kuitansi kertas, dan stok barang sering menimbulkan ketidakcocokan data dan menghambat operasional harian.",
+      en: "Paper-based management for medical delivery notes, handwritten receipts, and manual warehouse stock led to critical inventory mismatches and billing delays.",
+      id: "Pencatatan manual untuk surat jalan alat medis, kuitansi kertas, dan kartu stok gudang sering menimbulkan ketidakcocokan data fisik dan memperlambat penagihan piutang.",
     },
     solution: {
-      en: "Architected a fullstack ERP web portal with PostgreSQL schema, automated invoice generation, real-time stock deductions, and printable PDF documents.",
-      id: "Merancang portal web ERP fullstack dengan skema PostgreSQL relasional, pembuatan invoice otomatis, pengurangan stok real-time, dan ekspor cetak dokumen PDF.",
+      en: "Architected a fullstack B2B ERP system with normalized PostgreSQL relational schema, automated invoice generation, live stock deduction, and one-click printable PDF documents.",
+      id: "Merancang sistem ERP B2B fullstack dengan skema relasional PostgreSQL terstruktur, pembuatan invoice otomatis, pengurangan stok otomatis, dan ekspor cetak dokumen PDF resmi.",
     },
     features: {
       en: [
-        "Real-time medical supply inventory and low-stock alerts",
-        "One-click generation of invoices, receipts, and delivery notes",
-        "Role-based authentication & activity audit logging",
-        "Monthly financial summary & revenue analytics charts",
+        "Real-time medical supply inventory with automated low-stock warnings",
+        "One-click generation of official invoices, receipts, and delivery notes (Surat Jalan)",
+        "Role-based authentication (RBAC) and operational activity audit logs",
+        "Monthly revenue summaries, receivables aging, and stock movement analytics",
       ],
       id: [
-        "Inventaris stok alat medis real-time dengan notifikasi stok menipis",
-        "Pembuatan faktur, kuitansi, dan surat jalan resmi dalam satu klik",
-        "Autentikasi berbasis peran (RBAC) dan riwayat log aktivitas",
-        "Rekapitulasi keuangan bulanan dan grafik analitik pendapatan",
+        "Inventaris stok alat medis real-time dengan notifikasi peringatan stok menipis",
+        "Pembuatan faktur, kuitansi, dan surat jalan resmi siap cetak dalam satu klik",
+        "Autentikasi berbasis peran (RBAC) dan riwayat log aktivitas pengguna",
+        "Rekapitulasi keuangan bulanan, monitoring piutang, dan grafik arus barang",
       ],
     },
     metrics: {
-      en: "Reduced administrative document processing time by over 60% with zero data discrepancies.",
-      id: "Memangkas waktu pembuatan dokumen administrasi lebih dari 60% tanpa selisih data.",
-    },
-  },
-  {
-    title: "Budgora",
-    slug: "budgora",
-    description: {
-      en: "A personal finance calculator and management platform to easily track your income, expenses, and financial health.",
-      id: "Platform kalkulator dan manajemen keuangan pribadi untuk melacak pemasukan, pengeluaran, dan kesehatan finansial Anda dengan mudah.",
-    },
-    image: "/images/budgora-web.png",
-    githubrepo: "",
-    url: "https://budgora.vercel.app/",
-    stack: ["Next.js", "Tailwind CSS", "TypeScript", "Supabase", "PostgreSQL"],
-    role: "Fullstack Developer",
-    challenge: {
-      en: "Users need a frictionless, privacy-conscious platform to track cash flow without complicated spreadsheets or tedious data entry.",
-      id: "Pengguna membutuhkan platform pelacak arus kas yang cepat dan menjaga privasi tanpa kerumitan spreadsheet atau input data yang berbelit-belit.",
-    },
-    solution: {
-      en: "Built a responsive financial dashboard with interactive calculation modules, categorized spending analysis, and seamless cloud syncing via Supabase.",
-      id: "Membangun dashboard keuangan responsif dengan modul kalkulasi interaktif, analitik pengeluaran per kategori, dan sinkronisasi awan aman via Supabase.",
-    },
-    features: {
-      en: [
-        "Instant financial health calculator and budget forecast",
-        "Visual expense breakdown with interactive charts",
-        "Secure user authentication with personal cloud storage",
-        "Clean, dark-mode optimized interface designed for quick logging",
-      ],
-      id: [
-        "Kalkulator kesehatan finansial instan dan proyeksi anggaran",
-        "Visualisasi rincian pengeluaran dengan grafik interaktif",
-        "Autentikasi aman pengguna dengan penyimpanan data awan pribadi",
-        "Antarmuka elegan bertema gelap yang dirancang untuk pencatatan cepat",
-      ],
-    },
-    metrics: {
-      en: "Delivers sub-100ms calculation times with high data privacy standards.",
-      id: "Menyediakan waktu kalkulasi di bawah 100ms dengan standar privasi data yang tinggi.",
+      en: "Reduced administrative document turnaround time by over 60% with zero inventory data discrepancies.",
+      id: "Memangkas waktu pembuatan dokumen administrasi lebih dari 60% tanpa selisih data stok.",
     },
   },
   {
     title: "Evolve Digital",
     slug: "evolve-digital",
+    category: "landing-page",
+    badge: {
+      en: "Agency Website",
+      id: "Website Agensi",
+    },
     description: {
-      en: "A Global Digital BrandTech Agency specializing in Web Development, Digital Marketing, E-commerce Solutions, and Branding to help businesses grow.",
-      id: "Agensi BrandTech Digital Global yang berspesialisasi dalam Pengembangan Web, Pemasaran Digital, Solusi E-commerce, dan Branding untuk membantu bisnis berkembang.",
+      en: "A Global Digital BrandTech Agency website specializing in Web Development, Digital Marketing, E-commerce Solutions, and Branding to help businesses scale.",
+      id: "Website Agensi BrandTech Digital Global yang berspesialisasi dalam Pengembangan Web, Pemasaran Digital, Solusi E-commerce, dan Branding untuk membantu bisnis berkembang.",
     },
     image: "/images/evolve-digital-web.png",
     githubrepo: "",
@@ -159,189 +145,66 @@ export const projects: ProjectItem[] = [
     stack: ["Next.js", "Tailwind CSS", "TypeScript"],
     role: "Frontend Engineer",
     challenge: {
-      en: "An agency website must exude authority, high-tech modernity, and silky smooth animations without degrading mobile performance.",
-      id: "Website agensi harus memancarkan kredibilitas, teknologi tinggi, dan animasi mulus tanpa mengorbankan performa saat dibuka di perangkat mobile.",
+      en: "An agency website must exude high-tech authority, sleek aesthetics, and fluid animations without degrading performance on mobile devices.",
+      id: "Website agensi harus memancarkan kredibilitas tinggi, teknologi modern, dan animasi mulus tanpa mengorbankan kecepatan akses di smartphone.",
     },
     solution: {
-      en: "Designed with custom micro-interactions, responsive typography, and lightweight CSS/Framer animations.",
-      id: "Dirancang dengan mikro-interaksi kustom, tipografi responsif, serta animasi CSS/Framer yang ringan.",
+      en: "Crafted with custom micro-interactions, responsive typography, and lightweight CSS/Framer motion primitives deployed on global edge CDN.",
+      id: "Dirancang dengan mikro-interaksi kustom, tipografi modern responsif, serta animasi CSS/Framer yang ringan di jaringan CDN edge.",
     },
     features: {
       en: [
-        "Interactive services showcase and portfolio grid",
-        "High-converting inquiry & lead capture sections",
-        "Fast global CDN delivery via Vercel edge network",
+        "Interactive services showcase and responsive portfolio grid",
+        "High-converting inquiry lead capture section",
+        "Ultra-fast global edge delivery via Vercel",
       ],
       id: [
         "Showcase layanan interaktif dan galeri portofolio agensi",
         "Section penangkap prospek klien (lead capture) dengan konversi tinggi",
-        "Pengiriman konten global super cepat melalui jaringan edge Vercel",
+        "Pengiriman konten super cepat melalui jaringan edge Vercel",
       ],
     },
     metrics: {
-      en: "100% responsive across all standard screen resolutions with modern aesthetic fidelity.",
-      id: "100% responsif di seluruh resolusi layar dengan standar visual modern.",
-    },
-  },
-  {
-    title: "Warung n-Deso",
-    slug: "warung-n-deso",
-    description: {
-      en: "A modern e-commerce platform for Warung n-Deso, offering a seamless shopping experience with a focus on local products and community support.",
-      id: "Platform e-commerce modern untuk Warung n-Deso, menawarkan pengalaman belanja yang mulus dengan fokus pada produk lokal dan dukungan komunitas.",
-    },
-    image: "/images/warung-n-deso-web.png",
-    githubrepo: "https://github.com/Douzxy/warung-n-deso.git",
-    url: "https://warung-n-deso.vercel.app/",
-    stack: ["React", "Tailwind CSS", "TypeScript"],
-    role: "Frontend Developer",
-    challenge: {
-      en: "Enabling local traditional businesses to sell online with an intuitive, mobile-friendly interface for everyday shoppers.",
-      id: "Membantu UMKM kuliner lokal berjualan online dengan antarmuka yang ramah pengguna awam di smartphone.",
-    },
-    solution: {
-      en: "Created a single-page application with cart management, local order routing, and WhatsApp checkout integration.",
-      id: "Membangun SPA interaktif dengan manajemen keranjang belanja dan checkout langsung via WhatsApp.",
-    },
-    features: {
-      en: [
-        "Product catalog with categories and search filtering",
-        "Real-time cart calculation and item quantity management",
-        "Automated WhatsApp message order generator",
-      ],
-      id: [
-        "Katalog produk dengan kategori dan filter pencarian",
-        "Perhitungan keranjang belanja real-time dan pengaturan kuantitas",
-        "Generator format pesanan WhatsApp otomatis",
-      ],
+      en: "100% responsive across mobile, tablet, and desktop with 95+ performance metrics.",
+      id: "100% responsif di seluruh resolusi layar dengan skor performa Lighthouse 95+.",
     },
   },
   {
     title: "Infravox Nusantara",
     slug: "infravox-nusantara",
+    category: "landing-page",
+    badge: {
+      en: "Corporate Profile",
+      id: "Profil Korporat",
+    },
     description: {
-      en: "A modern web platform for infrastructure and communication solutions in Nusantara. Built for performance and scalability.",
-      id: "Platform web modern untuk solusi infrastruktur dan komunikasi di Nusantara. Dibangun untuk performa dan skalabilitas.",
+      en: "A modern corporate web platform for telecommunications and infrastructure solutions across Nusantara, engineered for credibility, high performance, and scalability.",
+      id: "Platform web korporat modern untuk solusi infrastruktur telekomunikasi dan jaringan di Nusantara. Dibangun dengan fokus pada kredibilitas, kecepatan akses, dan skalabilitas.",
     },
     image: "/images/infravox-nusantara-web.png",
     githubrepo: "",
     url: "https://infravoxnusantara.vercel.app/",
     stack: ["Next.js", "Tailwind CSS", "TypeScript"],
     role: "Frontend Engineer",
-  },
-  {
-    title: "Portfolio V3 Douzxy",
-    slug: "portfolio-v3-douzxy",
-    description: {
-      en: "A portfolio website for a photographer. Built with a focus on visual appeal and responsive design for an optimal user experience.",
-      id: "Website portofolio sederhana untuk seorang fotografer. Dibangun dengan fokus pada daya tarik visual dan desain responsif untuk pengalaman pengguna yang optimal.",
-    },
-    image: "/images/simple-portfolio-douzxy.png",
-    githubrepo: "https://github.com/Douzxy/portfolio-v3-douzxy.git",
-    url: "https://portfolio-v3-douzxy.vercel.app/",
-    stack: ["Next.js", "CSS", "TypeScript"],
-    role: "UI/UX & Web Developer",
-  },
-  {
-    title: "Verdeva",
-    slug: "verdeva",
-    description: {
-      en: "A premium e-commerce platform for selling exotic and decorative plants. Features a modern design, seamless shopping experience, and AI-powered plant care assistant.",
-      id: "Platform e-commerce premium untuk menjual tanaman eksotis dan hias. Menampilkan desain modern, pengalaman belanja yang mulus, dan asisten perawatan tanaman bertenaga AI.",
-    },
-    image: "/images/verdeva-web.png",
-    githubrepo: "",
-    url: "https://verdevatree.vercel.app/",
-    stack: ["Next.js", "Tailwind CSS", "TypeScript"],
-    role: "Frontend Engineer",
-  },
-  {
-    title: "Abadikan Studio",
-    slug: "abadikan-studio",
-    description: {
-      en: "A creative photography and videography studio website showcasing portfolios and booking services. Designed to capture and immortalize moments with elegance.",
-      id: "Website studio fotografi dan videografi kreatif yang menampilkan portofolio dan layanan pemesanan. Dirancang untuk mengabadikan momen dengan elegan.",
-    },
-    image: "/images/abadikan-studio-web.png",
-    githubrepo: "",
-    url: "https://abadikan-studio.vercel.app/",
-    stack: ["Next.js", "Tailwind CSS", "TypeScript"],
-    role: "Frontend Developer",
-  },
-  {
-    title: "SPMB Student One Islamic School",
-    slug: "spmb-student-one-islamic-school",
-    description: {
-      en: "A comprehensive New Student Admission System (SPMB) for Student One Islamic School. Streamlines the registration, selection, and announcement process for applicants.",
-      id: "Sistem Penerimaan Murid Baru (SPMB) yang komprehensif untuk Student One Islamic School. Menyederhanakan proses pendaftaran, seleksi, dan pengumuman bagi calon siswa.",
-    },
-    image: "/images/spmb-so-web.png",
-    githubrepo: "",
-    url: "https://spmb.studentoneislamicschool.sch.id/",
-    stack: ["PHP", "Tailwind CSS", "JavaScript", "MySQL"],
-    role: "Fullstack Developer & Systems Administrator",
     challenge: {
-      en: "Handling hundreds of concurrent student applicants, document uploads, and payment verifications without server crashes or data mix-ups.",
-      id: "Menangani ratusan pendaftar siswa baru secara serentak, pengunggahan berkas digital, dan verifikasi biaya masuk tanpa kegagalan server atau kekeliruan data.",
+      en: "Presenting complex B2B infrastructure services and national coverage in an approachable, professional corporate layout.",
+      id: "Menyajikan layanan infrastruktur telekomunikasi B2B yang kompleks dan jangkauan nasional dalam antarmuka korporat yang elegan dan mudah dipahami.",
     },
     solution: {
-      en: "Engineered a secure admission portal with structured MySQL relational tables, candidate dashboard, and admin review verification tools.",
-      id: "Membangun portal pendaftaran aman dengan relasi tabel MySQL terstruktur, dasbor calon siswa, serta alat verifikasi berkas bagi tim admisi.",
+      en: "Structured clear information hierarchy, high-contrast typography, interactive service breakdowns, and optimized media assets.",
+      id: "Menyusun hierarki informasi yang jelas, tipografi berdaya baca tinggi, rincian layanan interaktif, serta optimasi aset visual yang cepat.",
     },
     features: {
       en: [
-        "Online student registration and automated registration number generation",
-        "Document upload & review management for administrators",
-        "Admission exam schedule and real-time pass/fail announcement",
+        "Corporate service catalog with infrastructure scope overview",
+        "Direct enterprise inquiry and RFP contact channels",
+        "Clean, dark-mode inspired enterprise aesthetic",
       ],
       id: [
-        "Pendaftaran siswa online dan nomor registrasi otomatis",
-        "Pengelolaan unggah berkas dan verifikasi bagi tim panitia",
-        "Jadwal ujian seleksi dan pengumuman kelulusan real-time",
+        "Katalog layanan infrastruktur dengan cakupan proyek terstruktur",
+        "Kanal kontak dan pengajuan penawaran (RFP) enterprise yang mudah diakses",
       ],
     },
-    metrics: {
-      en: "Successfully processed thousands of applicant interactions annually for Student One.",
-      id: "Sukses memproses ribuan interaksi pendaftaran siswa baru setiap tahunnya untuk Student One.",
-    },
-  },
-  {
-    title: "Freshly Laundry",
-    slug: "freshly-laundry",
-    description: {
-      en: "A modern laundry management system for Freshly Laundry. Features order tracking, service management, and customer notifications for streamlined operations.",
-      id: "Sistem manajemen laundry modern untuk Freshly Laundry. Menampilkan pelacakan pesanan, manajemen layanan, dan notifikasi pelanggan untuk operasional yang lebih efisien.",
-    },
-    image: "/images/freshly-laundry-web.png",
-    githubrepo: "https://github.com/Douzxy/freshly-laundry.git",
-    url: "https://freshlylaundry.vercel.app/",
-    stack: ["Next.js", "Tailwind CSS", "TypeScript"],
-    role: "Frontend Engineer",
-  },
-  {
-    title: "Portfolio V2 Douzxy",
-    slug: "portfolio-v2-douzxy",
-    description: {
-      en: "A personal portfolio website with a sleek dark theme and responsive layout. Designed to showcase projects, skills, and experience in an interactive way.",
-      id: "Website portofolio pribadi dengan tema gelap yang elegan dan tata letak responsif. Dirancang untuk menampilkan proyek, keahlian, dan pengalaman secara interaktif.",
-    },
-    image: "/images/PortfolioDarkTheme.png",
-    githubrepo: "https://github.com/Douzxy/portfolio-v2-douzxy.git",
-    url: "https://portfolio-v2-douzxy.vercel.app/",
-    stack: ["HTML", "JavaScript", "Tailwind CSS"],
-    role: "Web Developer",
-  },
-  {
-    title: "Squid Landing Page",
-    slug: "squid",
-    description: {
-      en: "A clean and modern landing page designed for the 'Squid' brand. Built with a focus on visual appeal and responsive design for an optimal user experience.",
-      id: "Landing page yang bersih dan modern yang dirancang untuk brand 'Squid'. Dibangun dengan fokus pada daya tarik visual dan desain responsif untuk pengalaman pengguna yang optimal.",
-    },
-    image: "/images/landingpagesquid.png",
-    githubrepo: "https://github.com/Douzxy/Squid",
-    url: "https://squid-edo-priyatnas-projects.vercel.app/",
-    stack: ["HTML", "Tailwind CSS", "JavaScript"],
-    role: "Frontend Developer",
   },
 ];
+
