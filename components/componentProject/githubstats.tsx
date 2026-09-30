@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import ActivityCalendar from "react-activity-calendar";
 import { useTheme } from "@/components/theme-provider";
+import { Github, ArrowUpRight } from "lucide-react";
 
 interface Activity {
   date: string;
@@ -42,10 +43,27 @@ export default function GithubStats() {
   }, []);
 
   return (
-    <div className="relative z-10 mb-16 w-full my-24 overflow-x-auto max-w-6xl">
-      <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-4">
-        GitHub Contributions:
-      </h2>
+    <div className="relative z-10 w-full overflow-x-auto max-w-6xl mx-auto">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-4">
+        <div>
+          <h2 className="text-xl sm:text-2xl font-bold text-[var(--foreground)] tracking-tight">
+            GitHub Activity & Open Source
+          </h2>
+          <p className="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+            Open-source repositories, engineering experiments, and daily production commits.
+          </p>
+        </div>
+        <a
+          href="https://github.com/douzxy"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--primary)] hover:text-white hover:border-[var(--primary)] text-[var(--foreground)] transition-all shrink-0 group w-fit shadow-xs"
+        >
+          <Github className="w-4 h-4" />
+          <span>View GitHub</span>
+          <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </a>
+      </div>
       <div className="flex justify-center p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-md">
         {loading || !data ? (
           <div className="animate-pulse flex flex-col items-center justify-center py-8 w-full">

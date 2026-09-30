@@ -55,11 +55,6 @@ export default function Skill() {
       ? skillCategories
       : skillCategories.filter((cat) => cat.id === activeCategory);
 
-  const totalCapabilitiesCount = skillCategories.reduce(
-    (acc, cat) => acc + cat.skills.length,
-    0
-  );
-
   return (
     <section id="skills" className="w-full">
       <div className="flex flex-col items-center gap-3 mb-10">
@@ -92,15 +87,6 @@ export default function Skill() {
         </div>
 
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>
-              {language === "id"
-                ? `${totalCapabilitiesCount} Kapabilitas Rekayasa`
-                : `${totalCapabilitiesCount} Technical Capabilities`}
-            </span>
-          </div>
-
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--foreground)] tracking-tight">
             {language === "id"
               ? "Keahlian & Kapabilitas Rekayasa Sistem"
@@ -109,8 +95,8 @@ export default function Skill() {
 
           <p className="text-sm sm:text-base text-[var(--muted-foreground)]">
             {language === "id"
-              ? "Kumpulan keahlian menyeluruh dari antarmuka modern, backend performa tinggi, hingga arsitektur bisnis skala enterprise."
-              : "Comprehensive full-stack engineering across modern interfaces, high-concurrency backends, and enterprise business architectures."}
+              ? "Kumpulan keahlian menyeluruh dari antarmuka modern, sistem backend terukur (scalable), hingga arsitektur bisnis skala enterprise."
+              : "Comprehensive full-stack engineering across modern interfaces, scalable backend systems, and enterprise business architectures."}
           </p>
         </div>
       </div>

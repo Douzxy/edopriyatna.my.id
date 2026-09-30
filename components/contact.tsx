@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import { Mail, Github, Instagram, Send, CheckCircle2, MessageCircle } from "lucide-react";
+import { Mail, Github, Instagram, CheckCircle2, MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/components/language-provider";
 import { dictionaries } from "@/app/data/dictionaries";
@@ -87,13 +87,13 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative w-full max-w-7xl px-6 sm:px-12 py-20 mx-auto text-[var(--foreground)] overflow-hidden"
+      className="relative w-full max-w-7xl px-6 sm:px-12 py-16 sm:py-20 mx-auto text-[var(--foreground)] overflow-hidden"
     >
-      <div className="mb-16">
+      <div className="mb-12">
         <GithubStats />
       </div>
 
-      <div className="text-center max-w-3xl mx-auto mb-16">
+      <div className="text-center max-w-3xl mx-auto mb-10">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -262,21 +262,25 @@ export default function Contact() {
                     disabled={status === "sending"}
                     className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[var(--primary)] hover:opacity-90 text-[var(--primary-foreground)] font-semibold transition shadow-lg cursor-pointer disabled:opacity-50"
                   >
-                    <Send size={18} />
+                    <Mail size={18} />
                     <span>
                       {status === "sending"
                         ? formText?.sendingBtn || "Sending..."
-                        : formText?.submitBtn || "Send Message"}
+                        : language === "id"
+                        ? "Email Saya"
+                        : "Email Me"}
                     </span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleWhatsAppSend}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-[var(--border)] text-[var(--foreground)] bg-[var(--background)] hover:bg-[var(--muted)] font-semibold transition cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-[var(--border)] text-[var(--foreground)] bg-[var(--background)] hover:bg-[var(--muted)] font-semibold transition cursor-pointer shadow-xs"
                   >
-                    <FaWhatsapp size={18} />
-                    <span>WhatsApp</span>
+                    <FaWhatsapp size={18} className="text-emerald-500" />
+                    <span>
+                      {language === "id" ? "WhatsApp Saya" : "WhatsApp Me"}
+                    </span>
                   </button>
                 </div>
               </form>

@@ -12,6 +12,7 @@ import {
   Sparkles,
   TrendingUp,
   MessageSquare,
+  Server,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useEffect } from "react";
@@ -213,6 +214,83 @@ export default function ProjectDetailClient({ slug }: { slug: string }) {
                 </div>
               )}
             </div>
+
+            {/* Sub-systems / Modules Breakdown if present */}
+            {project.modules && project.modules.length > 0 && (
+              <div className="space-y-6 pt-4">
+                <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 border-b border-[var(--border)] pb-4">
+                  <div>
+                    <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)] mb-1">
+                      <Server className="w-4 h-4" />
+                      <span>
+                        {language === "id"
+                          ? "Arsitektur Multi-Sistem VPS"
+                          : "VPS Multi-System Architecture"}
+                      </span>
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl font-bold text-[var(--foreground)] tracking-tight">
+                      {language === "id"
+                        ? "Modul & Sistem Produksi Terintegrasi"
+                        : "Integrated Production Systems & Modules"}
+                    </h2>
+                  </div>
+                  <p className="text-xs text-[var(--muted-foreground)] sm:text-right max-w-sm">
+                    {language === "id"
+                      ? "Seluruh sistem di bawah ini di-deploy, dikonfigurasi, dan dikelola pada infrastruktur Linux Cloud VPS yang sama."
+                      : "All systems below are deployed, configured, and managed on the same unified Linux Cloud VPS infrastructure."}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {project.modules.map((module, mIdx) => (
+                    <div
+                      key={mIdx}
+                      className="p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]/50 transition-all flex flex-col shadow-sm group"
+                    >
+                      <div className="flex items-start justify-between gap-3 mb-3">
+                        <h3 className="text-lg font-bold text-[var(--foreground)] leading-snug group-hover:text-[var(--primary)] transition-colors">
+                          {module.title}
+                        </h3>
+                        {module.badge && (
+                          <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/20 whitespace-nowrap shrink-0">
+                            {module.badge[language] || module.badge.en}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed mb-4">
+                        {module.description[language]}
+                      </p>
+
+                      <div className="space-y-2 mt-auto pt-4 border-t border-[var(--border)]">
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)] block">
+                          {language === "id"
+                            ? "Cakupan & Fitur Kunci:"
+                            : "Key Scope & Features:"}
+                        </span>
+                        <ul className="space-y-2">
+                          {module.features[language].map((f, fIdx) => (
+                            <li
+                              key={fIdx}
+                              className="text-xs text-[var(--foreground)]/90 flex items-start gap-2 leading-relaxed"
+                            >
+                              <span className="text-[var(--primary)] font-bold text-sm leading-none mt-0.5">
+                                ▹
+                              </span>
+                              <span>{f}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        {module.metrics && (
+                          <div className="mt-3 pt-2 text-[11px] font-mono text-[var(--primary)] font-medium bg-[var(--primary)]/5 p-2 rounded-lg border border-[var(--primary)]/15">
+                            ⚡ {module.metrics[language]}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Key Features Section */}
             {project.features && (

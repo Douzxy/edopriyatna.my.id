@@ -18,12 +18,12 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-[var(--secondary)] text-[var(--secondary-foreground)] pt-16 pb-8 mt-24 relative overflow-hidden border-t border-[var(--border)] w-full">
+    <footer className="bg-[var(--secondary)] text-[var(--secondary-foreground)] pt-12 pb-8 mt-12 sm:mt-16 relative overflow-hidden border-t border-[var(--border)] w-full">
       {/* Background Glows */}
       <div className="absolute top-0 left-[10%] w-60 h-60 bg-[var(--primary)] opacity-20 rounded-full filter blur-3xl animate-pulse" />
       <div className="absolute bottom-0 right-[15%] w-60 h-60 bg-[var(--primary)] opacity-10 rounded-full filter blur-2xl animate-pulse" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-12 grid md:grid-cols-3 gap-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 grid md:grid-cols-3 gap-8">
         {/* Branding */}
         <div className="text-center md:text-left space-y-2">
           <h1 className="text-xl font-semibold text-[var(--foreground)]">

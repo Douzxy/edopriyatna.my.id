@@ -3,13 +3,13 @@ import { useEffect, useState, useRef } from "react";
 
 export default function TypingName() {
   const names = useRef([
-    "Edo-Priyatna",
+    "Edo Priyatna",
     "Douzxy",
-    "/Portfolio",
+    "Fullstack Engineer",
   ]).current;
 
-  const [displayText, setDisplayText] = useState("Edo-Priyatna");
-  const [charIndex, setCharIndex] = useState("Edo-Priyatna".length);
+  const [displayText, setDisplayText] = useState("Edo Priyatna");
+  const [charIndex, setCharIndex] = useState("Edo Priyatna".length);
   const [nameIndex, setNameIndex] = useState(0);
   const [status, setStatus] = useState<"typing" | "pause" | "blocking">(
     "pause"

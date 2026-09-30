@@ -6,6 +6,7 @@ import { useLanguage } from "@/components/language-provider";
 import { dictionaries } from "@/app/data/dictionaries";
 import ExperienceEducation from "@/components/experience-education";
 import Skill from "@/components/skill";
+import WhatIBuild from "@/components/what-i-build";
 import Certification from "@/components/certification";
 
 export default function AboutPage() {
@@ -18,7 +19,7 @@ export default function AboutPage() {
         <ParticleBackground />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-12 z-10 relative flex flex-col gap-24">
+      <div className="max-w-7xl mx-auto px-6 sm:px-12 z-10 relative flex flex-col gap-14 sm:gap-16">
         {/* Header */}
         <div className="text-center">
           <motion.h2
@@ -38,6 +39,9 @@ export default function AboutPage() {
             {t.about.description}
           </motion.p>
         </div>
+
+        {/* What I Build Section */}
+        <WhatIBuild />
 
         {/* Skills Section */}
         <Skill />

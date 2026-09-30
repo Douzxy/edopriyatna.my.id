@@ -50,10 +50,24 @@ export default function ExperienceEducation({
 
   return (
     <section>
-      <div className="flex flex-col items-center gap-2 mb-12">
-        <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-4 text-center">
-          Experience & Education
+      <div className="flex flex-col items-center gap-3 mb-12">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--primary)]/30 bg-[var(--primary)]/5 text-xs font-medium text-[var(--foreground)] shadow-xs">
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="text-[var(--muted-foreground)]">
+            {lang === "id" ? "Fokus Saat Ini:" : "Current Focus:"}
+          </span>
+          <span className="font-semibold text-[var(--foreground)]">
+            Fullstack Architecture · Business Systems · Linux Infrastructure · Automation
+          </span>
+        </div>
+        <h2 className="text-2xl sm:text-3xl font-bold text-[var(--foreground)] text-center tracking-tight">
+          {lang === "id" ? "Pengalaman & Pendidikan" : "Experience & Education"}
         </h2>
+        <p className="text-xs sm:text-sm text-[var(--muted-foreground)] text-center max-w-xl">
+          {lang === "id"
+            ? "Rekam jejak implementasi sistem produksi, administrasi infrastruktur Linux, dan fondasi akademis."
+            : "Proven track record in production system implementation, Linux infrastructure management, and academic foundation."}
+        </p>
       </div>
 
       {viewMode === "visual" ? (
@@ -217,6 +231,22 @@ export default function ExperienceEducation({
                             </div>
                           )}
                         </div>
+
+                        {/* Achievements Bullet Points */}
+                        {isWork && "achievements" in item && item.achievements && (
+                          <div className="mt-4 pt-3 border-t border-[var(--border)] w-full">
+                            <ul className="space-y-2 text-xs text-[var(--foreground)]/90">
+                              {(item.achievements[lang] || item.achievements.en).map(
+                                (achievement: string, aIdx: number) => (
+                                  <li key={aIdx} className="flex items-start gap-2 leading-relaxed">
+                                    <span className="text-[var(--primary)] font-bold text-sm leading-none mt-0.5">▹</span>
+                                    <span>{achievement}</span>
+                                  </li>
+                                )
+                              )}
+                            </ul>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </motion.div>

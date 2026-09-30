@@ -1,5 +1,25 @@
 export type ProjectCategory = "system" | "landing-page";
 
+export interface ProjectModule {
+  title: string;
+  badge?: {
+    en: string;
+    id: string;
+  };
+  description: {
+    en: string;
+    id: string;
+  };
+  features: {
+    en: string[];
+    id: string[];
+  };
+  metrics?: {
+    en: string;
+    id: string;
+  };
+}
+
 export interface ProjectItem {
   title: string;
   slug: string;
@@ -34,97 +54,303 @@ export interface ProjectItem {
     en: string;
     id: string;
   };
+  modules?: ProjectModule[];
 }
 
 export const projects: ProjectItem[] = [
   {
-    title: "Student One Islamic School",
+    title: "Student One Digital Ecosystem & Cloud Infrastructure",
     slug: "studentoneislamicschool",
     category: "system",
     badge: {
-      en: "Production (Workplace)",
-      id: "Produksi (Tempat Kerja)",
+      en: "Enterprise Cloud & Multi-System Suite",
+      id: "Infrastruktur Cloud & Sistem Terpadu",
     },
     client: "Student One Islamic School",
     description: {
-      en: "The official web platform and digital ecosystem for Student One Islamic School, including institutional profiles, student services, and entrance admission systems.",
-      id: "Platform web resmi dan ekosistem digital terpadu untuk Student One Islamic School, mencakup profil institusi sekolah, informasi akademik, serta sistem admisi pendaftaran siswa baru.",
+      en: "A unified enterprise school platform and high-availability Linux Cloud VPS infrastructure. Powers 6 mission-critical operational systems: SPMB (Online Admissions), Staff HRIS & Attendance, Finance & Tuition Billing, Academic Management, PID (Digital Report Cards), and INLISLite (Digital Library).",
+      id: "Ekosistem platform sekolah enterprise terpadu dan infrastruktur Linux Cloud VPS. Menjalankan 6 sistem operasional utama: SPMB (Penerimaan Santri Baru), HRIS & Presensi Karyawan, Keuangan & SPP, Portal Akademik, PID (Rapor Digital Siswa), dan INLISLite (Perpustakaan Digital).",
     },
     image: "/images/studentone-logo.png",
     githubrepo: "",
     url: "https://studentoneislamicschool.sch.id/",
-    stack: ["PHP", "Tailwind CSS", "JavaScript", "MySQL"],
+    stack: ["Laravel (PHP)", "Linux VPS", "Nginx", "MySQL", "Cloudflare", "Tailwind CSS"],
     role: "Fullstack Developer & Systems Administrator",
     challenge: {
-      en: "Handling high volumes of concurrent applicant registrations, heavy digital document uploads, and payment verifications without server downtime or student data discrepancies.",
-      id: "Menangani lonjakan ratusan pendaftar santri baru secara serentak, pengunggahan berkas digital ukuran besar, dan verifikasi biaya masuk tanpa kegagalan server atau kekeliruan data.",
+      en: "Operating a multi-level educational institution (TK, SD, SMP) with disconnected offline tools caused severe operational friction: admissions were disorganized, staff attendance had discrepancies, report cards required manual tabulation, and local server downtime risked institutional records.",
+      id: "Operasional sekolah multi-jenjang (TK, SD, SMP) dengan sistem terpisah dan offline memicu inefisiensi berat: pendaftaran santri baru menumpuk, absensi karyawan tidak akurat, rekap nilai rapor memakan waktu berminggu-minggu, serta risiko server lokal mati.",
     },
     solution: {
-      en: "Engineered a robust institutional portal with structured MySQL relational schemas, automated applicant registration numbers, candidate dashboard, and dedicated verification tools for the admission committee.",
-      id: "Membangun portal pendaftaran terpadu dengan relasi tabel MySQL terstruktur, penomoran registrasi otomatis, dasbor calon santri, serta alat verifikasi berkas bagi tim panitia admisi.",
+      en: "Architected a centralized Linux Cloud VPS infrastructure running optimized Nginx web services, automated offsite MySQL backups, and built interconnected web platforms covering admissions, HRIS, tuition billing, student report cards, and digital library automation.",
+      id: "Membangun arsitektur terpusat pada Linux Cloud VPS dengan reverse proxy Nginx yang teroptimasi, cron job backup otomatis harian, serta mengembangkan platform web terintegrasi untuk SPMB, HRIS presensi, tagihan SPP, rapor digital (PID), dan otomasi perpustakaan (INLISLite).",
     },
     features: {
       en: [
-        "Official institutional portal detailing academic programs and school values",
-        "Online student registration with automated registration numbering",
-        "Administrative dashboard for candidate document verification & review",
-        "Real-time entrance exam schedules and live acceptance announcements",
+        "Deployment & administration of 6 core production systems on a unified Linux Cloud VPS",
+        "Nginx reverse proxy configuration with Cloudflare edge SSL/TLS & DDoS mitigation",
+        "Automated daily offsite database backup synchronizations with zero data loss",
+        "Unified authentication and role-based permissions across academic, finance, and HR staff",
       ],
       id: [
-        "Website profil sekolah resmi dengan informasi program akademik dan kurikulum",
-        "Pendaftaran santri online dengan generator nomor registrasi otomatis",
-        "Pengelolaan unggah berkas dan verifikasi bagi tim panitia admisi",
-        "Jadwal ujian seleksi dan pengumuman kelulusan calon siswa secara real-time",
+        "Deployment & administrasi 6 sistem produksi utama pada satu infrastruktur Linux Cloud VPS",
+        "Konfigurasi reverse proxy Nginx dengan proteksi SSL/TLS Cloudflare & mitigasi DDoS",
+        "Sinkronisasi backup database offsite harian otomatis tanpa risiko kehilangan data",
+        "Manajemen hak akses bertingkat lintas staf akademik, keuangan, panitia SPMB, dan HRD",
       ],
     },
     metrics: {
-      en: "Active in production at studentoneislamicschool.sch.id, successfully processing thousands of applicant interactions annually.",
-      id: "Berjalan aktif di lingkungan produksi (sch.id) dan sukses memproses ribuan interaksi pendaftaran siswa baru setiap tahunnya.",
+      en: "6 Integrated Production Systems · 150+ Daily Faculty Users · 1,000+ Annual Applicants · 99.9% Uptime",
+      id: "6 Sistem Produksi Terintegrasi · 150+ Pengguna Guru/Staf Harian · 1.000+ Pendaftar/Tahun · 99.9% Uptime",
     },
+    modules: [
+      {
+        title: "1. SPMB Online — Student Admission Engine",
+        badge: {
+          en: "Production · 1,000+ Applicants",
+          id: "Produksi · 1.000+ Pendaftar",
+        },
+        description: {
+          en: "High-volume online admissions portal handling candidate registrations, automated numbering, document upload validation, and committee verification workflows.",
+          id: "Portal admisi santri baru online bervolume tinggi yang menangani pendaftaran calon siswa, penomoran registrasi otomatis, validasi berkas, dan alur verifikasi panitia.",
+        },
+        features: {
+          en: [
+            "Atomic registration numbering algorithm preventing duplicate candidate numbers",
+            "Multi-step digital registration form with secure document uploads (birth cert, diplomas)",
+            "Admissions committee review panel with instant approval/rejection workflows",
+            "Digital examination pass and entrance test result announcement engine",
+          ],
+          id: [
+            "Algoritma penomoran registrasi pendaftar otomatis tanpa risiko duplikasi nomor",
+            "Formulir pendaftaran digital multi-tahap dengan upload berkas akta/rapor",
+            "Panel verifikasi panitia admisi untuk seleksi kelengkapan berkas pendaftar",
+            "Penerbitan kartu ujian digital dan pengumuman hasil kelulusan seleksi",
+          ],
+        },
+        metrics: {
+          en: "1,000+ annual applicants processed smoothly with zero database transaction collisions",
+          id: "1.000+ pendaftar per tahun terkelola lancar tanpa benturan transaksi database",
+        },
+      },
+      {
+        title: "2. HRIS & Staff Attendance Suite",
+        badge: {
+          en: "Workplace Core · 150+ Daily Users",
+          id: "Sistem Inti · 150+ Pengguna Harian",
+        },
+        description: {
+          en: "Enterprise Laravel HR platform managing employee records, real-time biometric and web check-ins, multi-department shifts, and automated payroll timesheets.",
+          id: "Platform HR enterprise berbasis Laravel untuk pencatatan pegawai, presensi harian web/biometrik, pengaturan shift unit (TK/SD/SMP), dan rekapitulasi penggajian.",
+        },
+        features: {
+          en: [
+            "Real-time check-in and check-out tracking for 150+ faculty & administrative personnel",
+            "Shift configuration across kindergarten, primary, and secondary school departments",
+            "Granular Role-Based Access Control (Super Admin, HRD, Unit Heads, Staff)",
+            "Automated monthly timesheet generation and attendance anomaly detection",
+          ],
+          id: [
+            "Pencatatan presensi real-time untuk 150+ tenaga pendidik dan staf administrasi",
+            "Pengaturan jadwal shift kerja terpisah untuk unit TK, SD, dan SMP",
+            "Hak akses bertingkat (Super Admin, HRD, Kepala Sekolah/Unit, Guru/Karyawan)",
+            "Generator rekap kehadiran bulanan otomatis dan deteksi anomali absensi",
+          ],
+        },
+        metrics: {
+          en: "150+ active faculty records processed daily with automated payroll exports",
+          id: "150+ rekam absensi guru & staf aktif harian dengan ekspor payroll otomatis",
+        },
+      },
+      {
+        title: "3. Finance & Tuition Billing System",
+        badge: {
+          en: "Institutional Ledger",
+          id: "Buku Besar Keuangan",
+        },
+        description: {
+          en: "Financial management system tracking monthly student tuition (SPP), institutional fee schedules, payment verifications, and financial reporting.",
+          id: "Sistem manajemen keuangan untuk pencatatan SPP bulanan siswa, jadwal penagihan biaya pendidikan, verifikasi bukti pembayaran, dan laporan keuangan.",
+        },
+        features: {
+          en: [
+            "Automated generation of monthly tuition invoices for enrolled students",
+            "Payment verification panel for finance officers with digital receipt generation",
+            "Overdue fee notifications and payment installment tracking",
+            "Institutional cashflow dashboards and exportable financial summaries",
+          ],
+          id: [
+            "Penerbitan tagihan SPP bulanan otomatis bagi seluruh siswa terdaftar",
+            "Panel verifikasi pembayaran oleh staf tata usaha dengan cetak kuitansi digital",
+            "Pelacakan tunggakan pembayaran dan riwayat cicilan biaya pendidikan",
+            "Dasbor arus kas institusi dan rekapitulasi laporan keuangan berkala",
+          ],
+        },
+        metrics: {
+          en: "Centralized recurring tuition billing across all grade cohorts",
+          id: "Pencatatan dan rekonsiliasi SPP berkala terpusat di seluruh angkatan",
+        },
+      },
+      {
+        title: "4. Academic Management Portal",
+        badge: {
+          en: "Operations Hub",
+          id: "Pusat Operasional",
+        },
+        description: {
+          en: "Centralized academic operations portal managing student rosters, classroom divisions, teaching schedules, and curriculum period mapping.",
+          id: "Portal operasional akademik terpusat untuk pengelolaan rombongan belajar, pembagian kelas, jadwal mengajar guru, dan pemetaan kalender kurikulum.",
+        },
+        features: {
+          en: [
+            "Curriculum scheduling and teaching assignment matrix",
+            "Classroom roster division and student cohort management",
+            "Teacher-subject mapping and academic calendar synchronization",
+            "Classroom attendance monitoring connected to academic sessions",
+          ],
+          id: [
+            "Penyusunan jadwal pelajaran dan matriks tugas mengajar guru",
+            "Pengelolaan rombel (rombongan belajar) dan alokasi siswa per kelas",
+            "Sinkronisasi kalender akademik dengan jadwal kegiatan belajar mengajar",
+            "Pemantauan kehadiran belajar siswa berbasis sesi mata pelajaran",
+          ],
+        },
+        metrics: {
+          en: "Single source of truth for all academic scheduling across units",
+          id: "Pusat acuan data tunggal seluruh penjadwalan akademik lintas unit",
+        },
+      },
+      {
+        title: "5. PID — Pusat Informasi Data & Digital Report Cards",
+        badge: {
+          en: "Grading & Evaluation Engine",
+          id: "Mesin Evaluasi & Rapor",
+        },
+        description: {
+          en: "Institutional academic evaluation engine enabling teachers to submit grade competencies, calculate curve weightings, and generate official printable digital report cards (Rapor Siswa).",
+          id: "Mesin evaluasi akademik institusi yang memungkinkan guru menginput nilai kompetensi, menghitung bobot nilai, serta mencetak Rapor Digital resmi bagi orang tua.",
+        },
+        features: {
+          en: [
+            "Subject competency and extracurricular scoring rubrics for educators",
+            "Automated grade weighting calculations based on national curriculum standards",
+            "1-click batch PDF report card generation ready for parent distribution",
+            "Historic student grade archives accessible across semesters",
+          ],
+          id: [
+            "Rubrik penginputan nilai kompetensi mata pelajaran dan ekstrakurikuler",
+            "Kalkulasi bobot nilai otomatis sesuai standar kurikulum pendidikan nasional",
+            "Cetak massal dokumen Rapor Siswa resmi format PDF dalam satu klik",
+            "Arsip rekam jejak nilai siswa historis yang dapat diakses antar-semester",
+          ],
+        },
+        metrics: {
+          en: "Eliminated weeks of manual paper report card compilation each semester",
+          id: "Menghilangkan proses rekap manual mingguan pada setiap akhir semester",
+        },
+      },
+      {
+        title: "6. INLISLite Digital Library (Cloud VPS Migration)",
+        badge: {
+          en: "Cloud Migration",
+          id: "Migrasi Cloud",
+        },
+        description: {
+          en: "Production cloud deployment and database migration for INLISLite (National Library of Indonesia automation software) from an offline local PC to an optimized Linux Cloud VPS.",
+          id: "Deployment cloud dan migrasi database untuk software otomasi Perpustakaan Nasional RI (INLISLite) dari komputer offline lokal ke Linux Cloud VPS.",
+        },
+        features: {
+          en: [
+            "Complete migration of legacy library database records to cloud server",
+            "Online Public Access Catalog (OPAC) accessible campus-wide 24/7",
+            "Automated daily offsite MySQL database backups via cron jobs",
+            "Book circulation, borrower barcode tracking, and inventory management",
+          ],
+          id: [
+            "Migrasi penuh arsip katalog buku lokal ke server cloud Linux",
+            "Akses katalog buku online (OPAC) bagi seluruh santri & guru 24/7",
+            "Cron job backup database MySQL harian otomatis ke server penyimpanan offsite",
+            "Manajemen peminjaman buku, barcode anggota, dan inventaris pustaka",
+          ],
+        },
+        metrics: {
+          en: "Transformed offline-only library into a 24/7 cloud accessible catalog with daily backups",
+          id: "Mengubah perpustakaan offline menjadi katalog cloud 24/7 dengan backup harian",
+        },
+      },
+      {
+        title: "7. Linux Cloud VPS & Infrastructure Architecture",
+        badge: {
+          en: "Systems Administration",
+          id: "Administrasi Sistem",
+        },
+        description: {
+          en: "The underlying high-availability Linux cloud infrastructure powering all Student One web services with dedicated web servers, databases, security, and backup pipelines.",
+          id: "Fondasi infrastruktur Linux cloud ketersediaan tinggi yang menopang seluruh layanan Student One dengan web server, database, keamanan, dan pipa backup.",
+        },
+        features: {
+          en: [
+            "Ubuntu Linux VPS provisioning and server hardening",
+            "Nginx reverse proxy configuration with optimized caching and gzip compression",
+            "Cloudflare edge DNS routing with SSL/TLS encryption & DDoS protection",
+            "Automated cron jobs for daily database snapshots and system health monitoring",
+          ],
+          id: [
+            "Provisioning dan pengamanan (hardening) server Linux VPS Ubuntu",
+            "Konfigurasi reverse proxy Nginx dengan optimasi caching dan kompresi gzip",
+            "Routing DNS Cloudflare dengan enkripsi SSL/TLS & proteksi DDoS",
+            "Cron job otomatis untuk snapshot database harian dan pemantauan performa server",
+          ],
+        },
+        metrics: {
+          en: "99.9% Uptime across all institutional services · Zero unrecoverable data loss",
+          id: "99.9% Uptime seluruh layanan institusi · 0 insiden kehilangan data permanen",
+        },
+      },
+    ],
   },
   {
-    title: "Haze Diva Medika",
+    title: "Haze Diva Medika B2B ERP",
     slug: "haze-diva-medika",
     category: "system",
     badge: {
-      en: "Production (Client Project)",
-      id: "Produksi (Proyek Klien)",
+      en: "Production B2B Client ERP",
+      id: "Sistem ERP Klien Produksi",
     },
     client: "Distributor Alat Kesehatan (Medical Equipment Distributor)",
     description: {
-      en: "A production B2B enterprise management system built for Haze Diva Medika, a medical equipment distributor. Streamlines daily warehouse operations, automated invoice billing, official delivery notes (Surat Jalan), receipts, and real-time inventory tracking.",
-      id: "Sistem manajemen bisnis ERP B2B tingkat produksi untuk distributor alat medis (Haze Diva Medika). Menyederhanakan operasional harian gudang, faktur penagihan otomatis, surat jalan resmi, kuitansi, dan pelacakan stok barang medis secara real-time.",
+      en: "A production B2B enterprise resource planning system for a certified medical supply distributor, automating critical warehouse logistics, official Delivery Orders (Surat Jalan), billing invoices, receipts, and live inventory tracking.",
+      id: "Sistem ERP B2B tingkat produksi untuk distributor resmi alat kesehatan, mengotomasi logistik gudang, Surat Jalan resmi, faktur penagihan, kuitansi, dan pelacakan inventaris stok secara real-time.",
     },
-    image: "/images/hdm-logo.png",
+    image: "/images/haze-diva-medika-web.png",
     githubrepo: "",
     url: "https://hazedivamedika.vercel.app/",
-    stack: ["Next.js", "Tailwind CSS", "TypeScript", "Supabase", "PostgreSQL"],
-    role: "Web Developer (Client Project)",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
+    role: "Fullstack Web Engineer (Client Project)",
     challenge: {
-      en: "Paper-based management for medical delivery notes, handwritten receipts, and manual warehouse stock led to critical inventory mismatches and billing delays.",
-      id: "Pencatatan manual untuk surat jalan alat medis, kuitansi kertas, dan kartu stok gudang sering menimbulkan ketidakcocokan data fisik dan memperlambat penagihan piutang.",
+      en: "Manual paper-based logistics for hospital medical deliveries led to frequent stock mismatches, delayed customer invoice payments, and handwritten receipt errors.",
+      id: "Pencatatan logistik manual berbasis nota kertas untuk pengiriman alkes ke rumah sakit memicu selisih stok fisik, penagihan piutang terlambat, dan kesalahan penulisan kuitansi.",
     },
     solution: {
-      en: "Architected a fullstack B2B ERP system with normalized PostgreSQL relational schema, automated invoice generation, live stock deduction, and one-click printable PDF documents.",
-      id: "Merancang sistem ERP B2B fullstack dengan skema relasional PostgreSQL terstruktur, pembuatan invoice otomatis, pengurangan stok otomatis, dan ekspor cetak dokumen PDF resmi.",
+      en: "Engineered a modern web ERP with normalized PostgreSQL tables, automated 1-click printable PDF documents (Surat Jalan & Invoice), and real-time inventory deductions upon order dispatch.",
+      id: "Membangun sistem web ERP modern dengan skema PostgreSQL ternormalisasi, generator dokumen PDF resmi siap cetak (Surat Jalan & Faktur), dan pemotongan stok otomatis saat pengiriman barang.",
     },
     features: {
       en: [
-        "Real-time medical supply inventory with automated low-stock warnings",
-        "One-click generation of official invoices, receipts, and delivery notes (Surat Jalan)",
-        "Role-based authentication (RBAC) and operational activity audit logs",
-        "Monthly revenue summaries, receivables aging, and stock movement analytics",
+        "100+ medical equipment product SKUs tracked with automatic low-stock triggers",
+        "1-click generation of official Surat Jalan (Delivery Notes) and Tax Invoices in PDF format",
+        "Role-Based Access Control (RBAC) separating Warehouse Logistics, Finance, and Executive roles",
+        "Accounts receivable tracking with overdue payment reminders and monthly revenue analytics",
       ],
       id: [
-        "Inventaris stok alat medis real-time dengan notifikasi peringatan stok menipis",
-        "Pembuatan faktur, kuitansi, dan surat jalan resmi siap cetak dalam satu klik",
-        "Autentikasi berbasis peran (RBAC) dan riwayat log aktivitas pengguna",
-        "Rekapitulasi keuangan bulanan, monitoring piutang, dan grafik arus barang",
+        "Manajemen 100+ SKU alat kesehatan dengan peringatan otomatis stok menipis",
+        "Pembuatan Surat Jalan resmi dan Faktur penagihan format PDF dalam satu klik",
+        "Hak akses bertingkat (RBAC) memisahkan peran Admin Gudang, Keuangan, dan Manajemen",
+        "Pemantauan umur piutang jatuh tempo dan analitik perputaran omzet bulanan",
       ],
     },
     metrics: {
-      en: "Reduced administrative document turnaround time by over 60% with zero inventory data discrepancies.",
-      id: "Memangkas waktu pembuatan dokumen administrasi lebih dari 60% tanpa selisih data stok.",
+      en: "100+ SKUs Managed · 50+ Monthly Invoices · 60% Faster Document Turnaround · Zero Physical Stock Mismatches",
+      id: "100+ SKU Terkelola · 50+ Faktur/Bulan · Waktu Administrasi 60% Lebih Cepat · 0% Selisih Stok",
     },
   },
   {
@@ -132,31 +358,32 @@ export const projects: ProjectItem[] = [
     slug: "evolve-digital",
     category: "landing-page",
     badge: {
-      en: "Agency Website",
-      id: "Website Agensi",
+      en: "BrandTech Agency Website",
+      id: "Website Agensi BrandTech",
     },
+    client: "Evolve Digital BrandTech",
     description: {
-      en: "A Global Digital BrandTech Agency website specializing in Web Development, Digital Marketing, E-commerce Solutions, and Branding to help businesses scale.",
-      id: "Website Agensi BrandTech Digital Global yang berspesialisasi dalam Pengembangan Web, Pemasaran Digital, Solusi E-commerce, dan Branding untuk membantu bisnis berkembang.",
+      en: "A Global Digital BrandTech Agency platform specializing in high-performance web development, digital marketing, and enterprise branding to help modern businesses scale.",
+      id: "Platform website agensi BrandTech global yang berspesialisasi dalam pengembangan web berkinerja tinggi, pemasaran digital, dan solusi branding bisnis modern.",
     },
     image: "/images/evolve-digital-web.png",
     githubrepo: "",
     url: "https://evolvedigital.vercel.app/",
-    stack: ["Next.js", "Tailwind CSS", "TypeScript"],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     role: "Frontend Engineer",
     challenge: {
-      en: "An agency website must exude high-tech authority, sleek aesthetics, and fluid animations without degrading performance on mobile devices.",
-      id: "Website agensi harus memancarkan kredibilitas tinggi, teknologi modern, dan animasi mulus tanpa mengorbankan kecepatan akses di smartphone.",
+      en: "Crafting a corporate brand experience that conveys authority and fluid visual interactions without sacrificing Core Web Vitals or mobile responsiveness.",
+      id: "Membangun identitas visual digital agensi yang memancarkan kredibilitas tinggi dan animasi interaktif tanpa mengorbankan Core Web Vitals atau kecepatan akses mobile.",
     },
     solution: {
-      en: "Crafted with custom micro-interactions, responsive typography, and lightweight CSS/Framer motion primitives deployed on global edge CDN.",
-      id: "Dirancang dengan mikro-interaksi kustom, tipografi modern responsif, serta animasi CSS/Framer yang ringan di jaringan CDN edge.",
+      en: "Engineered modular UI primitives with lightweight Framer Motion transitions, responsive typography, and sub-second global edge delivery via Vercel.",
+      id: "Merancang komponen UI modular dengan transisi Framer Motion ringan, tipografi responsif, dan pengiriman konten sub-detik melalui CDN edge global Vercel.",
     },
     features: {
       en: [
         "Interactive services showcase and responsive portfolio grid",
         "High-converting inquiry lead capture section",
-        "Ultra-fast global edge delivery via Vercel",
+        "Sub-second global edge delivery via Vercel CDN",
       ],
       id: [
         "Showcase layanan interaktif dan galeri portofolio agensi",
@@ -165,8 +392,8 @@ export const projects: ProjectItem[] = [
       ],
     },
     metrics: {
-      en: "100% responsive across mobile, tablet, and desktop with 95+ performance metrics.",
-      id: "100% responsif di seluruh resolusi layar dengan skor performa Lighthouse 95+.",
+      en: "Sub-Second Edge Delivery · 95+ Lighthouse Score · 100% Mobile & Desktop Responsive",
+      id: "Pengiriman Konten Sub-Detik · Skor Lighthouse 95+ · 100% Responsif di Seluruh Perangkat",
     },
   },
   {
@@ -174,25 +401,26 @@ export const projects: ProjectItem[] = [
     slug: "infravox-nusantara",
     category: "landing-page",
     badge: {
-      en: "Corporate Profile",
-      id: "Profil Korporat",
+      en: "Telecom Corporate Profile",
+      id: "Profil Korporat Telekomunikasi",
     },
+    client: "Infravox Nusantara",
     description: {
-      en: "A modern corporate web platform for telecommunications and infrastructure solutions across Nusantara, engineered for credibility, high performance, and scalability.",
-      id: "Platform web korporat modern untuk solusi infrastruktur telekomunikasi dan jaringan di Nusantara. Dibangun dengan fokus pada kredibilitas, kecepatan akses, dan skalabilitas.",
+      en: "A modern corporate web platform for telecommunications infrastructure solutions across Nusantara, engineered for high contrast, credibility, and enterprise RFP lead acquisition.",
+      id: "Platform web korporat modern untuk solusi infrastruktur telekomunikasi dan jaringan di Nusantara. Dibangun dengan fokus pada kredibilitas, kecepatan akses, dan pengajuan penawaran (RFP).",
     },
     image: "/images/infravox-nusantara-web.png",
     githubrepo: "",
     url: "https://infravoxnusantara.vercel.app/",
-    stack: ["Next.js", "Tailwind CSS", "TypeScript"],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     role: "Frontend Engineer",
     challenge: {
-      en: "Presenting complex B2B infrastructure services and national coverage in an approachable, professional corporate layout.",
-      id: "Menyajikan layanan infrastruktur telekomunikasi B2B yang kompleks dan jangkauan nasional dalam antarmuka korporat yang elegan dan mudah dipahami.",
+      en: "Structuring complex nationwide telecommunication infrastructure services into an approachable, high-authority corporate layout with accessible RFP inquiry funnels.",
+      id: "Menyusun layanan infrastruktur telekomunikasi nasional yang kompleks ke dalam tata letak korporat berotoritas tinggi dengan kanal pengajuan penawaran RFP yang terstruktur.",
     },
     solution: {
-      en: "Structured clear information hierarchy, high-contrast typography, interactive service breakdowns, and optimized media assets.",
-      id: "Menyusun hierarki informasi yang jelas, tipografi berdaya baca tinggi, rincian layanan interaktif, serta optimasi aset visual yang cepat.",
+      en: "Architected clear information hierarchy, high-contrast dark-mode typography, interactive service breakdowns, and optimized media assets.",
+      id: "Menyusun hierarki informasi yang jelas, tipografi kontras tinggi, rincian layanan interaktif, serta optimasi aset visual yang cepat.",
     },
     features: {
       en: [
@@ -203,8 +431,12 @@ export const projects: ProjectItem[] = [
       id: [
         "Katalog layanan infrastruktur dengan cakupan proyek terstruktur",
         "Kanal kontak dan pengajuan penawaran (RFP) enterprise yang mudah diakses",
+        "Estetika korporat modern dengan tata letak kontras tinggi",
       ],
+    },
+    metrics: {
+      en: "Enterprise B2B Architecture · RFP Lead Funnel · Optimized Media Assets",
+      id: "Arsitektur B2B Enterprise · Kanal Penawaran RFP · Optimasi Aset Visual",
     },
   },
 ];
-

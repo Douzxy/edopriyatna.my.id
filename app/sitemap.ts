@@ -15,6 +15,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1,
+      images: [
+        'https://edopriyatna.my.id/images/edo-priyatna.jpg',
+        'https://edopriyatna.my.id/og-image.jpg',
+      ],
     },
     {
       url: 'https://edopriyatna.my.id/projects',
@@ -27,6 +31,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.7,
+      images: [
+        'https://edopriyatna.my.id/images/edo-priyatna.jpg',
+      ],
     },
     {
       url: 'https://edopriyatna.my.id/contact',

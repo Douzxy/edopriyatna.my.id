@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { projects } from "@/app/data/projects-data";
 import ProjectDetailClient from "@/components/project-detail-client";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 export async function generateStaticParams() {
   return projects.map((project) => ({
@@ -15,6 +15,12 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === "spmb-student-one" || slug === "inlislite-library-vps") {
+    return {
+      title: "Student One Digital Ecosystem & Cloud Infrastructure – Case Study | Edo Priyatna",
+      description: "Unified production education platform and Linux Cloud VPS infrastructure.",
+    };
+  }
   const project = projects.find((p) => p.slug === slug);
 
   if (!project) {
@@ -63,6 +69,9 @@ export default async function ProjectPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (slug === "spmb-student-one" || slug === "inlislite-library-vps") {
+    redirect("/projects/studentoneislamicschool");
+  }
   const project = projects.find((p) => p.slug === slug);
 
   if (!project) {

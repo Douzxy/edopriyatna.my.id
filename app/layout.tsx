@@ -12,22 +12,29 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Douzxy – Modern Web Developer, UI/UX Designer & Fullstack Engineer",
+  title: {
+    default: "Edo Priyatna – Fullstack Software Engineer & Systems Administrator | Portfolio",
+    template: "%s | Edo Priyatna",
+  },
   description:
-    "Portfolio of Edo Priyatna (Douzxy). Professional Web Developer & UI/UX Designer specialized in Laravel, React, Next.js, and API Integration. Building high-performance digital products for clients in Jakarta, Indonesia, and Worldwide.",
+    "Official portfolio of Edo Priyatna. Fullstack Software Engineer & Systems Administrator specializing in production web applications, business systems, and Linux cloud infrastructure.",
   keywords: [
-    "Douzxy",
     "Edo Priyatna",
+    "Edo Priyatna Portfolio",
+    "edopriyatna",
+    "edopriyatna.my.id",
+    "Edo Priyatna Web Developer",
+    "Edo Priyatna Software Engineer",
+    "Edo Priyatna Systems Administrator",
+    "Edo Priyatna Instagram @edopriyatnaa",
+    "Edo Priyatna Student One",
+    "Edo Priyatna Tangerang Selatan",
+    "Douzxy",
     "Web Developer Indonesia",
-    "Fullstack Engineer",
-    "UI/UX Designer Jakarta",
+    "Fullstack Engineer Indonesia",
     "Laravel Developer",
-    "React Developer",
-    "Next.js Expert",
-    "Jasa Pembuatan Website",
-    "Frontend Developer",
-    "IT Freelancer Indonesia",
-    "Sistem Manajemen Sekolah",
+    "Next.js Developer",
+    "Linux Systems Administrator",
   ],
   authors: [
     {
@@ -36,7 +43,7 @@ export const metadata: Metadata = {
     },
   ],
   creator: "Edo Priyatna",
-  publisher: "Douzxy",
+  publisher: "Edo Priyatna",
   robots: {
     index: true,
     follow: true,
@@ -45,32 +52,42 @@ export const metadata: Metadata = {
       index: true,
       follow: true,
       noimageindex: false,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   openGraph: {
-    title: "Douzxy – Modern Web Developer & Fullstack Engineer",
+    title: "Edo Priyatna – Fullstack Software Engineer & Systems Administrator | Portfolio",
     description:
-      "Explore the portfolio of Edo Priyatna (Douzxy). Expert in building scalable web applications with Laravel, React, and Next.js.",
+      "Official portfolio of Edo Priyatna. Production web applications, scalable business systems, and Linux cloud infrastructure.",
     url: "https://edopriyatna.my.id/",
-    siteName: "Douzxy",
-    locale: "en_US",
-    type: "website",
+    siteName: "Edo Priyatna Portfolio",
+    locale: "id_ID",
+    alternateLocale: ["en_US"],
+    type: "profile",
     images: [
       {
-        url: "/og-image.jpg", // Ensure you have an og-image.jpg in your public folder
+        url: "/images/edo-priyatna.jpg",
+        width: 800,
+        height: 800,
+        alt: "Edo Priyatna - Fullstack Software Engineer & Systems Administrator",
+      },
+      {
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Douzxy Portfolio Preview",
+        alt: "Edo Priyatna Portfolio Preview",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Douzxy – Fullstack Engineer & UI/UX Designer",
+    title: "Edo Priyatna – Fullstack Software Engineer & Systems Administrator",
     description:
-      "Turn your ideas into reality with Edo Priyatna. Web Development, API Integration, and Custom Systems.",
-    creator: "@Douzxy", // Update if you have a specific Twitter handle
-    images: ["/og-image.jpg"],
+      "Official portfolio of Edo Priyatna. Production-ready web systems, scalable backend architectures, and Linux cloud infrastructure.",
+    creator: "@edopriyatnaa",
+    images: ["/images/edo-priyatna.jpg"],
   },
   alternates: {
     canonical: "https://edopriyatna.my.id/",
@@ -102,51 +119,74 @@ export default function RootLayout({
               "@graph": [
                 {
                   "@type": "Person",
+                  "@id": "https://edopriyatna.my.id/#person",
                   name: "Edo Priyatna",
-                  alternateName: "Douzxy",
-                  jobTitle: "Fullstack Engineer & UI/UX Designer",
+                  alternateName: ["Douzxy", "Edo Priyatnaa"],
+                  jobTitle: "Fullstack Software Engineer & Systems Administrator",
+                  description:
+                    "Fullstack Software Engineer & Systems Administrator specializing in production web applications, business systems, and Linux cloud infrastructure.",
                   url: "https://edopriyatna.my.id/",
-                  image: "https://edopriyatna.my.id/profile.jpg", // Ensure you have a profile image
+                  image: {
+                    "@type": "ImageObject",
+                    "@id": "https://edopriyatna.my.id/#image",
+                    url: "https://edopriyatna.my.id/images/edo-priyatna.jpg",
+                    caption: "Edo Priyatna",
+                  },
                   sameAs: [
+                    "https://instagram.com/edopriyatnaa",
+                    "https://id.linkedin.com/in/edopriyatna/en",
+                    "https://id.linkedin.com/in/edopriyatna",
                     "https://github.com/Douzxy",
                     "https://wa.me/6285718670690",
-                    "https://instagram.com/edopriyatnaa",
-                    "https://linkedin.com/in/edopriyatna", // Add LinkedIn if available
                   ],
+                  alumniOf: {
+                    "@type": "EducationalOrganization",
+                    name: "Universitas Pamulang",
+                  },
                   worksFor: {
                     "@type": "Organization",
-                    name: "Douzxy Creative",
+                    name: "Student One Islamic School",
+                    url: "https://studentoneislamicschool.sch.id/",
                   },
                   knowsAbout: [
-                    "Web Development",
-                    "UI/UX Design",
+                    "Fullstack Software Engineering",
+                    "Web Application Development",
+                    "Systems Administration",
+                    "Linux Cloud Infrastructure",
                     "Laravel",
-                    "React",
+                    "PHP",
                     "Next.js",
-                    "System Architecture",
+                    "React",
+                    "TypeScript",
+                    "PostgreSQL",
+                    "MySQL",
+                    "Nginx",
+                    "Docker",
+                    "Business Systems",
+                    "HRIS Architecture",
                   ],
                 },
                 {
                   "@type": "WebSite",
-                  name: "Douzxy Portfolio",
+                  "@id": "https://edopriyatna.my.id/#website",
+                  name: "Edo Priyatna Portfolio",
+                  alternateName: "Edo Priyatna",
                   url: "https://edopriyatna.my.id/",
                   description:
-                    "Professional Portfolio of Edo Priyatna (Douzxy) - Web Developer & UI/UX Designer",
+                    "Official Portfolio of Edo Priyatna – Fullstack Software Engineer & Systems Administrator",
+                  inLanguage: ["id-ID", "en-US"],
                   publisher: {
-                    "@type": "Person",
-                    name: "Edo Priyatna",
+                    "@id": "https://edopriyatna.my.id/#person",
                   },
                 },
                 {
-                  "@type": "Service",
-                  name: "Web Development Services",
-                  provider: {
-                    "@type": "Person",
-                    name: "Edo Priyatna",
+                  "@type": "ProfilePage",
+                  "@id": "https://edopriyatna.my.id/#webpage",
+                  url: "https://edopriyatna.my.id/",
+                  name: "Edo Priyatna – Fullstack Software Engineer & Systems Administrator | Portfolio",
+                  mainEntity: {
+                    "@id": "https://edopriyatna.my.id/#person",
                   },
-                  description:
-                    "Custom web development using Laravel, React, and Next.js.",
-                  areaServed: "Global",
                 },
               ],
             }),

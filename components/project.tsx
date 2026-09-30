@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+
 import { projects } from "@/app/data/projects-data";
 import { ArrowRight, Pin } from "lucide-react";
 import { skills } from "@/app/data/skill-data";
@@ -12,28 +12,16 @@ import { dictionaries } from "@/app/data/dictionaries";
 
 
 export default function Project() {
-  const [isMobile, setIsMobile] = useState(false);
   const { language } = useLanguage();
   const t = dictionaries[language];
 
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize, { passive: true });
-
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  const displayedProjects = projects.slice(0, isMobile ? 3 : 6);
+  const displayedProjects = projects.slice(0, 4);
 
   return (
     <>
       <div
         id="projects"
-        className="relative flex flex-col items-center justify-center min-h-screen w-full backdrop-blur-2xl overflow-visible bg-[var(--background)]"
+        className="relative flex flex-col items-center w-full py-16 sm:py-20 backdrop-blur-2xl overflow-visible bg-[var(--background)]"
       >
         <BlurBackground />
 
@@ -51,18 +39,18 @@ export default function Project() {
           }}
         />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto p-12 flex flex-col items-center">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 flex flex-col items-center">
           <h1 className="relative z-10 text-4xl font-bold text-[var(--secondary-foreground)] mb-4 text-center">
             {t.projects.title}
           </h1>
-          <p className="relative z-10 text-lg text-center max-w-2xl text-muted-foreground mb-10">
+          <p className="relative z-10 text-lg text-center max-w-2xl text-muted-foreground mb-8">
             {t.projects.description}
           </p>
 
           <h2 className="relative z-10 text-2xl font-semibold text-[var(--secondary-foreground)] mb-4">
             {t.projects.subtitle}
           </h2>
-          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 w-full">
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
             {displayedProjects.map((project, index) => (
               <Link
                 key={index}

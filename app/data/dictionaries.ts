@@ -10,17 +10,17 @@ export const dictionaries = {
 
     // Hero
     hero: {
-      greeting: "Hello, my name is",
+      greeting: "Hello, I'm",
       badge: "Available for Projects & Full-Time Roles",
       description:
-        "Full Stack Developer specializing in building high-performance web applications, scalable business systems, and seamless digital experiences that drive real results.",
+        "Fullstack Software Engineer & Systems Administrator. I build production-ready web applications, business systems, and Linux infrastructure — from architecture and development to deployment and maintenance.",
       downloadCv: "Download CV",
       myProjects: "My Projects",
       stats: [
-        { value: "10+", label: "Projects Delivered" },
+        { value: "150+", label: "Daily Active Users" },
         { value: "2x", label: "LKS IT Software Winner" },
-        { value: "2+", label: "Years Experience" },
-        { value: "100%", label: "Code Quality" },
+        { value: "10+", label: "Projects Delivered" },
+        { value: "99.9%", label: "System Uptime" },
       ],
     },
 
@@ -175,10 +175,10 @@ export const dictionaries = {
 
     // Contact
     contact: {
-      title: "Get in Touch",
-      subtitle: "Ready to bring your ideas to life?",
+      title: "Have a project, need a developer, or looking for technical support?",
+      subtitle: "Let's build scalable digital solutions together",
       description:
-        "Whether you're looking to build a new web application, revamp your digital presence, or hire a dedicated developer, I'm just a message away.",
+        "Tell me what you're building. I'll get back to you with an architectural breakdown or proposal as soon as possible.",
       whatsapp: "WhatsApp",
       github: "GitHub",
       email: "Email",
@@ -280,17 +280,17 @@ export const dictionaries = {
 
     // Hero
     hero: {
-      greeting: "Halo, nama saya",
+      greeting: "Halo, saya",
       badge: "Terbuka untuk Proyek Freelance & Full-Time",
       description:
-        "Full Stack Developer yang berspesialisasi dalam membangun aplikasi web berkinerja tinggi, sistem bisnis terukur, dan pengalaman digital modern yang memberikan dampak nyata.",
+        "Fullstack Software Engineer & Systems Administrator. Membangun aplikasi web production-ready, sistem bisnis terintegrasi, dan infrastruktur Linux — dari perancangan arsitektur dan pengembangan hingga deployment dan pemeliharaan.",
       downloadCv: "Unduh CV",
       myProjects: "Proyek Saya",
       stats: [
-        { value: "10+", label: "Proyek Selesai" },
+        { value: "150+", label: "Pengguna Aktif Harian" },
         { value: "2x", label: "Juara LKS IT Software" },
-        { value: "2+", label: "Tahun Pengalaman" },
-        { value: "100%", label: "Kualitas Kode" },
+        { value: "10+", label: "Proyek Selesai" },
+        { value: "99.9%", label: "Uptime Sistem" },
       ],
     },
 
@@ -445,10 +445,10 @@ export const dictionaries = {
 
     // Contact
     contact: {
-      title: "Hubungi Saya",
-      subtitle: "Siap mewujudkan ide digital Anda?",
+      title: "Punya proyek, butuh developer, atau memerlukan dukungan teknis sistem?",
+      subtitle: "Mari bangun solusi digital yang tangguh bersama",
       description:
-        "Baik Anda ingin membangun aplikasi web baru, merombak tampilan digital bisnis Anda, atau merekrut developer berdedikasi, saya siap berdiskusi.",
+        "Ceritakan sistem yang ingin Anda bangun. Saya akan merespon dengan estimasi arsitektur dan penawaran teknis secepatnya.",
       whatsapp: "WhatsApp",
       github: "GitHub",
       email: "Surel",

@@ -29,9 +29,12 @@ export default function Hero() {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--foreground)]" />
               </span>
               <span className="font-bold tracking-wide">
-                {language === "id"
-                  ? "Open to Work — Full-Time, Freelance & Kontrak"
-                  : "Open to Work — Full-Time, Freelance & Contract"}
+                <span className="text-orange-500 dark:text-orange-400 font-bold">Open to Work</span>
+                <span>
+                  {language === "id"
+                    ? " — Full-Time, Freelance & Kontrak"
+                    : " — Full-Time, Freelance & Contract"}
+                </span>
               </span>
             </div>
 

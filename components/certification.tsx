@@ -17,7 +17,7 @@ export default function Certification({
 }) {
   const { language } = useLanguage();
   const [selectedItem, setSelectedItem] = useState<{
-    data: (typeof certifications)[0];
+    data: (typeof certifications)[0] | (typeof achievements)[0];
     layoutId: string;
   } | null>(null);
 
@@ -176,6 +176,17 @@ export default function Certification({
                 </p>
 
                 <div className="space-y-4">
+                  {"description" in selectedItem.data && selectedItem.data.description && (
+                    <div>
+                      <span className="text-[10px] text-[var(--muted-foreground)] uppercase tracking-widest font-semibold block mb-1">
+                        {language === "id" ? "Ruang Lingkup & Pengujian" : "Scope & Evaluation"}
+                      </span>
+                      <p className="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed bg-[var(--muted)]/40 p-3 rounded-xl border border-[var(--border)]">
+                        {selectedItem.data.description[language]}
+                      </p>
+                    </div>
+                  )}
+
                   <div>
                     <span className="text-[10px] text-[var(--muted-foreground)] uppercase tracking-widest font-semibold block mb-1">
                       Type
@@ -235,7 +246,7 @@ export default function Certification({
 
 // Sub-component for Card
 interface CertificationCardProps {
-  cert: (typeof certifications)[0];
+  cert: (typeof certifications)[0] | (typeof achievements)[0];
   language: "en" | "id";
   onClick: () => void;
   layoutId: string;
@@ -275,9 +286,14 @@ function CertificationCard({ cert, language, onClick, layoutId }: CertificationC
         <h3 className="text-base font-bold text-[var(--foreground)] leading-snug mb-2 line-clamp-2 group-hover:text-[var(--primary)] transition-colors">
           {cert.title[language]}
         </h3>
-        <p className="text-xs text-[var(--muted-foreground)] mb-4 line-clamp-1">
+        <p className="text-xs text-[var(--muted-foreground)] mb-2 line-clamp-1 font-medium">
           {cert.issuer[language]}
         </p>
+        {"description" in cert && cert.description && (
+          <p className="text-xs text-[var(--muted-foreground)]/90 mb-3 line-clamp-2 leading-relaxed">
+            {cert.description[language]}
+          </p>
+        )}
 
         <div className="mt-auto pt-3 border-t border-[var(--border)] flex items-center justify-between">
           <span className="px-2 py-0.5 rounded bg-[var(--muted)]/50 border border-[var(--border)] text-[10px] text-[var(--foreground)]">

@@ -7,6 +7,7 @@ import { useLanguage } from "@/components/language-provider";
 import { dictionaries } from "@/app/data/dictionaries";
 import ExperienceEducation from "./experience-education";
 import Skill from "./skill";
+import WhatIBuild from "./what-i-build";
 import Certification from "./certification";
 // import SoftSkill from "./soft-skill";
 
@@ -18,12 +19,12 @@ export default function About() {
     <>
       <section
         id="about"
-        className="w-full text-[var(--foreground)] relative z-0 overflow-hidden"
+        className="w-full text-[var(--foreground)] relative z-0 overflow-hidden py-16 sm:py-20"
       >
         <div className="hidden sm:block absolute inset-0">
           <ParticleBackground />
         </div>
-        <div className="max-w-7xl mx-auto p-12 z-10 relative flex flex-col gap-24">
+        <div className="max-w-7xl mx-auto px-6 sm:px-12 z-10 relative flex flex-col gap-14 sm:gap-16">
           <div className="text-center">
             <motion.h2
               className="text-4xl font-bold mb-6"
@@ -42,6 +43,9 @@ export default function About() {
               {t.about.description}
             </motion.p>
           </div>
+
+          {/* What I Build Section */}
+          <WhatIBuild />
 
           <Skill />
           {/* <SoftSkill /> */}

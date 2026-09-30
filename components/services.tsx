@@ -195,7 +195,7 @@ export default function Services() {
           <div className="flex items-center gap-2.5">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--foreground)] text-[var(--background)] font-mono font-bold text-[10px] uppercase tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Open to Work
+              <span className="text-orange-400">Open to Work</span>
             </span>
             <span className="text-[var(--muted-foreground)]">
               {language === "id"
