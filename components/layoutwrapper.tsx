@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import Navbar from "@/components/navbar";
 import { LanguageProvider } from "@/components/language-provider";
 import { ViewModeProvider } from "@/components/view-mode-provider";
@@ -16,6 +17,9 @@ const ScrollToTop = dynamic(() => import("@/components/ui/scrollToTop"), {
 });
 
 function LayoutContent({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  if (pathname.startsWith("/vis")) return <>{children}</>;
+
   return (
     <>
       <Navbar />
