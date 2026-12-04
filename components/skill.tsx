@@ -10,11 +10,7 @@ import {
   Server,
   Database,
   Cloud,
-  Building2,
-  Cpu,
-  Gauge,
   Sparkles,
-  Palette,
   Wrench,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -35,14 +31,6 @@ export default function Skill() {
         return <Database className={className} />;
       case "Cloud":
         return <Cloud className={className} />;
-      case "Building2":
-        return <Building2 className={className} />;
-      case "Cpu":
-        return <Cpu className={className} />;
-      case "Gauge":
-        return <Gauge className={className} />;
-      case "Palette":
-        return <Palette className={className} />;
       case "Wrench":
         return <Wrench className={className} />;
       default:
@@ -95,8 +83,8 @@ export default function Skill() {
 
           <p className="text-sm sm:text-base text-[var(--muted-foreground)]">
             {language === "id"
-              ? "Kumpulan keahlian menyeluruh dari antarmuka modern, sistem backend terukur (scalable), hingga arsitektur bisnis skala enterprise."
-              : "Comprehensive full-stack engineering across modern interfaces, scalable backend systems, and enterprise business architectures."}
+              ? "Stack inti yang saya gunakan di lingkungan produksi untuk aplikasi web, API, database, dan infrastruktur Linux."
+              : "Core technologies I actively use in production across web apps, REST APIs, relational databases, and Linux infrastructure."}
           </p>
         </div>
       </div>
@@ -214,7 +202,7 @@ export default function Skill() {
             </div>
 
             <span className="text-[11px] font-mono text-[var(--muted-foreground)]">
-              TypeScript 6.0
+              TypeScript 5
             </span>
           </div>
 

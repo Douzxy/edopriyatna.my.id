@@ -8,10 +8,6 @@ import { ViewModeProvider } from "@/components/view-mode-provider";
 import { ThemeProvider } from "@/components/theme-provider";
 
 // Lazy load non-critical floating elements so initial bundle and main-thread are unblocked
-const AiChat = dynamic(() => import("@/components/ai-chat"), {
-  ssr: false,
-});
-
 const ScrollToTop = dynamic(() => import("@/components/ui/scrollToTop"), {
   ssr: false,
 });
@@ -25,7 +21,6 @@ function LayoutContent({ children }: { children: React.ReactNode }) {
       <Navbar />
       {children}
       <ScrollToTop />
-      <AiChat />
     </>
   );
 }

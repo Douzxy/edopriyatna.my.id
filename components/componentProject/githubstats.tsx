@@ -25,7 +25,7 @@ export default function GithubStats() {
     let isMounted = true;
     async function loadContributions() {
       try {
-        const res = await fetch("/api/github-contributions?username=Douzxy");
+        const res = await fetch("/api/github-contributions");
         if (res.ok) {
           const json = await res.json();
           if (isMounted) setData(json);

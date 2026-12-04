@@ -8,12 +8,11 @@ interface Activity {
   level: 0 | 1 | 2 | 3 | 4;
 }
 
-export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
-  const username = searchParams.get("username") || "Douzxy";
+const GITHUB_USERNAME = "Douzxy";
 
+export async function GET() {
   try {
-    const res = await fetch(`https://github.com/users/${username}/contributions`, {
+    const res = await fetch(`https://github.com/users/${GITHUB_USERNAME}/contributions`, {
       headers: {
         "User-Agent":
           "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
@@ -69,7 +68,7 @@ export async function GET(request: Request) {
     // Fallback to jogruber API if direct scrape fails
     try {
       const fallbackRes = await fetch(
-        `https://github-contributions-api.jogruber.de/v4/${username}?y=last`,
+        `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=last`,
         { next: { revalidate: 300 } }
       );
       if (fallbackRes.ok) {

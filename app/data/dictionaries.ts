@@ -182,6 +182,7 @@ export const dictionaries = {
       whatsapp: "WhatsApp",
       github: "GitHub",
       email: "Email",
+      linkedin: "LinkedIn",
       instagram: "Instagram",
       form: {
         nameLabel: "Your Name",
@@ -452,6 +453,7 @@ export const dictionaries = {
       whatsapp: "WhatsApp",
       github: "GitHub",
       email: "Surel",
+      linkedin: "LinkedIn",
       instagram: "Instagram",
       form: {
         nameLabel: "Nama Anda",

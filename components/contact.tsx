@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import { Mail, Github, Instagram, CheckCircle2, MessageCircle } from "lucide-react";
+import { Mail, Github, Instagram, Linkedin, CheckCircle2, MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/components/language-provider";
 import { dictionaries } from "@/app/data/dictionaries";
@@ -48,6 +48,12 @@ export default function Contact() {
       label: t.contact.github,
       href: "https://github.com/douzxy",
       detail: "github.com/douzxy",
+    },
+    {
+      icon: <Linkedin className="w-5 h-5 text-[var(--foreground)]" />,
+      label: t.contact.linkedin,
+      href: "https://www.linkedin.com/in/edopriyatna",
+      detail: "linkedin.com/in/edopriyatna",
     },
     {
       icon: <Instagram className="w-5 h-5 text-[var(--foreground)]" />,

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Github, Instagram, Mail } from "lucide-react";
+import { Github, Instagram, Linkedin, Mail } from "lucide-react";
 import { FaDiscord, FaWhatsapp } from "react-icons/fa";
 import { useLanguage } from "@/components/language-provider";
 import { dictionaries } from "@/app/data/dictionaries";
@@ -26,9 +26,9 @@ export default function Footer() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 grid md:grid-cols-3 gap-8">
         {/* Branding */}
         <div className="text-center md:text-left space-y-2">
-          <h1 className="text-xl font-semibold text-[var(--foreground)]">
+          <h2 className="text-xl font-semibold text-[var(--foreground)]">
             Douzxy
-          </h1>
+          </h2>
           <p className="text-sm text-[var(--muted-foreground)]">
             {t.footer.branding}
           </p>
@@ -36,9 +36,9 @@ export default function Footer() {
 
         {/* Quick Links */}
         <div className="text-center md:text-left space-y-3">
-          <h1 className="text-lg font-semibold text-[var(--foreground)]">
+          <h2 className="text-lg font-semibold text-[var(--foreground)]">
             {t.footer.quickLinks}
-          </h1>
+          </h2>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-sm text-[var(--muted-foreground)]">
             {quickLinks.map((link, i) => (
               <li key={i}>
@@ -55,10 +55,10 @@ export default function Footer() {
 
         {/* Socials */}
         <div className="text-center md:text-left space-y-3">
-          <h1 className="text-lg font-semibold text-[var(--foreground)]">
+          <h2 className="text-lg font-semibold text-[var(--foreground)]">
             {t.footer.findMe}
-          </h1>
-          <div className="grid grid-cols-3 sm:grid-cols-5 gap-4 justify-items-center md:justify-items-start">
+          </h2>
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-4">
             <SocialLink
               href="https://wa.me/6285718670690"
               icon={<FaWhatsapp className="w-5 h-5" />}
@@ -68,6 +68,11 @@ export default function Footer() {
               href="https://github.com/douzxy"
               icon={<Github className="w-5 h-5" />}
               label="GitHub"
+            />
+            <SocialLink
+              href="https://www.linkedin.com/in/edopriyatna"
+              icon={<Linkedin className="w-5 h-5" />}
+              label="LinkedIn"
             />
             <SocialLink
               href="https://instagram.com/edopriyatnaa"
