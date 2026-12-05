@@ -354,6 +354,51 @@ export const projects: ProjectItem[] = [
     },
   },
   {
+    title: "Helpdesk IT — Ticketing & Support Platform",
+    slug: "helpdesk-it",
+    category: "system",
+    badge: {
+      en: "Open-Source IT Helpdesk System",
+      id: "Sistem Helpdesk IT Open-Source",
+    },
+    client: "Open-Source Portfolio Project",
+    description: {
+      en: "An open-source IT helpdesk and ticketing management system featuring a frictionless guest reporting portal, live ticket tracking, RBAC Filament admin dashboard, team workload charts, and Sanctum-protected REST APIs.",
+      id: "Sistem manajemen tiket dan layanan dukungan IT open-source dengan portal pengaduan publik tanpa login, pelacakan status tiket real-time, panel admin Filament berbasis RBAC, analitik beban kerja tim, serta REST API terproteksi Sanctum.",
+    },
+    image: "/images/helpdesk-it-web.jpg",
+    githubrepo: "https://github.com/Douzxy/helpdesk-it",
+    url: "",
+    stack: ["Laravel (PHP)", "Filament", "MySQL", "Tailwind CSS", "PHPUnit"],
+    role: "Fullstack Web Engineer",
+    challenge: {
+      en: "IT support requests submitted via informal chats often led to lost tickets, slow response times, and no visibility for users or clear accountability across technicians.",
+      id: "Laporan kendala IT melalui pesan chat informal sering terlewat, lambat ditindaklanjuti, dan menyulitkan pelapor maupun tim IT dalam memantau status serta pembagian tugas teknisi.",
+    },
+    solution: {
+      en: "Built a dual-interface helpdesk platform pairing a no-login guest reporting and live tracking portal with a Role-Based Access Control (RBAC) Filament admin workspace, Sanctum REST API, and automated PHPUnit test coverage.",
+      id: "Membangun platform helpdesk terpadu dengan portal publik tanpa login untuk pengaduan dan pelacakan status tiket, dipadukan dengan panel admin Filament berbasis RBAC, REST API Sanctum, serta pengujian otomatis PHPUnit.",
+    },
+    features: {
+      en: [
+        "Frictionless guest public portal for ticket submission, file attachments, and real-time ticket status tracking",
+        "Filament v3 admin workspace with Spatie RBAC, unit-scoped visibility, and technician workload analytics charts",
+        "Sanctum-authenticated REST API endpoints alongside comprehensive activity & audit logging",
+        "Verified code quality with PHPStan static analysis and 11 automated PHPUnit feature tests (73 assertions)",
+      ],
+      id: [
+        "Portal publik tanpa login untuk pembuatan tiket pengaduan, unggah lampiran, dan pelacakan status real-time",
+        "Panel admin Filament v3 dengan kontrol akses Spatie RBAC, cakupan unit kerja, dan grafik beban kerja tim",
+        "Endpoint REST API terautentikasi Laravel Sanctum lengkap dengan pencatatan riwayat aktivitas dan audit log",
+        "Terverifikasi analisis statis PHPStan serta 11 pengujian fitur PHPUnit (73 assertions)",
+      ],
+    },
+    metrics: {
+      en: "Public Portal + RBAC Admin · 11 PHPUnit Tests (73 Assertions) · PHPStan Verified · Open-Source",
+      id: "Portal Publik + Admin RBAC · 11 Tes PHPUnit (73 Assertions) · Terverifikasi PHPStan · Open-Source",
+    },
+  },
+  {
     title: "Evolve Digital",
     slug: "evolve-digital",
     category: "landing-page",
