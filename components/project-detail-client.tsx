@@ -13,6 +13,7 @@ import {
   TrendingUp,
   MessageSquare,
   Server,
+  Monitor,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useEffect } from "react";
@@ -287,6 +288,41 @@ export default function ProjectDetailClient({ slug }: { slug: string }) {
                         )}
                       </div>
                     </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Interface Screenshots Gallery if present */}
+            {project.gallery && project.gallery.length > 0 && (
+              <div className="space-y-6 pt-2">
+                <div className="flex items-center gap-2.5">
+                  <Monitor className="w-5 h-5 text-[var(--primary)]" />
+                  <h3 className="text-xl sm:text-2xl font-bold text-[var(--foreground)]">
+                    {language === "id"
+                      ? "Tampilan Antarmuka Sistem"
+                      : "Interface Screenshots"}
+                  </h3>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {project.gallery.map((item, gIdx) => (
+                    <figure
+                      key={gIdx}
+                      className="rounded-2xl overflow-hidden bg-[var(--card)] border border-[var(--border)] shadow-sm flex flex-col"
+                    >
+                      <div className="relative w-full aspect-video bg-[var(--background)] border-b border-[var(--border)]">
+                        <Image
+                          src={item.src}
+                          alt={item.caption[language] || item.caption.en}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          className="object-cover"
+                        />
+                      </div>
+                      <figcaption className="p-4 text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+                        {item.caption[language] || item.caption.en}
+                      </figcaption>
+                    </figure>
                   ))}
                 </div>
               </div>

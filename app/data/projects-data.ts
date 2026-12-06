@@ -20,6 +20,14 @@ export interface ProjectModule {
   };
 }
 
+export interface ProjectGalleryItem {
+  src: string;
+  caption: {
+    en: string;
+    id: string;
+  };
+}
+
 export interface ProjectItem {
   title: string;
   slug: string;
@@ -55,6 +63,7 @@ export interface ProjectItem {
     id: string;
   };
   modules?: ProjectModule[];
+  gallery?: ProjectGalleryItem[];
 }
 
 export const projects: ProjectItem[] = [
@@ -352,6 +361,92 @@ export const projects: ProjectItem[] = [
       en: "100+ SKUs Managed · 50+ Monthly Invoices · 60% Faster Document Turnaround · Zero Physical Stock Mismatches",
       id: "100+ SKU Terkelola · 50+ Faktur/Bulan · Waktu Administrasi 60% Lebih Cepat · 0% Selisih Stok",
     },
+  },
+  {
+    title: "StockFlow Engine — Multi-Warehouse Order & Analytics Platform",
+    slug: "stockflow-engine",
+    category: "system",
+    badge: {
+      en: "Polyglot Microservices + WMS",
+      id: "Microservices Poliglot + WMS",
+    },
+    client: "Open-Source Engineering Flagship",
+    description: {
+      en: "A high-concurrency multi-warehouse inventory, order checkout, and demand analytics platform built with Next.js 15 (shadcn/ui), Go, Python FastAPI, PostgreSQL 16, and Redis 7 Streams.",
+      id: "Platform inventaris multi-gudang, checkout order konkurensi tinggi, dan analitik permintaan yang dibangun dengan Next.js 15 (shadcn/ui), Go, Python FastAPI, PostgreSQL 16, dan Redis 7 Streams.",
+    },
+    image: "/images/stockflow-engine-web.png",
+    githubrepo: "https://github.com/Douzxy/stockflow-engine",
+    url: "https://stockflow.edopriyatna.my.id",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Shadcn UI",
+      "Go",
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "Docker",
+      "Tailwind CSS",
+    ],
+    role: "Full-Stack & Backend Engineer",
+    challenge: {
+      en: "Concurrent multi-warehouse checkouts and stock transfers easily trigger race-condition overselling, database deadlocks, duplicate orders on network retries, and delayed low-stock visibility.",
+      id: "Checkout multi-gudang dan transfer stok secara bersamaan rentan menyebabkan overselling akibat race condition, deadlock database, order ganda saat retry jaringan, serta keterlambatan deteksi stok menipis.",
+    },
+    solution: {
+      en: "Engineered a polyglot architecture pairing a Go ACID transactional core (SELECT FOR UPDATE ordered locking + Redis Idempotency-Key + Streams) with a Python FastAPI forecasting/anomaly worker and a Next.js 15 shadcn/ui operational console.",
+      id: "Merancang arsitektur poliglot yang memadukan layanan transaksional Go (penguncian terurut SELECT FOR UPDATE + Idempotency-Key & Streams Redis) dengan worker analitik Python FastAPI dan konsol operasional Next.js 15 shadcn/ui.",
+    },
+    features: {
+      en: [
+        "Go transactional API with deterministic SELECT FOR UPDATE locking, JWT RBAC, and verified 0-overselling under 50-VU k6 race tests",
+        "Redis 7 catalog cache (p95 620us), fixed-window rate limiter, Idempotency-Key deduplication, and Streams event publishing",
+        "Python FastAPI analytics engine delivering days-of-stock forecasting, z-score anomaly detection, and authenticated CSV/PDF exports",
+        "Next.js 15 + shadcn/ui console verified with ESLint, strict TypeScript, 13 Vitest unit tests, and 3 containerized Playwright E2E flows",
+      ],
+      id: [
+        "API transaksional Go dengan penguncian terurut SELECT FOR UPDATE, JWT RBAC, serta teruji 0 overselling pada load test k6 50-VU",
+        "Redis 7 untuk cache katalog (p95 620us), rate limiting, deduplikasi Idempotency-Key, dan publikasi event ke Redis Streams",
+        "Layanan analitik Python FastAPI untuk prediksi ketahanan stok (days-of-stock), deteksi anomali z-score, dan ekspor PDF/CSV",
+        "Konsol Next.js 15 + shadcn/ui terverifikasi ESLint, TypeScript strict, 13 tes Vitest, dan 3 skenario Playwright E2E di Docker",
+      ],
+    },
+    metrics: {
+      en: "50-VU k6 Race: 0 Overselling · p95 620µs Redis Cache · Go + FastAPI + Next.js 15 · CI Verified",
+      id: "k6 Race 50-VU: 0 Overselling · Redis Cache p95 620µs · Go + FastAPI + Next.js 15 · CI Terverifikasi",
+    },
+    gallery: [
+      {
+        src: "/images/stockflow-engine-web.png",
+        caption: {
+          en: "WMS Command Center — live KPI summary, Stock vs. Reorder chart, hub capacity, and active alert queue",
+          id: "WMS Command Center — ringkasan KPI, grafik Stock vs. Reorder, kapasitas gudang, dan antrean peringatan",
+        },
+      },
+      {
+        src: "/images/stockflow-inventory.png",
+        caption: {
+          en: "Inventory Catalog — category filter pills, live Redis X-Cache inspector, and per-warehouse stock adjustment",
+          id: "Katalog Inventaris — filter kategori cepat, inspektor header Redis X-Cache, dan penyesuaian stok per gudang",
+        },
+      },
+      {
+        src: "/images/stockflow-orders.png",
+        caption: {
+          en: "Multi-Warehouse Checkout — searchable SKU combobox, Idempotency-Key guard, and verified replay badge",
+          id: "Checkout Multi-Gudang — combobox SKU cepat, proteksi Idempotency-Key, dan verifikasi replay otomatis",
+        },
+      },
+      {
+        src: "/images/stockflow-analytics.png",
+        caption: {
+          en: "Demand Forecast & Anomaly Detection — days-of-stock health bars, z-score alerts, and CSV/PDF report exports",
+          id: "Prediksi Permintaan & Anomali — indikator ketahanan stok, deteksi z-score, serta ekspor laporan CSV/PDF",
+        },
+      },
+    ],
   },
   {
     title: "Helpdesk IT — Ticketing & Support Platform",
