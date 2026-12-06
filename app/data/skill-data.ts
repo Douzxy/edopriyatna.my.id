@@ -44,6 +44,8 @@ export const skillCategories: SkillCategory[] = [
     iconName: "Server",
     color: "#10b981",
     skills: [
+      { name: "Go (Golang)", highlight: true },
+      { name: "Python & FastAPI", highlight: true },
       { name: "Laravel (PHP)", highlight: true },
       { name: "CodeIgniter (PHP)" },
       { name: "PHP (Native & OOP)", highlight: true },
@@ -95,6 +97,7 @@ export const skillCategories: SkillCategory[] = [
     color: "#8b5cf6",
     skills: [
       { name: "PostgreSQL", highlight: true },
+      { name: "Redis (Cache & Streams)", highlight: true },
       { name: "MySQL", highlight: true },
       { name: "Supabase", highlight: true },
       { name: "Database Schema Design", highlight: true },
@@ -187,4 +190,11 @@ export const skills = [
   { title: "Prisma", image: "/images/prisma-icon.png" },
   { title: "FastAPI", image: "/images/fastapi-icon.svg" },
   { title: "Postman", image: "/images/postman-icon.png" },
+  { title: "Go", image: "/images/go-icon.svg" },
+  { title: "Golang", image: "/images/go-icon.svg" },
+  { title: "Linux VPS", image: "/images/linux-icon.png" },
+  { title: "Cloudflare", image: "/images/cloudflare-icon.svg" },
+  { title: "Filament", image: "/images/filament-icon.svg" },
+  { title: "Framer Motion", image: "/images/framer-motion-icon.svg" },
+  { title: "PHPUnit", image: "/images/phpunit-icon.svg" },
 ];
