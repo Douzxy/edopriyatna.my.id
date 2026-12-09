@@ -484,30 +484,30 @@ export const projects: ProjectItem[] = [
     },
     features: {
       en: [
-        "Automated Manager Approval gate blocking Sales Order confirmation >= Rp 25M until signed off in Chatter",
+        "Sales Manager RBAC approval gate blocking Sales Order confirmation >= Rp 25M until signed off in Chatter",
         "Warehouse QC check & FEFO guard blocking outgoing deliveries for expired stock lots, paired with BPOM & 3-party Surat Jalan QWeb PDF",
         "Inbound REST API & HMAC-SHA256 marketplace webhook (/api/v1/karsa/webhooks/orders) with SQL-enforced idempotency",
         "Outbound async sync queue (ir.cron) with exponential retry backoff and full API audit trail (KRS-INT)",
-        "Live OWL 2 Executive Command Center as the default home view with 1-click drill-downs into orders, expiry alerts, and sync logs",
+        "Live OWL 2 Executive Command Center with interactive Chart.js analytics and 1-click drill-downs into orders, expiry alerts, and sync logs",
       ],
       id: [
-        "Manager Approval gate otomatis yang menahan konfirmasi Sales Order >= Rp 25 juta sebelum disetujui di Chatter",
+        "Approval gate RBAC Sales Manager yang menahan konfirmasi Sales Order >= Rp 25 juta sebelum disetujui di Chatter",
         "Validasi Warehouse QC & proteksi FEFO yang memblokir pengiriman batch kedaluwarsa, dilengkapi PDF Surat Jalan QWeb berstandar BPOM",
         "REST API & webhook marketplace HMAC-SHA256 (/api/v1/karsa/webhooks/orders) dengan idempotency berbasis constraint SQL",
         "Antrean sinkronisasi outbound asinkron (ir.cron) dengan retry backoff dan audit log lengkap (KRS-INT)",
-        "OWL 2 Executive Command Center live sebagai halaman utama pasca-login dengan drill-down langsung ke order, alert kedaluwarsa, dan log API",
+        "OWL 2 Executive Command Center live dengan grafik interaktif Chart.js serta drill-down langsung ke order, alert kedaluwarsa, dan log API",
       ],
     },
     metrics: {
-      en: "4 Modular Odoo 18 Addons · 9/9 Automated Unit & HTTP Webhook Tests Passing · Deterministic Vector Branding · Backup & Rollback Scripts",
-      id: "4 Modul Odoo 18 Modular · 9/9 Tes Unit & HTTP Webhook Lulus · Branding Vektor Deterministik · Skrip Backup & Rollback",
+      en: "4 Modular Odoo 18 Addons · 10/10 CI Automated Unit & HTTP Tests Passing · Sales Manager RBAC · Chart.js Analytics",
+      id: "4 Modul Odoo 18 Modular · 10/10 Tes Unit & HTTP Lulus di CI · RBAC Sales Manager · Analitik Chart.js",
     },
     gallery: [
       {
         src: "/images/karsa-erp-dashboard.png",
         caption: {
-          en: "Karsa Executive Command Center — live OWL 2 KPIs for IDR revenue, pending approvals, FEFO batch alerts, and omnichannel API feed",
-          id: "Karsa Executive Command Center — KPI OWL 2 real-time untuk omzet IDR, persetujuan order, alert kedaluwarsa batch, dan feed API omnichannel",
+          en: "Karsa Executive Command Center — live OWL 2 KPIs, Chart.js channel revenue & batch-health charts, FEFO expiry watchlist, and omnichannel API feed",
+          id: "Karsa Executive Command Center — KPI OWL 2 real-time, grafik Chart.js omzet channel & kesehatan batch, watchlist kedaluwarsa FEFO, dan feed API omnichannel",
         },
       },
       {
