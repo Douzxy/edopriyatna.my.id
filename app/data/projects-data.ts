@@ -449,6 +449,98 @@ export const projects: ProjectItem[] = [
     ],
   },
   {
+    title: "Karsa ERP — Omnichannel FMCG & Distribution Suite",
+    slug: "karsa-erp",
+    category: "system",
+    badge: {
+      en: "Odoo 18 + OWL 2 + FMCG ERP",
+      id: "Odoo 18 + OWL 2 + ERP FMCG",
+    },
+    client: "Open-Source FMCG ERP Suite",
+    description: {
+      en: "A production-oriented Odoo 18 ERP suite tailored for Indonesian FMCG and omnichannel distribution (PT Karsa Niaga Nusantara). Combines Rp 25M sales approval gates, FEFO batch/BPOM expiry blocking, QWeb PDF Surat Jalan, HMAC-SHA256 marketplace webhooks, an async WMS sync queue, and a live OWL 2 Executive Command Center.",
+      id: "Suite ERP berbasis Odoo 18 siap produksi untuk bisnis distribusi FMCG & omnichannel Indonesia (PT Karsa Niaga Nusantara). Menggabungkan approval gate penjualan >= Rp 25 juta, proteksi FEFO kedaluwarsa batch/BPOM, PDF Surat Jalan QWeb, webhook marketplace HMAC-SHA256, antrean sinkronisasi WMS asinkron, serta Executive Command Center berbasis OWL 2.",
+    },
+    image: "/images/karsa-erp-dashboard.png",
+    githubrepo: "https://github.com/Douzxy/karsa-erp",
+    url: "",
+    stack: [
+      "Odoo 18",
+      "Python",
+      "OWL 2",
+      "PostgreSQL",
+      "Docker",
+      "JavaScript",
+      "Cloudflare",
+    ],
+    role: "Odoo / ERP Developer",
+    challenge: {
+      en: "Fast-moving consumer goods distributors face high operational risks: unapproved high-value B2B orders slipping through, accidental shipment of expired BPOM-regulated batches, duplicate marketplace orders on webhook retries, and slow UI transactions when external WMS APIs stall.",
+      id: "Distributor FMCG menghadapi risiko operasional tinggi: order B2B bernilai besar lolos tanpa persetujuan manajer, pengiriman batch berizin BPOM yang kedaluwarsa, order marketplace ganda akibat retry webhook, serta transaksi UI macet saat API WMS eksternal melambat.",
+    },
+    solution: {
+      en: "Architected 4 modular Odoo 18 addons enforcing server-side approval and FEFO validation gates, decoupling outbound WMS sync via an ir.cron retry queue, securing inbound marketplace webhooks with HMAC-SHA256 + idempotency keys, and surfacing live KPIs in a custom OWL 2 Executive Dashboard.",
+      id: "Membangun 4 modul Odoo 18 modular yang menerapkan validasi approval dan FEFO di sisi server, memisahkan sinkronisasi WMS ke antrean asinkron ir.cron dengan retry backoff, mengamankan webhook marketplace dengan HMAC-SHA256 + idempotency key, serta menyajikan KPI real-time melalui OWL 2 Executive Dashboard.",
+    },
+    features: {
+      en: [
+        "Automated Manager Approval gate blocking Sales Order confirmation >= Rp 25M until signed off in Chatter",
+        "Warehouse QC check & FEFO guard blocking outgoing deliveries for expired stock lots, paired with BPOM & 3-party Surat Jalan QWeb PDF",
+        "Inbound REST API & HMAC-SHA256 marketplace webhook (/api/v1/karsa/webhooks/orders) with SQL-enforced idempotency",
+        "Outbound async sync queue (ir.cron) with exponential retry backoff and full API audit trail (KRS-INT)",
+        "Live OWL 2 Executive Command Center as the default home view with 1-click drill-downs into orders, expiry alerts, and sync logs",
+      ],
+      id: [
+        "Manager Approval gate otomatis yang menahan konfirmasi Sales Order >= Rp 25 juta sebelum disetujui di Chatter",
+        "Validasi Warehouse QC & proteksi FEFO yang memblokir pengiriman batch kedaluwarsa, dilengkapi PDF Surat Jalan QWeb berstandar BPOM",
+        "REST API & webhook marketplace HMAC-SHA256 (/api/v1/karsa/webhooks/orders) dengan idempotency berbasis constraint SQL",
+        "Antrean sinkronisasi outbound asinkron (ir.cron) dengan retry backoff dan audit log lengkap (KRS-INT)",
+        "OWL 2 Executive Command Center live sebagai halaman utama pasca-login dengan drill-down langsung ke order, alert kedaluwarsa, dan log API",
+      ],
+    },
+    metrics: {
+      en: "4 Modular Odoo 18 Addons · 9/9 Automated Unit & HTTP Webhook Tests Passing · Deterministic Vector Branding · Backup & Rollback Scripts",
+      id: "4 Modul Odoo 18 Modular · 9/9 Tes Unit & HTTP Webhook Lulus · Branding Vektor Deterministik · Skrip Backup & Rollback",
+    },
+    gallery: [
+      {
+        src: "/images/karsa-erp-dashboard.png",
+        caption: {
+          en: "Karsa Executive Command Center — live OWL 2 KPIs for IDR revenue, pending approvals, FEFO batch alerts, and omnichannel API feed",
+          id: "Karsa Executive Command Center — KPI OWL 2 real-time untuk omzet IDR, persetujuan order, alert kedaluwarsa batch, dan feed API omnichannel",
+        },
+      },
+      {
+        src: "/images/karsa-erp-sales-approval.png",
+        caption: {
+          en: "Sales Approval Gate — Modern Trade B2B order >= Rp 25M requiring Manager Approval before confirmation",
+          id: "Sales Approval Gate — order B2B Modern Trade >= Rp 25 juta yang mewajibkan Approve Order sebelum konfirmasi",
+        },
+      },
+      {
+        src: "/images/karsa-erp-warehouse-qc.png",
+        caption: {
+          en: "Warehouse Delivery & FEFO Guard — courier/AWB tracking, Warehouse QC sign-off, and lot-tracked fulfillment",
+          id: "Warehouse Delivery & FEFO Guard — pelacakan kurir/AWB, verifikasi Warehouse QC, dan pemenuhan stok per batch",
+        },
+      },
+      {
+        src: "/images/karsa-erp-api-logs.png",
+        caption: {
+          en: "Omnichannel API Audit Logs — full inbound marketplace webhook and outbound Qianyi WMS sync history",
+          id: "Omnichannel API Audit Logs — riwayat lengkap webhook marketplace masuk dan sinkronisasi keluar ke Qianyi WMS",
+        },
+      },
+      {
+        src: "/images/karsa-erp-surat-jalan.png",
+        caption: {
+          en: "Automated Surat Jalan QWeb PDF — print-ready delivery note with BPOM registration numbers, expiry dates, and signature blocks",
+          id: "PDF Surat Jalan QWeb Otomatis — dokumen pengiriman siap cetak lengkap dengan nomor BPOM, tanggal kedaluwarsa, dan kolom tanda tangan",
+        },
+      },
+    ],
+  },
+  {
     title: "Helpdesk IT — Ticketing & Support Platform",
     slug: "helpdesk-it",
     category: "system",
